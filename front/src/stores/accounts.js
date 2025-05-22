@@ -10,6 +10,7 @@ export const useAccountStore = defineStore('account', () => {
   const isLogin = computed(() =>{
     return token.value ? true : false
   })
+  const router = useRouter()
 
   const createUser = function (payload) {
     axios ({
@@ -24,20 +25,39 @@ export const useAccountStore = defineStore('account', () => {
       .catch(err => console.log(err))
   }
 
-    const logIn = function ({username, password}) {
+  const logIn = function (payload) {
     axios ({
       method : 'post',
       url : `${ACCOUNT_API_URL}/login/`,
       data : {
-        // ...payload
-        username : username,
-        password : password,
+        ...payload
+        // username : username,
+        // password : password,
       }
     })
       .then (res => {
+        console.log('로그인 성공')
         token.value = res.data.key
+        router.push({name:'home'})
+
       })
-      .catch(err => console.log(err))
+      .catch(err => console.log(err.data))
+  }
+
+  const logOut = function () {
+    axios({
+      method: 'post',
+      url : `${ACCOUNT_API_URL}/logout/`,
+      headers: {
+        Authorization: `Token ${token.value}`
+      }
+    })
+    .then((res) => {
+      console.log('로그아웃 성공')
+      token.value = ''
+      router.push({name:'home'})
+    })
+    .catch(err => console.log(err.data))
   }
 
 
@@ -46,5 +66,6 @@ export const useAccountStore = defineStore('account', () => {
     token, isLogin,
     createUser,
     logIn,
+    logOut,
   }
 }, { persist: true })

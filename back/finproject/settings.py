@@ -143,7 +143,10 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = 'accounts.User'
+
+AUTHENTICATION_BACKENDS = ['django.contrib.auth.backends.ModelBackend',]
 # dj_rest_auth serializer required 영역 설정
+ACCOUNT_USER_MODEL_USERNAME_FIELD = 'username'
 ACCOUNT_EMAIL_REQUIRED = True
 ACCOUNT_USERNAME_REQUIRED = True
 # dj_rest_auth + django-allauth는 기본적으로 회원가입 후 이메일 인증을 보내도록 함

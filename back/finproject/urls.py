@@ -16,9 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from accounts.views import CustomLoginView
+from dj_rest_auth.views import LogoutView, PasswordChangeView, UserDetailsView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('accounts/', include('dj_rest_auth.urls')),
+    path('accounts/logout/', LogoutView.as_view(), name='rest_logout'),
+    path('accounts/user/', UserDetailsView.as_view(), name='rest_user_details'),
+    path('accounts/password/change/', PasswordChangeView.as_view(), name='rest_password_change'),
+    path('accounts/login/', CustomLoginView.as_view(), name='rest_login'),
     path('accounts/signup/', include('dj_rest_auth.registration.urls'))
 ]

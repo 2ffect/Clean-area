@@ -17,7 +17,15 @@ class User(AbstractUser):
     phonenum = models.CharField(max_length=11)  
     gender = models.CharField(max_length=1, choices=GENDER_CHOICES, )
     # 기본 항목
-    # username(이름)
+    # username(이름) -> 중복 허용
+    username = models.CharField(('username'), max_length=150)
     # password1
     # password2
-    # email
+    # email -> 중복 불가
+    email = models.EmailField(('email address'), unique=True)
+    
+    USERNAME_FIELD = 'email'    # email로 로그인 할 것
+    REQUIRED_FIELDS = []
+    
+    def __str__(self):
+        return self.email
