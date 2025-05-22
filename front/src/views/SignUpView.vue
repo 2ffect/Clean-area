@@ -1,5 +1,8 @@
 <template>
+  <h2>회원가입</h2>
   <div class="signup-container">
+    <h3>회원정보입력</h3>
+    <p></p>
     <form @submit.prevent="signup">
       <label for="email">이메일 : </label>
       <input type="email" id="email" placeholder="이메일" v-model="email" />

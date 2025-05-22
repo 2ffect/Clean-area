@@ -1,17 +1,29 @@
 <template>
   <header>
-    <nav>
-      <RouterLink :to="{ name:'signup' }">회원가입</RouterLink> |  
-      <span >
-        <span v-if="accountStore.isLogin">
-          <!-- 마이페이지 추가해야됨 -->
-          <button  @click.prevent="logout">로그아웃</button>
+    <nav class="navbar">
+      <div class="nav-left">
+        <RouterLink :to="{name: 'policy'}">청년정책</RouterLink> | 
+        <RouterLink :to="{name: 'map'}">청년센터찾기</RouterLink> | 
+        <RouterLink :to="{name: 'community'}">커뮤니티</RouterLink> | 
+      </div>
+      
+      <div class="nav-right">
+        <span >
+          <span v-if="accountStore.isLogin">
+            <!-- 마이페이지 추가해야됨 -->
+            <RouterLink :to="{name:'user'}">마이페이지</RouterLink> |
+            <button  @click.prevent="logout">로그아웃</button>
+          </span>
+          <span v-else>
+            <RouterLink :to="{ name:'signup' }">회원가입</RouterLink> | 
+            <RouterLink :to="{name: 'login'}">
+              <button>로그인</button>
+            </RouterLink> 
+
+          </span>
         </span>
-        
-        <RouterLink v-else :to="{name: 'login'}">
-          <button>로그인</button>
-        </RouterLink> 
-      </span>
+
+      </div>
     
         
 
@@ -32,4 +44,44 @@
 </script>
 
 <style scoped>
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 24px;
+  border-bottom: 1px solid #ddd;
+  background-color: #fff;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.navbar a:hover,
+.navbar button:hover {
+  color: #007bff;
+}
+
+.navbar button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #333;
+}
+
+.login-icon {
+  margin-right: 4px;
+}
+
 </style>

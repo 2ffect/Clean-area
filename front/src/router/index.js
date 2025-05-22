@@ -3,6 +3,10 @@ import LogInView from '@/views/LogInView.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 
 import Home from '@/components/Home.vue'
+import Policy from '@/components/Policy.vue'
+import Map from '@/components/Map.vue'
+import Community from '@/components/Community.vue'
+import User from '@/components/User.vue'
 
 
 const router = createRouter({
@@ -22,6 +26,26 @@ const router = createRouter({
       path: '/login',
       name: 'login',
       component: LogInView
+    },
+    {
+      path: '/policy',
+      name: 'policy',
+      component: Policy
+    },
+    {
+      path: '/map',
+      name: 'map',
+      component: Map
+    },
+    {
+      path: '/community',
+      name: 'community',
+      component: Community
+    },
+    {
+      path: '/user',
+      name: 'user',
+      component: User
     }
   ],
 })
