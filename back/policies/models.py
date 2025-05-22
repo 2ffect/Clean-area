@@ -2,16 +2,16 @@ from django.db import models
 from django.conf import settings
 # Create your models here.
 class Policy(models.Model):
-    plcyNo = models.IntegerField()
+    plcyNo = models.CharField(max_length=255)
     plcyNm = models.CharField(max_length=255)
     plcyKywdNm = models.CharField(max_length=255)
     plcyExplnCn = models.TextField()
     plcySprtCn = models.TextField()
-    aplyYmD = models.DateField()
+    aplyYmD = models.CharField(max_length=255)
     schoolCd = models.CharField(max_length=100)
     jobCd = models.CharField(max_length=100)
     mrgSttsCd = models.CharField(max_length=100)
-    zipCd = models.CharField(max_length=100)
+    zipCd = models.TextField()
 
     def __str__(self):
         return self.plcyNm
