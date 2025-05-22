@@ -25,7 +25,7 @@ class User(AbstractUser):
     email = models.EmailField(('email address'), unique=True)
     
     USERNAME_FIELD = 'email'    # email로 로그인 할 것
-    REQUIRED_FIELDS = []
+    REQUIRED_FIELDS = ['username', 'nickname', 'birthdate', 'phonenum', 'gender']
     
     def __str__(self):
         return self.email

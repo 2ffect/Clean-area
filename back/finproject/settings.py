@@ -32,6 +32,7 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'accounts',
+    'policies',
     'rest_framework',
     'rest_framework.authtoken',
     'dj_rest_auth',
