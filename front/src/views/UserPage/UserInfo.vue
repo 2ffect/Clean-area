@@ -35,18 +35,18 @@
 </template>
 
 <script setup>
-  import { ref } from 'vue'
+  import { ref, computed, onMounted } from 'vue'
   import { useAccountStore } from '@/stores/accounts'
   const accountStore = useAccountStore()
-  const user = accountStore.userInfo
-  const password = user.password
-  const nickname = ref(user.nickname)
-  const phonenum = ref(user.phonenum)
+  const user = computed(() => accountStore.userInfo)
+  const password = ref('')
+  const nickname = ref('')
+  const phonenum = ref('')
 
   const updateinfo = function () {
     const userInfo = {
       nickname : nickname.value,
-      password : password,
+      password : password.value,
       phonenum : phonenum.value
     }
     accountStore.updateInfo(userInfo)
@@ -55,6 +55,12 @@
   const goUpdatePw = function () {
     accountStore.goUpdatePwPage()
   }
+
+  onMounted(() => {
+    nickname.value = user.value.nickname
+    phonenum.value = user.value.phonenum
+    password.value = user.value.password
+  })
 </script>
 
 <style scoped>
