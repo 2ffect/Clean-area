@@ -7,6 +7,7 @@ import axios from 'axios'
 export const useAccountStore = defineStore('account', () => {
   const token = ref('')
   const userInfo = ref('')
+  const scrappedPolicy = ref('')
   const ACCOUNT_API_URL = 'http://127.0.0.1:8000/accounts'
   const isLogin = computed(() =>{
     return token.value ? true : false
@@ -79,12 +80,30 @@ export const useAccountStore = defineStore('account', () => {
     .catch(err => console.log(err))
   }
 
+  // 내가 스크랩 한 정책 클릭 시 스크랩한 정책 가져오기
+  const getScrappedPolicy = function(){
+    axios({
+      method: 'get',
+      url : `${ACCOUNT_API_URL}/policy_scrap/`,
+      headers: {
+        Authorization: `Token ${token.value}`
+      }
+    })
+    .then((res)=>{
+      console.log('스크랩 정책 가져옴')
+      console.log(res)
+      scrappedPolicy.value = res.data
+      console.log(scrappedPolicy)
+    })
+    .catch(err => console.log(err))
+  }
   return {
     ACCOUNT_API_URL,
-    token, isLogin, userInfo,
+    token, isLogin, userInfo, scrappedPolicy,
     createUser,
     logIn,
     logOut,
     getUserInfo,
+    getScrappedPolicy,
   }
 }, { persist: true })

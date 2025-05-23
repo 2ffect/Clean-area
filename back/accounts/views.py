@@ -6,6 +6,8 @@ from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from policies.models import PolicyScrap
 from policies.serializers import PolicySerializer
+from articles.models import ArticleScrap
+from articles.serializers import ArticleSerializer
 
 # Create your views here.
 
@@ -14,6 +16,7 @@ from policies.serializers import PolicySerializer
 class CustomLoginView(LoginView):
     serializer_class = CustomLoginSerializer
 
+# 스크랩한 정책
 class ScrapedPolicesView(APIView):
     permission_classes = [IsAuthenticated]
     
@@ -23,4 +26,16 @@ class ScrapedPolicesView(APIView):
         policies = [scrap.policy for scrap in scraps]
         
         serializer = PolicySerializer(policies, many=True)
+        return Response(serializer.data)
+
+# 스크랩한 게시글
+class ScrapedArticlesView(APIView):
+    permission_classes = [IsAuthenticated]
+    
+    def get(self, request):
+        user = request.user
+        scraps = ArticleScrap.objects.filter(user=user)
+        articles = [scrap.article for scrap in scraps]
+        
+        serializer = ArticleSerializer(articles, many=True)
         return Response(serializer.data)

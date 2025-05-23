@@ -67,5 +67,5 @@ class CustomLoginSerializer(serializers.Serializer):
 class CustomUserDetailsSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ('id', 'email', 'username', 'nickname', 'birthdate', 'phonenum', 'gender')
+        fields = '__all__'
         read_only_fields = ('id', 'email', 'username', 'birthdate','gender')

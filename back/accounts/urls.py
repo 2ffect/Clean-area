@@ -15,7 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.urls import path, include
-from .views import CustomLoginView, ScrapedPolicesView
+from .views import CustomLoginView, ScrapedPolicesView, ScrapedArticlesView
 from dj_rest_auth.views import LogoutView, PasswordChangeView, UserDetailsView
 
 urlpatterns = [
@@ -24,6 +24,8 @@ urlpatterns = [
     path('password/change/', PasswordChangeView.as_view(), name='rest_password_change'),
     path('login/', CustomLoginView.as_view(), name='rest_login'),
     path('signup/', include('dj_rest_auth.registration.urls')),
-    path('policy_scrap/', ScrapedPolicesView.as_view() )
+    path('policy_scrap/', ScrapedPolicesView.as_view() ),
+    path('article_scrap/', ScrapedArticlesView.as_view() ),
+    
 
 ]
