@@ -1,20 +1,21 @@
 <template>
-<div>
+<div class="main">
     <h1>청년센터찾기</h1>
-</div>
-<form @submit.prevent="searchCenter">
-    <input type="text" v-model="keyword" placeholder="검색어를 입력하세요">
-    <button type="submit">검색</button>
-</form>
-<div id="map" style="width:1020px;height:600px;"></div>
-<div class="results">
-    <h2>검색 결과</h2>
-    <ul>
-        <li v-for="(place,index) in searchResults" :key="index" @click="focusPlace(index)">
-            <!-- for문 돌려서 검색결과 출력, index로 특정 장소 선택 시 마커 활성화-->
-             {{ place.place_name }} - {{ place.address_name }}
-        </li>
-    </ul>
+
+    <form class="search-form" @submit.prevent="searchCenter">
+        <input type="text" v-model="keyword" placeholder="검색어를 입력하세요">
+        <button type="submit">검색</button>
+    </form>
+    <div class="map-box" id="map" ></div>
+    <div class="results">
+        <h2>검색 결과</h2>
+        <ul>
+            <li v-for="(place,index) in searchResults" :key="index" @click="focusPlace(index)">
+                <!-- for문 돌려서 검색결과 출력, index로 특정 장소 선택 시 마커 활성화-->
+                {{ place.place_name }} - {{ place.address_name }}
+            </li>
+        </ul>
+    </div>
 </div>
 </template>
 
@@ -113,22 +114,82 @@
 </script>
 
 <style scoped>
-.results {
-  margin-top: 16px;
-  padding: 12px;
-  background-color: #f6f6f6;
+.main {
+  max-width: 1280px;
+  margin: 0 auto;
 }
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.search-form {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.search-form button {
+  padding: 10px 20px;
+  background-color: #3478f6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.search-form button:hover {
+  background-color: #245ec9;
+}
+
+.map-box {
+  width: 100%;
+  height: 400px;
+  border: 1px solid #ddd;
+  margin-bottom: 16px;
+}
+
+.results {
+  background-color: #f9f9f9;
+  padding: 12px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.results h2 {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
 .results ul {
   list-style: none;
   padding: 0;
+  margin: 0;
 }
+
 .results li {
-  padding: 8px;
-  border-bottom: 1px solid #ddd;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
   cursor: pointer;
 }
+
 .results li:hover {
-  background-color: #e0f7ff;
+  background-color: #e6f2ff;
 }
+
 
 </style>
