@@ -1,5 +1,5 @@
-import SignUpView from '@/views/SignUpView.vue'
-import LogInView from '@/views/LogInView.vue'
+import SignUpView from '@/views/UserPage/SignUpView.vue'
+import LogInView from '@/views/UserPage/LogInView.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 
 import Home from '@/components/Home.vue'
@@ -10,6 +10,7 @@ import User from '@/components/User.vue'
 import UserInfo from '@/views/UserPage/UserInfo.vue'
 import PolicyScrap from '@/views/UserPage/PolicyScrap.vue'
 import ArticleScrap from '@/views/UserPage/ArticleScrap.vue'
+import PassWord from '@/views/UserPage/PassWord.vue'
 
 
 const router = createRouter({
@@ -46,12 +47,10 @@ const router = createRouter({
       component: Community
     },
     {
-      path: '/user',
-      name: 'user',
       component: User,
       children: [
         {
-          path: '/userinfo',
+          path: '/user',
           name: 'user_info',
           component: UserInfo
         },
@@ -64,6 +63,11 @@ const router = createRouter({
           path: '/article_scrap',
           name: 'article_scrap',
           component: ArticleScrap
+        },
+        {
+          path: '/user_pw',
+          name: 'password_update',
+          component: PassWord
         }
       ]
     },
