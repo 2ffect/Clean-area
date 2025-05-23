@@ -1,6 +1,6 @@
 <template>
+  <h1>게시글 스크랩 뷰</h1>
   <div class="container">
-    <h1>게시글 스크랩 뷰</h1>
     <div
       class="card"
       v-for="(article, index) in articles"
