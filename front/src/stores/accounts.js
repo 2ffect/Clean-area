@@ -22,6 +22,7 @@ export const useAccountStore = defineStore('account', () => {
       .then (res => {
         console.log(res.data)
         console.log('가입 완료')
+        router.push({name:'home'})
       })
       .catch(err => console.log(err))
   }
@@ -73,18 +74,56 @@ export const useAccountStore = defineStore('account', () => {
     .then((res) => {
       console.log('유저정보 가져옴')
       console.log(res)
-      userInfo.value = ''
+      userInfo.value = res.data
       router.push({name:'user_info'})
     })
     .catch(err => console.log(err))
   }
 
+  const updateInfo = function (payload) {
+    axios ({
+      method : 'put',
+      url: `${ACCOUNT_API_URL}/user/`,
+      headers: {
+        Authorization: `Token ${token.value}`
+      },
+      data : payload
+    })
+    .then((res) => {
+      console.log('유저정보 업데이트 성공')
+      console.log(res)
+      userInfo.value = res.data
+      router.push({name:'user_info'})
+    })
+    .catch(err => console.log(err))
+  }
+
+  const goUpdatePwPage = function () {
+    router.push({name:'password_update'})
+  }
+
+  const updatePassword = function (payload) {
+    axios ({
+      method : 'post',
+      url : `${ACCOUNT_API_URL}/password/change/`,
+      headers : {
+        Authorization: `Token ${token.value}`
+      },
+      data : payload
+    })
+    .then((res) => {
+      console.log('비밀번호 변경 성공')
+      console.log(res)
+      alert('비밀번호가 변경되었습니다 ! 다시 로그인 해주세요.')
+      token.value = ''
+      router.push('/login')
+    })
+    .catch(err => console.log(err))
+  }
+
   return {
-    ACCOUNT_API_URL,
-    token, isLogin, userInfo,
-    createUser,
-    logIn,
-    logOut,
-    getUserInfo,
+    ACCOUNT_API_URL, token, isLogin, userInfo,
+    createUser, logIn, logOut,
+    getUserInfo, updateInfo, goUpdatePwPage, updatePassword,
   }
 }, { persist: true })
