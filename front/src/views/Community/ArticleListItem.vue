@@ -1,10 +1,25 @@
 <template>
 <div class="main">
-    <h1>포문을 돌려 게시글이 출력 될 컴포넌트</h1>
+  <RouterLink :to="{name:'article_detail', params:{'article_id': article.id}}" v-for="(article,index) in communityStore.articles" :key="article.id" :article="article" >
+    <span>
+      <p>{{ index + 1 }}번 게시글  |   {{ article.title }}  |  {{ article.nickname }}</p>
+    </span>
+    
+  </RouterLink>
+
 </div>
 </template>
 
 <script setup>
+import { onMounted } from 'vue'
+import { RouterLink } from 'vue-router'
+import { useCommunityStore } from '@/stores/community.js'
+const communityStore = useCommunityStore()
+
+onMounted(()=>{
+  communityStore.getArticles()
+})
+
 </script>
 
 <style scoped>

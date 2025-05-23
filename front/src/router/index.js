@@ -12,6 +12,7 @@ import PolicyScrap from '@/views/UserPage/PolicyScrap.vue'
 import ArticleScrap from '@/views/UserPage/ArticleScrap.vue'
 import PassWord from '@/views/UserPage/PassWord.vue'
 import ArticleDetail from '@/views/Community/ArticleDetail.vue'
+import ArticleCreate from '@/views/Community/ArticleCreate.vue'
 
 
 const router = createRouter({
@@ -46,13 +47,23 @@ const router = createRouter({
       path: '/community',
       name: 'community',
       component: Community,
-      children: [
-        {
-          path: '/article_create',
-          name: 'article_create',
-          component: ArticleDetail
-        }
-      ]
+      // children: [
+      //   {
+      //     path: '/article_create',
+      //     name: 'article_create',
+      //     component: ArticleDetail
+      //   }
+      // ]
+    },
+    {
+      path: '/article_create',
+      name: 'article_create',
+      component: ArticleCreate
+    },
+    {
+      path: '/article_detail/:article_id',
+      name: 'article_detail',
+      component: ArticleDetail
     },
     {
       path: '/user',
