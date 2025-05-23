@@ -17,10 +17,9 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from accounts.views import CustomLoginView
-from dj_rest_auth.views import LogoutView, PasswordChangeView, UserDetailsView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('accounts.urls')),
-
+    path('community/', include('articles.urls')),
 ]
