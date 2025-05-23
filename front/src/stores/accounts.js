@@ -66,6 +66,6 @@ export const useAccountStore = defineStore('account', () => {
     token, isLogin,
     createUser,
     logIn,
-    logOut,m
+    logOut,
   }
 }, { persist: true })

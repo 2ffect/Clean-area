@@ -24,18 +24,15 @@
         </span>
 
       </div>
-    
-        
-
-  
     </nav>
   </header>
+
   <RouterView />
 </template>
 
 <script setup>
   import { RouterView, RouterLink } from 'vue-router'
-  import {useAccountStore} from '@/stores/accounts.js'
+  import { useAccountStore } from '@/stores/accounts.js'
   const accountStore = useAccountStore()
   console.log(accountStore.token.value)
   const logout = function(){
