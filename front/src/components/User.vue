@@ -9,7 +9,6 @@
       </div>
     </nav>
 </div>
-
 <RouterView />
 </template>
 

@@ -51,7 +51,7 @@ const router = createRouter({
       component: User,
       children: [
         {
-          path: '/user',
+          path: '/userinfo',
           name: 'user_info',
           component: UserInfo
         },

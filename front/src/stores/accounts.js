@@ -6,6 +6,7 @@ import axios from 'axios'
 
 export const useAccountStore = defineStore('account', () => {
   const token = ref('')
+  const userInfo = ref('')
   const ACCOUNT_API_URL = 'http://127.0.0.1:8000/accounts'
   const isLogin = computed(() =>{
     return token.value ? true : false
@@ -37,9 +38,9 @@ export const useAccountStore = defineStore('account', () => {
     })
       .then (res => {
         console.log('로그인 성공')
+        // console.log(res)
         token.value = res.data.key
         router.push({name:'home'})
-
       })
       .catch(err => console.log(err.data))
   }
@@ -60,12 +61,30 @@ export const useAccountStore = defineStore('account', () => {
     .catch(err => console.log(err.data))
   }
 
+  // 마이페이지 클릭 시 유저 정보 가져오기
+  const getUserInfo = function () {
+    axios({
+      method: 'get',
+      url : `${ACCOUNT_API_URL}/user/`,
+      headers: {
+        Authorization: `Token ${token.value}`
+      }
+    })
+    .then((res) => {
+      console.log('유저정보 가져옴')
+      console.log(res)
+      userInfo.value = ''
+      router.push({name:'user_info'})
+    })
+    .catch(err => console.log(err))
+  }
 
   return {
     ACCOUNT_API_URL,
-    token, isLogin,
+    token, isLogin, userInfo,
     createUser,
     logIn,
     logOut,
+    getUserInfo,
   }
 }, { persist: true })
