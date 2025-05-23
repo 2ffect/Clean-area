@@ -1,125 +1,153 @@
 <template>
-<div class="main">
+  <div class="main">
     <h1>청년센터찾기</h1>
 
     <form class="search-form" @submit.prevent="searchCenter">
-        <input type="text" v-model="keyword" placeholder="검색어를 입력하세요">
-        <button type="submit">검색</button>
+      <input type="text" v-model="keyword" placeholder="검색어를 입력하세요" />
+      <button type="submit">검색</button>
     </form>
-    <div class="map-box" id="map" ></div>
+
+    <div class="map-box" id="map"></div>
+
     <div class="results">
-        <h2>검색 결과</h2>
-        <ul>
-            <li v-for="(place,index) in searchResults" :key="index" @click="focusPlace(index)">
-                <!-- for문 돌려서 검색결과 출력, index로 특정 장소 선택 시 마커 활성화-->
-                {{ place.place_name }} - {{ place.address_name }}
-            </li>
-        </ul>
+      <h2>검색 결과</h2>
+      <ul>
+        <li v-for="(place, index) in searchResults" :key="index" @click="focusPlace(index)">
+          {{ place.place_name }} - {{ place.address_name }}
+          <span v-if="place.distance"> ({{ (place.distance / 1000).toFixed(2) }} km)</span>
+        </li>
+      </ul>
     </div>
-</div>
+  </div>
 </template>
 
-
 <script setup>
-    import { ref, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
+import { useLocationStore } from '@/stores/location'
 
-    const MAP_API_KEY = import.meta.env.VITE_MAP_API_KEY
-    const keyword = ref('')
-    const searchResults = ref([])
-    let map = null
-    let ps = null
-    let markers = []
-    let infowindow = null
+const MAP_API_KEY = import.meta.env.VITE_MAP_API_KEY
+const keyword = ref('')
+const searchResults = ref([])
+let map = null
+let ps = null
+let markers = []
+let infowindow = null
+const maxDistance = 5000 // 5km
 
-    const initMap = (lat, lng) => {
-        const container = document.getElementById('map')
-        const options = {
-            center: new window.kakao.maps.LatLng(lat, lng),
-            level: 3,
+const locationStore = useLocationStore()
+
+const initMap = (lat, lng) => {
+  const container = document.getElementById('map')
+  const options = {
+    center: new window.kakao.maps.LatLng(lat, lng),
+    level: 3,
+  }
+  map = new window.kakao.maps.Map(container, options)
+  ps = new window.kakao.maps.services.Places()
+}
+
+const getDistance = (lat1, lng1, lat2, lng2) => {
+  const R = 6371e3
+  const toRad = deg => deg * Math.PI / 180
+  const phi1 = toRad(lat1), phi2 = toRad(lat2)
+  const deltaPhi = toRad(lat2 - lat1)
+  const deltaLambda = toRad(lng2 - lng1)
+  const a = Math.sin(deltaPhi / 2) ** 2 + Math.cos(phi1) * Math.cos(phi2) * Math.sin(deltaLambda / 2) ** 2
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
+  return R * c
+}
+
+const searchCenter = () => {
+  if (!keyword.value || !ps || !map) return
+  markers.forEach(m => m.marker.setMap(null))
+  markers = []
+  if (infowindow) infowindow.close()
+  searchResults.value = []
+
+  ps.keywordSearch(keyword.value, (data, status) => {
+    if (status === window.kakao.maps.services.Status.OK) {
+      const bounds = new window.kakao.maps.LatLngBounds()
+      const enrichedData = data.map((place, index) => {
+        const lat = parseFloat(place.y)
+        const lng = parseFloat(place.x)
+        const distance = getDistance(locationStore.latitude, locationStore.longitude, lat, lng)
+        return { ...place, distance, lat, lng }
+      })
+
+      enrichedData.sort((a, b) => a.distance - b.distance)
+
+      enrichedData.forEach((place, index) => {
+        const marker = new window.kakao.maps.Marker({
+          position: new window.kakao.maps.LatLng(place.lat, place.lng),
+        })
+        const dist = place.distance
+        const markerObj = { place, marker }
+        markers.push(markerObj)
+        searchResults.value.push(place)
+
+        if (dist <= maxDistance) {
+          marker.setMap(map)
+          bounds.extend(marker.getPosition())
+          marker.addListener('click', () => showInfo(place, marker))
         }
-        map = new window.kakao.maps.Map(container, options)
-        ps = new window.kakao.maps.services.Places()
+      })
+
+      if (!bounds.isEmpty()) {
+        map.setBounds(bounds)
+      } else {
+        map.setCenter(new window.kakao.maps.LatLng(locationStore.latitude, locationStore.longitude))
+      }
     }
+  })
+}
 
-    const searchCenter = () => {
-        if (!keyword.value || !ps || !map) return
+const showInfo = (place, marker) => {
+  if (infowindow) infowindow.close()
+  infowindow = new window.kakao.maps.InfoWindow({
+    content: `<div style="padding:5px;font-size:14px;">${place.place_name}</div>`
+  })
+  infowindow.open(map, marker)
+}
 
-        // 초기화
-        markers.forEach(marker => marker.setMap(null))
-        markers = []
-        if (infowindow) infowindow.close()
-        searchResults.value = []
+const focusPlace = (index) => {
+  const { place, marker } = markers[index]
+  map.panTo(marker.getPosition())
+  marker.setMap(map)
+  showInfo(place, marker)
+}
 
-        ps.keywordSearch(keyword.value, function (data, status) {
-            if (status === window.kakao.maps.services.Status.OK) {
-                const bounds = new window.kakao.maps.LatLngBounds()
-
-                data.forEach((place, index) => {
-                    const position = new window.kakao.maps.LatLng(place.y, place.x)
-                    const marker = new window.kakao.maps.Marker({
-                        map,
-                        position,
-                    })
-
-                    markers.push(marker)
-                    searchResults.value.push(place)
-                    bounds.extend(position)
-
-                    marker.addListener('click', () => {
-                        showInfo(place, marker) 
-                    })
-                })
-
-                map.setBounds(bounds)
-            }
-        })
+const loadKakaoMap = (callback) => {
+  if (window.kakao && window.kakao.maps) {
+    window.kakao.maps.load(callback)
+  } else {
+    if (!document.querySelector('#kakao-map-script')) {
+      const script = document.createElement('script')
+      script.id = 'kakao-map-script'
+      script.src = `//dapi.kakao.com/v2/maps/sdk.js?appkey=${MAP_API_KEY}&libraries=services&autoload=false`
+      script.onload = () => window.kakao.maps.load(callback)
+      document.head.appendChild(script)
+    } else {
+      const wait = setInterval(() => {
+        if (window.kakao && window.kakao.maps) {
+          clearInterval(wait)
+          window.kakao.maps.load(callback)
+        }
+      }, 100)
     }
+  }
+}
 
-    const showInfo = (place, marker) => {
-        if (infowindow) infowindow.close()
-            infowindow = new window.kakao.maps.InfoWindow({
-                content: `<div style="padding:5px;font-size:14px;">${place.place_name}</div>`,
-            })
-        infowindow.open(map, marker)
-    }
-
-    const focusPlace = (index) => {
-        const place = searchResults.value[index]
-        const marker = markers[index]
-        map.panTo(marker.getPosition())
-        showInfo(place, marker)
-    }
-
-    onMounted(() => {
-        navigator.geolocation.getCurrentPosition(pos => {
-            const { latitude, longitude } = pos.coords
-            if (!document.querySelector('#kakao-map-script')) {
-                const script = document.createElement('script')
-                script.id = 'kakao-map-script'
-                script.src = `//dapi.kakao.com/v2/maps/sdk.js?appkey=${MAP_API_KEY}&libraries=services&autoload=false`
-                script.onload = () => {
-                    window.kakao.maps.load(() => {
-                        initMap(latitude, longitude)
-                    })
-                }
-                document.head.appendChild(script)
-                } else {
-                    window.kakao.maps.load(() => {
-                        initMap(latitude, longitude)
-                    })
-                }   
-        })
-    })
-
+onMounted(() => {
+  locationStore.fetchCurrentLocation()
+  loadKakaoMap(() => {
+    initMap(locationStore.latitude, locationStore.longitude)
+  })
+})
 </script>
 
 <style scoped>
 .main {
   max-width: 1280px;
-  margin: 0 auto;
-}
-.container {
-  max-width: 960px;
   margin: 0 auto;
   padding: 20px;
 }
@@ -189,11 +217,5 @@ h1 {
 
 .results li:hover {
   background-color: #e6f2ff;
-}
-
-
-.main {
-  max-width: 1280px;
-  margin: 0 auto;
 }
 </style>
