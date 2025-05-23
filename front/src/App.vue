@@ -11,7 +11,7 @@
         <span >
           <span v-if="accountStore.isLogin">
             <!-- 마이페이지 추가해야됨 -->
-            <RouterLink :to="{name:'user'}">마이페이지</RouterLink> |
+            <button  @click.prevent="userinfo">마이페이지</button> |
             <button  @click.prevent="logout">로그아웃</button>
           </span>
           <span v-else>
@@ -24,22 +24,23 @@
         </span>
 
       </div>
-    
-        
-
-  
     </nav>
   </header>
+
   <RouterView />
 </template>
 
 <script setup>
   import { RouterView, RouterLink } from 'vue-router'
-  import {useAccountStore} from '@/stores/accounts.js'
+  import { useAccountStore } from '@/stores/accounts.js'
   const accountStore = useAccountStore()
-  console.log(accountStore.token.value)
+
   const logout = function(){
     accountStore.logOut()
+  }
+
+  const userinfo = function(){
+    accountStore.getUserInfo()
   }
 </script>
 

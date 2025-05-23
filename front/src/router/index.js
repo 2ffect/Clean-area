@@ -7,6 +7,9 @@ import Policy from '@/components/Policy.vue'
 import Map from '@/components/Map.vue'
 import Community from '@/components/Community.vue'
 import User from '@/components/User.vue'
+import UserInfo from '@/views/UserPage/UserInfo.vue'
+import PolicyScrap from '@/views/UserPage/PolicyScrap.vue'
+import ArticleScrap from '@/views/UserPage/ArticleScrap.vue'
 
 
 const router = createRouter({
@@ -45,8 +48,25 @@ const router = createRouter({
     {
       path: '/user',
       name: 'user',
-      component: User
-    }
+      component: User,
+      children: [
+        {
+          path: '/userinfo',
+          name: 'user_info',
+          component: UserInfo
+        },
+        {
+          path: '/policy_scrap',
+          name: 'policy_scrap',
+          component: PolicyScrap
+        },
+        {
+          path: '/article_scrap',
+          name: 'article_scrap',
+          component: ArticleScrap
+        }
+      ]
+    },
   ],
 })
 
