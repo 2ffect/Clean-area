@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="main">
     <h1>정책 스크랩 뷰</h1>
     <div class="card-container">
       <div class="policy-card" v-for="(policy,index) in policies" :key="index" :policy="policy">
@@ -27,7 +27,12 @@ onMounted(()=>{
 </script>
 
 <style scoped>
-  .card-container {
+.main {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.card-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;

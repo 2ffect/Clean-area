@@ -1,5 +1,5 @@
 <template>
-<div>
+<div calss="main">
   <h1>마이페이지</h1>
     <nav class="navbar">
       <div class="nav">
@@ -19,6 +19,16 @@
 
 <style scoped>
 
+h1 {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.main {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
 .navbar {
   display: flex;
   justify-content: center;
@@ -27,12 +37,17 @@
   border-bottom: 1px solid #ddd;
   background-color: #fff;
   font-family: 'Noto Sans KR', sans-serif;
+  max-width: 1280px;
+  margin: 0 auto;
 }
+
 
 .nav {
   display: flex;
   gap: 24px;
   align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
 .navbar a {

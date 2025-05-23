@@ -1,37 +1,39 @@
 <template>
-  <h2>회원가입</h2>
-  <div class="signup-container">
-    <h3>회원정보입력</h3>
-    <p></p>
-    <form @submit.prevent="signup">
-      <label for="email">이메일 : </label>
-      <input type="email" id="email" placeholder="이메일" v-model="email" />
-      <br>
-      <label for="username">이름 : </label>
-      <input type="text" id="username" placeholder="이름" v-model="username">
-      <br>
-      <label for="nickname">닉네임 : </label>
-      <input type="text" id="nickname" placeholder="닉네임" v-model="nickname">
-      <br>
-      <label for="password1">비밀번호 : </label>
-      <input type="password" id="password1" placeholder="비밀번호" v-model="password1">
-      <br>
-      <label for="password2">비밀번호 확인 : </label>
-      <input type="password" id="password2" placeholder="비밀번호 확인"  v-model="password2">
-      <br>
-      <label for="phonenum">전화번호 : </label>
-      <input type="text" placeholder="전화번호" v-model="phonenum"/>
-      <br>
-      <label for="birthdate"></label>
-      <input type="date" id="birthdate" v-model="birthdate" />
-      <br>
-      <select v-model="gender">
-        <option disabled value="">성별 선택</option>
-        <option value="M">남자</option>
-        <option value="F">여자</option>
-      </select>
-      <button type="submit">회원가입</button>
-    </form>
+  <div class="main"> 
+    <h2>회원가입</h2>
+    <div class="signup-container">
+      <h3>회원정보입력</h3>
+      <p></p>
+      <form @submit.prevent="signup">
+        <label for="email">이메일 : </label>
+        <input type="email" id="email" placeholder="이메일" v-model="email" />
+        <br>
+        <label for="username">이름 : </label>
+        <input type="text" id="username" placeholder="이름" v-model="username">
+        <br>
+        <label for="nickname">닉네임 : </label>
+        <input type="text" id="nickname" placeholder="닉네임" v-model="nickname">
+        <br>
+        <label for="password1">비밀번호 : </label>
+        <input type="password" id="password1" placeholder="비밀번호" v-model="password1">
+        <br>
+        <label for="password2">비밀번호 확인 : </label>
+        <input type="password" id="password2" placeholder="비밀번호 확인"  v-model="password2">
+        <br>
+        <label for="phonenum">전화번호 : </label>
+        <input type="text" placeholder="전화번호" v-model="phonenum"/>
+        <br>
+        <label for="birthdate"></label>
+        <input type="date" id="birthdate" v-model="birthdate" />
+        <br>
+        <select v-model="gender">
+          <option disabled value="">성별 선택</option>
+          <option value="M">남자</option>
+          <option value="F">여자</option>
+        </select>
+        <button type="submit">회원가입</button>
+      </form>
+    </div>
   </div>
 </template>
 
@@ -65,6 +67,11 @@
 </script>
 
 <style scoped>
+.main {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
 .signup-container {
   max-width: 400px;
   margin: 40px auto;

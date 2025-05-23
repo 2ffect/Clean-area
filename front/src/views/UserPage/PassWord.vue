@@ -1,5 +1,5 @@
 <template>
-<div>
+<div class="main">
   <h1>비밀번호 변경</h1>
     <div class="signup-container">
     <h3>비밀번호 입력</h3>
@@ -34,6 +34,11 @@
 </script>
 
 <style scoped>
+.main = {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
 .navbar {
   display: flex;
   justify-content: center;

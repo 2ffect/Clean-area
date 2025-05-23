@@ -2,6 +2,7 @@
   <header>
     <nav class="navbar">
       <div class="nav-left">
+        <RouterLink :to="{name: 'home'}" class="logo">오팀장나라</RouterLink>
         <RouterLink :to="{name: 'policy'}">청년정책</RouterLink> | 
         <RouterLink :to="{name: 'map'}">청년센터찾기</RouterLink> | 
         <RouterLink :to="{name: 'community'}">커뮤니티</RouterLink> | 
@@ -53,6 +54,8 @@
   border-bottom: 1px solid #ddd;
   background-color: #fff;
   font-family: 'Noto Sans KR', sans-serif;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
 .nav-left,
@@ -85,4 +88,10 @@
   margin-right: 4px;
 }
 
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
 </style>

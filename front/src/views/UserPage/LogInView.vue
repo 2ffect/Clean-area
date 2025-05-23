@@ -1,15 +1,15 @@
 <template>
-    <div class="signup-container">
-        <form @submit.prevent="onLogIn">
-            <label for="email">이메일: </label>
-            <input type="email" id="email" placeholder="이메일" v-model="email">
-            <br>
-            <label for="password">비밀번호: </label>
-            <input type="password" id="password" placeholder="비밀번호" v-model="password">
-            <br>
-            <button type="submit">로그인</button>
-        </form>
-    </div>
+  <div class="signup-container">
+      <form @submit.prevent="onLogIn">
+          <label for="email">이메일: </label>
+          <input type="email" id="email" placeholder="이메일" v-model="email">
+          <br>
+          <label for="password">비밀번호: </label>
+          <input type="password" id="password" placeholder="비밀번호" v-model="password">
+          <br>
+          <button type="submit">로그인</button>
+      </form>
+  </div>
 </template>
 
 <script setup>
@@ -29,6 +29,7 @@
 </script>
 
 <style scoped>
+
 .signup-container {
   max-width: 400px;
   margin: 40px auto;
@@ -36,6 +37,8 @@
   border: 1px solid #ddd;
   border-radius: 8px;
   background: #f9f9f9;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 input, select {
   width: 100%;

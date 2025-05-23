@@ -1,5 +1,5 @@
 <template>
-<div>
+<div class="main">
   <h1>개인 정보 수정</h1>
     <div class="signup-container">
     <h3>회원정보입력</h3>
@@ -58,6 +58,11 @@
 </script>
 
 <style scoped>
+.main {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
 .navbar {
   display: flex;
   justify-content: center;

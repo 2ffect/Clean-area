@@ -1,6 +1,6 @@
 <template>
-  <h1>게시글 스크랩 뷰</h1>
   <div class="container">
+    <h1>게시글 스크랩 뷰</h1>
     <div
       class="card"
       v-for="(article, index) in articles"
@@ -36,6 +36,8 @@ onMounted(()=>{
   margin: 0 auto;
   padding: 16px;
   font-family: 'Noto Sans KR', sans-serif;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
 .card {
