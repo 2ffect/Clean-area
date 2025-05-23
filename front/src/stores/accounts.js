@@ -8,6 +8,7 @@ export const useAccountStore = defineStore('account', () => {
   const token = ref('')
   const userInfo = ref('')
   const scrappedPolicy = ref('')
+  const scrappedArticle = ref('')
   const ACCOUNT_API_URL = 'http://127.0.0.1:8000/accounts'
   const isLogin = computed(() =>{
     return token.value ? true : false
@@ -100,6 +101,24 @@ export const useAccountStore = defineStore('account', () => {
     .catch(err => console.log(err))
   }
  
+  
+  // 내가 스크랩 한 게시글 클릭 시 스크랩한 게시글 가져오기
+  const getScrappedArticle = function(){
+    axios({
+      method: 'get',
+      url : `${ACCOUNT_API_URL}/article_scrap/`,
+      headers: {
+        Authorization: `Token ${token.value}`
+      }
+    })
+    .then((res)=>{
+      console.log('스크랩 게시글 가져옴')
+      console.log(res)
+      scrappedArticle.value = res.data
+      console.log(scrappedArticle)
+    })
+    .catch(err => console.log(err))
+  }
 
   const updateInfo = function (payload) {
     axios ({
@@ -144,10 +163,10 @@ export const useAccountStore = defineStore('account', () => {
 
   return {
     ACCOUNT_API_URL, token, isLogin, userInfo, 
-    scrappedPolicy,
+    scrappedPolicy, scrappedArticle,
     createUser, logIn, logOut,
     getUserInfo, updateInfo, goUpdatePwPage, updatePassword, 
-    getScrappedPolicy,
+    getScrappedPolicy, getScrappedArticle,
 
   }
 }, { persist: true })
