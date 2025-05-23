@@ -4,5 +4,6 @@ from .serializers import CustomLoginSerializer
 # Create your views here.
 
 
+
 class CustomLoginView(LoginView):
     serializer_class = CustomLoginSerializer
