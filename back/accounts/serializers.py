@@ -61,3 +61,11 @@ class CustomLoginSerializer(serializers.Serializer):
             return attrs
         else:
             raise serializers.ValidationError("이메일과 비밀번호를 모두 입력해주세요")
+
+# user페이지 - 회원정보 출력, 수정용 시리얼라이저
+
+class CustomUserDetailsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ('id', 'email', 'username', 'nickname', 'birthdate', 'phonenum', 'gender')
+        read_only_fields = ('id', 'email', 'username', 'birthdate','gender')
