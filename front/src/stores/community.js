@@ -159,10 +159,25 @@ export const useCommunityStore = defineStore('community', () => {
     }
   }
 
+  const scrapArticle = function(article_id){
+    axios({
+      method: 'post',
+      url : `${COMMUNITY_API_URL}/article_detail/${article_id}/scrap/`,
+      headers : {
+          Authorization: `Token ${token.value}`
+        },
+    })
+    .then(res => {
+      console.log('스크랩 성공')
+      console.log(res)
+    })
+    .catch(err => console.log(err))
+  }
   return { 
     articles, article, 
     comments,
     getArticles, createArticle, getArticle, updateArticle, deleteArticles,
-    getComments, createComment, deleteComment
+    getComments, createComment, deleteComment,
+    scrapArticle,
   }
 })

@@ -16,7 +16,10 @@
         <button @click.prevent="onDeleteArticle">삭제</button>
       </div>
   </div>
-
+  <!-- 스크랩 버튼 -->
+   <!-- 스크랩 이미 되어있으면 스크랩 취소 -> delete -->
+   <!-- 스크랩 안되어있으면 스크랩 버튼 -> post -->
+   <button @click.prevent="onScrapArticle">스크랩하기</button>
   <!-- 댓글 리스트 -->
   <div class="comments">
     <div v-for="comment in communityStore.comments" :key="comment.id">
@@ -81,6 +84,14 @@ const onDeleteComment = async (comment_id) => {
   await communityStore.getComments(article_id)
 }
 
+// 게시글 스크랩
+const onScrapArticle = function(){
+  // const scrappedInfo = {
+  //   // user : accountStore.userInfo.id,
+  //   article : route.params.article_id
+  // }
+  communityStore.scrapArticle(route.params.article_id)
+}
 // 페이지 진입 시 게시글 + 댓글 불러오기
 onMounted(() => {
   communityStore.getArticle(route.params.article_id)

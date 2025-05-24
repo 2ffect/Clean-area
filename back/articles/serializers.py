@@ -43,4 +43,4 @@ class ArticleScrapSerializer(serializers.ModelSerializer):
     class Meta:
         model = ArticleScrap
         fields = ('id', 'user', 'article')
-        read_only_fields = ('user')
+        read_only_fields = ('user',)

@@ -88,17 +88,19 @@ def article_comment_delete(request, article_id, comment_id):
 # 게시글 스크랩 (로그인 된 사용자만 가능)
 @api_view(['POST', 'DELETE'])
 @permission_classes([IsAuthenticated])
-def article_scrap(request):
+def article_scrap(request, article_id):
     # 현재 user의 pk
     # 현재 게시글의 pk
     if request.method == 'POST':
-        serializer = ArticleScrapSerializer(data=request.data)
+        print(request.data)
+        serializer = ArticleScrapSerializer(data={'article': article_id})
         if serializer.is_valid():
             serializer.save(user=request.user)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
+
     
     if request.method == 'DELETE':
-        article_id = request.data.get('article')
+        # article_id = request.data.get('article')
 
         article = ArticleScrap.objects.filter(user=request.user, article=article_id)
         article.delete()
