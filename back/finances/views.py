@@ -1,19 +1,21 @@
-from django.shortcuts import render
-
 from django.conf import settings
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
 from rest_framework import status
-import requests
+from datetime import datetime, timedelta
+import requests, pytz, certifi
 
-from .models import DepositProduct, DepositOption, SavingProduct, SavingOption
-from .serializers import DepositProductWithOptionsSerializer, SavingProductWithOptionsSerializer
+from .models import DepositProduct, DepositOption, SavingProduct, SavingOption, Exchange
+from .serializers import DepositProductWithOptionsSerializer, SavingProductWithOptionsSerializer, ExchangeSerializer
 
 # Create your views here.
 
 FINANCE_API_KEY = settings.FINANCE_API_KEY
+EXCHANGE_API_KEY = settings.EXCHANGE_API_KEY
+
 DEPOSIT_URL = 'http://finlife.fss.or.kr/finlifeapi/depositProductsSearch.json'
 SAVING_URL = 'http://finlife.fss.or.kr/finlifeapi/savingProductsSearch.json'
+EXCHANGE_URL = 'https://www.koreaexim.go.kr/site/program/financial/exchangeJSON'
 
 # 예금 저장
 @api_view(['GET'])
@@ -92,6 +94,59 @@ def save_saving_data(request):
 
     return Response({'message': '정기적금 데이터 저장 완료'}, status=status.HTTP_200_OK)
 
+# 환율 저장
+def get_search_date():
+    kst = pytz.timezone('Asia/Seoul')
+    now = datetime.now(kst)
+    # 오전 11시 이전이면 하루 전 날짜
+    target_date = now if now.hour >= 11 else now - timedelta(days=1)
+
+    # 주말 보정: 토요일 또는 일요일의 경우, 직전 금요일 4로 맞춤
+    while target_date.weekday() >= 5:  # 5: 토요일, 6: 일요일
+        target_date -= timedelta(days=1)
+
+    return target_date.strftime('%Y%m%d')
+
+
+# 환율 정보 저장
+@api_view(['GET'])
+def save_exchange_data(request):
+    params = {
+        'authkey': EXCHANGE_API_KEY,
+        'searchdate': get_search_date(),
+        'data': 'AP01',
+    }
+    response = requests.get(EXCHANGE_URL, params=params, verify=False)
+    data = response.json()
+
+    print("API 응답 데이터:", data)  # 실제 데이터 확인
+
+    if not isinstance(data, list):
+        return Response({'message': 'API 오류 또는 환율 정보 없음', 'raw': data}, status=status.HTTP_400_BAD_REQUEST)
+
+    Exchange.objects.all().delete()
+
+    success_count = 0
+    for item in data:
+        try:
+            Exchange.objects.create(
+                cur_unit=item.get('cur_unit', ''),
+                cur_nm=item.get('cur_nm', ''),
+                ttb=item.get('ttb', ''),
+                tts=item.get('tts', ''),
+                deal_bas_r=item.get('deal_bas_r', ''),
+                bkpr=item.get('bkpr', ''),
+                yy_efee_r=item.get('yy_efee_r', ''),
+                ten_dd_efee_r=item.get('ten_dd_efee_r', ''),
+                kftc_deal_bas_r=item.get('kftc_deal_bas_r', ''),
+                kftc_bkpr=item.get('kftc_bkpr', ''),
+            )
+            success_count += 1
+        except Exception as e:
+            print(f"저장 에러: {e}, 데이터: {item}")
+
+    return Response({'message': f'환율 데이터 저장 완료 ({success_count}건 저장됨)'}, status=status.HTTP_200_OK)
+
 
 # 예금 데이터 가져오기 (상품명 + 옵션)
 @api_view(['GET'])
@@ -105,4 +160,11 @@ def deposit_products(request):
 def saving_products(request):
     products = SavingProduct.objects.all()
     serializer = SavingProductWithOptionsSerializer(products, many=True)
+    return Response(serializer.data, status=status.HTTP_200_OK)
+
+# 환율 정보 전체 조회
+@api_view(['GET'])
+def exchange_rates(request):
+    exchanges = Exchange.objects.all()
+    serializer = ExchangeSerializer(exchanges, many=True)
     return Response(serializer.data, status=status.HTTP_200_OK)
