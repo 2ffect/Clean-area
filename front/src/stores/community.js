@@ -19,6 +19,7 @@ export const useCommunityStore = defineStore('community', () => {
   const router = useRouter()
 
   const comments = ref([])
+  const isScrapped = ref(false)
 
   console.log(token.value)
   const COMMUNITY_API_URL = 'http://127.0.0.1:8000/community'
@@ -159,6 +160,7 @@ export const useCommunityStore = defineStore('community', () => {
     }
   }
 
+  // 게시글 스크랩 
   const scrapArticle = function(article_id){
     axios({
       method: 'post',
@@ -170,14 +172,49 @@ export const useCommunityStore = defineStore('community', () => {
     .then(res => {
       console.log('스크랩 성공')
       console.log(res)
+      isScrapped.value = true
     })
     .catch(err => console.log(err))
   }
+
+  // 게시글 스크랩 취소
+  const unscrapArticle = function(article_id){
+    axios({
+      method: 'delete',
+      url : `${COMMUNITY_API_URL}/article_detail/${article_id}/scrap/`,
+      headers : {
+          Authorization: `Token ${token.value}`
+        },
+    })
+    .then(res => {
+      console.log('스크랩 취소')
+      isScrapped.value = false
+    })
+    .catch(err => console.log(err.data))
+  }
+
+  // scrap 여부 확인
+  const checkIfScrapped = async (article_id) => {
+    try {
+      const res = await axios.get(`${COMMUNITY_API_URL}/article_detail/${article_id}/is_scrapped/`, {
+        headers: {
+          Authorization: `Token ${token.value}`
+        }
+      })
+      isScrapped.value = res.data.is_scrapped
+    } catch (err) {
+      console.error('스크랩 여부 확인 실패', err)
+      isScrapped.value = false
+    }
+  }
+
   return { 
     articles, article, 
     comments,
+    isScrapped,
     getArticles, createArticle, getArticle, updateArticle, deleteArticles,
     getComments, createComment, deleteComment,
-    scrapArticle,
+    scrapArticle, unscrapArticle, checkIfScrapped,
+    
   }
 })

@@ -105,3 +105,10 @@ def article_scrap(request, article_id):
         article = ArticleScrap.objects.filter(user=request.user, article=article_id)
         article.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+    
+# isScrapped 확인
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def is_article_scrapped(request, article_id):
+    exists = ArticleScrap.objects.filter(user=request.user, article_id=article_id).exists()
+    return Response({'is_scrapped': exists}, status=status.HTTP_200_OK)
