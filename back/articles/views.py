@@ -1,6 +1,6 @@
 from django.shortcuts import render
-from .serializers import ArticleListSerializer, ArticleCreateSerializer, CommentSerializer
-from .models import Article, Comment
+from .serializers import ArticleListSerializer, ArticleCreateSerializer, CommentSerializer, ArticleScrapSerializer
+from .models import Article, Comment, ArticleScrap
 
 from rest_framework.response import Response
 from rest_framework.decorators import api_view, permission_classes
@@ -84,3 +84,31 @@ def article_comment_delete(request, article_id, comment_id):
     
     comment.delete()
     return Response(status=status.HTTP_204_NO_CONTENT)
+
+# 게시글 스크랩 (로그인 된 사용자만 가능)
+@api_view(['POST', 'DELETE'])
+@permission_classes([IsAuthenticated])
+def article_scrap(request, article_id):
+    # 현재 user의 pk
+    # 현재 게시글의 pk
+    if request.method == 'POST':
+        print(request.data)
+        serializer = ArticleScrapSerializer(data={'article': article_id})
+        if serializer.is_valid():
+            serializer.save(user=request.user)
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+    
+    if request.method == 'DELETE':
+        # article_id = request.data.get('article')
+
+        article = ArticleScrap.objects.filter(user=request.user, article=article_id)
+        article.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+    
+# isScrapped 확인
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def is_article_scrapped(request, article_id):
+    exists = ArticleScrap.objects.filter(user=request.user, article_id=article_id).exists()
+    return Response({'is_scrapped': exists}, status=status.HTTP_200_OK)
