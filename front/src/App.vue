@@ -3,7 +3,7 @@
     <nav class="navbar">
       <div class="nav-left">
         <RouterLink :to="{name: 'home'}" class="logo">오팀장나라</RouterLink>
-        <RouterLink :to="{name: 'policy'}">청년정책</RouterLink> | 
+        <RouterLink :to="{name: 'policy_main'}">청년정책</RouterLink> | 
         <RouterLink :to="{name: 'map'}">청년센터찾기</RouterLink> | 
         <span class="nav-link" @click="goToCommunity">커뮤니티</span> | 
       </div>

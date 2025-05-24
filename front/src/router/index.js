@@ -15,6 +15,13 @@ import PassWord from '@/views/UserPage/PassWord.vue'
 import ArticleDetail from '@/views/Community/ArticleDetail.vue'
 import ArticleCreate from '@/views/Community/ArticleCreate.vue'
 import ArticleUpdate from '@/views/Community/ArticleUpdate.vue'
+import PolicyMain from '@/views/Policy/PolicyMain.vue'
+import FinancePolicy from '@/views/Policy/FinancePolicy.vue'
+import JobPolicy from '@/views/Policy/JobPolicy.vue'
+import GlobalPolicy from '@/views/Policy/GlobalPolicy.vue'
+import Deposit from '@/views/Policy/Finance/Deposit.vue'
+import Saving from '@/views/Policy/Finance/Saving.vue'
+import Info from '@/views/Policy/Finance/Info.vue'
 
 
 const router = createRouter({
@@ -38,7 +45,48 @@ const router = createRouter({
     {
       path: '/policy',
       name: 'policy',
-      component: Policy
+      component: Policy,
+      children: [
+        {
+          path: '',
+          name: 'policy_main',
+          component: PolicyMain
+        },
+        {
+          path: '/finance_policy',
+          name: 'finance_policy',
+          component: FinancePolicy,
+        },
+        {
+          path: '/job_policy',
+          name: 'job_policy',
+          component: JobPolicy
+        },
+        {
+          path: '/global_policy',
+          name: 'global_policy',
+          component: GlobalPolicy
+        },
+        {
+          path: '/finance',
+          name: 'deposit',
+          component: Deposit
+        },
+        {
+          path: '/finance_saving',
+          name: 'saving',
+          component: Saving,
+        },
+        {
+          path: '/finance_info',
+          name: 'info',
+          component: Info,
+        }
+      ]
+      },
+      {
+
+    
     },
     {
       path: '/map',
