@@ -45,7 +45,8 @@
   }
 
   const userinfo = function(){
-    accountStore.getUserInfo()
+    const shouldRedirect = true
+    accountStore.getUserInfo(shouldRedirect)
   }
 
   const goToCommunity = () => {
