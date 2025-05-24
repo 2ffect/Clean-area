@@ -30,9 +30,10 @@ class ArticleListSerializer(serializers.ModelSerializer):
 # 댓글 시리얼라이즈
 class CommentSerializer(serializers.ModelSerializer):
     nickname = serializers.CharField(source='user.nickname', read_only=True)
+    user_id = serializers.IntegerField(source='user.id', read_only=True)
 
     class Meta:
         model = Comment
-        fields = ('id', 'content', 'created_at', 'nickname')
+        fields = ('id', 'content', 'created_at', 'nickname', 'user_id')
 
         read_only_fields = ('article', 'user')
