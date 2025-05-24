@@ -10,13 +10,16 @@
             <br>
             <button type="submit">수정</button>
         </form>
+        <RouterLink :to="{name:'article_detail', params:{'article_id': route.params.article_id}}">
+            <button>수정 취소</button>
+        </RouterLink>
     </div>
 </template>
 
 <script setup>
 // put 요청
 import { ref, computed, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, RouterLink } from 'vue-router'
 import { useCommunityStore } from '@/stores/community'
 const communityStore = useCommunityStore()
 const route = useRoute()
