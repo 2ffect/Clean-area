@@ -5,4 +5,8 @@ urlpatterns = [
     path('list/', views.article_list),
     path('article_create/', views.article_create),
     path('article_detail/<int:article_id>/', views.article_detail),
+    # 댓글 목록 읽기 / 쓰기
+    path('article_detail/<int:article_id>/comments/', views.article_comments),
+    # 댓글 삭제하기
+    path('article_detail/<int:article_id>/comment_delete/<int:comment_id>/', views.article_comment_delete),
 ]

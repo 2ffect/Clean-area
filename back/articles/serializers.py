@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Article
+from .models import Article, Comment
 
 # 스크랩 시리얼라이즈
 class ArticleSerializer(serializers.ModelSerializer):
@@ -25,3 +25,13 @@ class ArticleListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Article
         fields = ('id', 'title', 'user', 'nickname')
+
+# 댓글 시리얼라이즈
+class CommentSerializer(serializers.ModelSerializer):
+    nickname = serializers.CharField(source='user.nickname', read_only=True)
+
+    class Meta:
+        model = Comment
+        fields = ('id', 'content', 'created_at', 'nickname')
+
+        read_only_fields = ('article', 'user')
