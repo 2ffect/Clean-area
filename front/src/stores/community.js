@@ -12,8 +12,10 @@ export const useCommunityStore = defineStore('community', () => {
   // token은 객체로 넘어옴.. token.value를 token에 넣고, token은 반응형이니까
   // token.value.. 로 해야..
   // 모르겟다.. 
-  const token = computed(()=> accountStore.token.value)
+  const token = computed(()=> accountStore.token)
   const articles = ref([])
+  // 게시글 디테일
+  const article = ref([])
   const router = useRouter()
 
   console.log(token.value)
@@ -46,16 +48,42 @@ export const useCommunityStore = defineStore('community', () => {
     .catch(err => console.log(err.data))
   }
   // 게시글 디테일 조회
-  const getArticle = function(){
+  const getArticle = function(article_id){
     axios({
       method: 'get',
-      url: `${COMMUNITY_API_URL}/`
+      url: `${COMMUNITY_API_URL}/article_detail/${article_id}/`,
+      headers: {
+        Authorization: `Token ${token.value}`
+      },
+    })
+    .then(res => {
+      console.log(res)
+      article.value = res.data
 
     })
+    .catch(err => console.log(err))
   }
   
+  //게시글 수정
+  const updateArticle = function(payload, article_id){
+    axios({
+      method:'put',
+      url: `${COMMUNITY_API_URL}/article_detail/${article_id}/`,
+      headers: {
+        Authorization: `Token ${token.value}`
+      },
+      data: payload
+    })
+    .then(res => {
+      console.log(res)
+      article.value = res.data
+      router.push({name:'article_detail', params:{'article_id': article_id}})
+    })
+    .catch(err => console.log(err.data))
+  }
+
   return { 
-    articles, 
-    getArticles, createArticle
+    articles, article,
+    getArticles, createArticle, getArticle, updateArticle,
   }
 })
