@@ -17,7 +17,18 @@ export const useCommunityStore = defineStore('community', () => {
       articles.value = res.data}
     )
   }
-
+  // 게시글 create
+  const createArticle = function(payload){
+    axios({
+      method: 'post',
+      url: `${COMMUNITY_API_URL}/article_create/`,
+      data: payload
+    })
+    .then(res => {
+      console.log(res)
+      
+    })
+  }
   // 게시글 디테일 조회
   const getArticle = function(){
     axios({
@@ -26,7 +37,7 @@ export const useCommunityStore = defineStore('community', () => {
 
     })
   }
-
+  
   return { 
     articles, 
     getArticles,
