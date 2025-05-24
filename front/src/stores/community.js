@@ -100,8 +100,26 @@ export const useCommunityStore = defineStore('community', () => {
     })
     .catch(err => console.log(err.data))
   }
+
+  // 게시글 삭제
+  const deleteArticles = function(article_id){
+    axios({
+      method: 'delete',
+      url: `${COMMUNITY_API_URL}/article_detail/${article_id}/`,
+      headers: {
+        Authorization: `Token ${token.value}`
+      },
+    })
+    .then(res => {
+      console.log('게시글 삭제 완료')
+      router.push({name: 'community'})
+    })
+    .catch(err => console.log(err.data))
+  }
   return { 
-    articles, article, comments,
-    getArticles, createArticle, getArticle, updateArticle, getComments,
+    articles, article, 
+    comments,
+    getArticles, createArticle, getArticle, updateArticle, deleteArticles,
+    getComments,
   }
 })

@@ -3,13 +3,20 @@
     <h1>게시글 디테일 페이지</h1>
   <!-- 게시글의 디테일 -->
     <div>
+      <RouterLink :to="{ name: 'community'}">
+        <button>목록 보기</button>
+      </RouterLink>
       <p>제목: {{ communityStore.article.title }}</p>
       <p>작성자: {{ communityStore.article.nickname }}</p>
       <p>작성시간: {{ communityStore.article.created_at }}</p>
       <p>내용: {{ communityStore.article.content }}</p>
-      <RouterLink v-if="isAuthor" :to="{ name: 'article_update', params: { article_id: communityStore.article.id }}">
-        <button>수정</button>
-      </RouterLink>
+      <div v-if="isAuthor">
+        <RouterLink  :to="{ name: 'article_update', params: { article_id: communityStore.article.id }}">
+          <button>수정</button>
+        </RouterLink>
+        <button @click.prevent="onDeleteArticle">삭제</button>
+      </div>
+      
     </div>
     <!-- 댓글 -->
      <div class="comments">
@@ -39,6 +46,10 @@ const isAuthor = computed(() => {
     accountStore.userInfo.id === communityStore.article.user_id
   )
 })
+
+const onDeleteArticle = function(){
+  communityStore.deleteArticles(route.params.article_id)
+}
 
 onMounted(()=>{
   // router.params.article_id

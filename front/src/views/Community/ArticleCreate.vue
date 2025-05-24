@@ -11,12 +11,17 @@
       <br>
       <button type="submit">게시하기</button>
     </form>
+    <RouterLink :to="{name:'community'}">
+      <button>작성 취소</button>
+    </RouterLink>
   </div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import { RouterLink } from 'vue-router'
 import { useCommunityStore } from '@/stores/community.js'
+
 const title = ref(null)
 const content = ref(null)
 const communityStore = useCommunityStore()
