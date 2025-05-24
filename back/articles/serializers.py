@@ -21,10 +21,11 @@ class ArticleCreateSerializer(serializers.ModelSerializer):
 # 게시글 리스트 시리얼라이즈
 class ArticleListSerializer(serializers.ModelSerializer):
     nickname = serializers.CharField(source='user.nickname', read_only=True)
+    user_id = serializers.IntegerField(source='user.id', read_only=True)
 
     class Meta:
         model = Article
-        fields = ('id', 'title','content', 'created_at', 'user', 'nickname')
+        fields = ('id', 'title','content', 'created_at', 'user', 'nickname', 'user_id', )
 
 # 댓글 시리얼라이즈
 class CommentSerializer(serializers.ModelSerializer):

@@ -5,7 +5,7 @@
         <RouterLink :to="{name: 'home'}" class="logo">오팀장나라</RouterLink>
         <RouterLink :to="{name: 'policy'}">청년정책</RouterLink> | 
         <RouterLink :to="{name: 'map'}">청년센터찾기</RouterLink> | 
-        <RouterLink :to="{name: 'community'}">커뮤니티</RouterLink> | 
+        <span class="nav-link" @click="goToCommunity">커뮤니티</span> | 
       </div>
       
       <div class="nav-right">
@@ -32,9 +32,13 @@
 </template>
 
 <script setup>
-  import { RouterView, RouterLink } from 'vue-router'
+  import { watch } from 'vue'
+  import { RouterView, RouterLink, useRouter, useRoute } from 'vue-router'
   import { useAccountStore } from '@/stores/accounts.js'
   const accountStore = useAccountStore()
+  const router = useRouter()
+  const route = useRoute()
+
 
   const logout = function(){
     accountStore.logOut()
@@ -43,6 +47,16 @@
   const userinfo = function(){
     accountStore.getUserInfo()
   }
+
+  const goToCommunity = () => {
+
+    if (!accountStore.isLogin) {
+      alert('로그인해야 이용 가능합니다.')
+      return
+    }
+    router.push({ name: 'community' })
+  }
+
 </script>
 
 <style scoped>
@@ -71,10 +85,12 @@
   font-weight: 500;
 }
 
+.nav-link:hover,
 .navbar a:hover,
 .navbar button:hover {
   color: #007bff;
 }
+
 
 .navbar button {
   background: none;

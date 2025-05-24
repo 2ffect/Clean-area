@@ -9,11 +9,18 @@ export const useAccountStore = defineStore('account', () => {
   const userInfo = ref('')
   const scrappedPolicy = ref('')
   const scrappedArticle = ref('')
+  const mustLoginRedirect = ref(false)
+
   const ACCOUNT_API_URL = 'http://127.0.0.1:8000/accounts'
   const isLogin = computed(() =>{
     return token.value ? true : false
   })
   const router = useRouter()
+
+  // ✅ 로그인 필요 alert 상태 설정
+  const setMustLoginRedirect = (value) => {
+    mustLoginRedirect.value = value
+  }
 
   const createUser = function (payload) {
     axios ({
@@ -43,6 +50,7 @@ export const useAccountStore = defineStore('account', () => {
         console.log('로그인 성공')
         // console.log(res)
         token.value = res.data.key
+        getUserInfo()
         router.push({name:'home'})
       })
       .catch(err => console.log(err.data))
@@ -59,16 +67,17 @@ export const useAccountStore = defineStore('account', () => {
     .then((res) => {
       console.log('로그아웃 성공')
       token.value = ''
+      userInfo.value = null
       router.push({name:'home'})
     })
     .catch(err => console.log(err.data))
   }
 
   // 마이페이지 클릭 시 유저 정보 가져오기
-  const getUserInfo = function () {
+  const getUserInfo = function (shouldRedirect = false) {
     axios({
       method: 'get',
-      url : `${ACCOUNT_API_URL}/user/`,
+      url: `${ACCOUNT_API_URL}/user/`,
       headers: {
         Authorization: `Token ${token.value}`
       }
@@ -77,7 +86,10 @@ export const useAccountStore = defineStore('account', () => {
       console.log('유저정보 가져옴')
       console.log(res)
       userInfo.value = res.data
-      router.push({name:'user_info'})
+
+      if (shouldRedirect) {
+        router.push({ name: 'user_info' })
+      }
     })
     .catch(err => console.log(err))
   }
@@ -167,6 +179,7 @@ export const useAccountStore = defineStore('account', () => {
     createUser, logIn, logOut,
     getUserInfo, updateInfo, goUpdatePwPage, updatePassword, 
     getScrappedPolicy, getScrappedArticle,
+    mustLoginRedirect, setMustLoginRedirect,
 
   }
 }, { persist: true })

@@ -68,10 +68,25 @@
 
 
 <script setup>
-  import { RouterView, RouterLink } from 'vue-router'
+  import { watch } from 'vue'
+  import { RouterView, RouterLink, useRoute, useRouter } from 'vue-router'
   import { useAccountStore } from '@/stores/accounts.js'
   const accountStore = useAccountStore()
 
+  // route.query.login_required 변경을 감시
+  watch(
+    () => accountStore.mustLoginRedirect,
+    (val) => {
+      if (val) {
+        alert('로그인해야 이용 가능합니다.')
+        accountStore.setMustLoginRedirect(false) // 다시 false로 초기화
+      }
+    },
+    { immediate: true }
+  )
+  const route = useRoute()
+  const router = useRouter()
+  
   const logout = function(){
     accountStore.logOut()
   }
@@ -79,6 +94,7 @@
   const userinfo = function(){
     accountStore.getUserInfo()
   }
+
 
 </script>
 

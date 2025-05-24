@@ -1,4 +1,4 @@
-from django.shortcuts import get_object_or_404
+from django.shortcuts import render
 from .serializers import ArticleListSerializer, ArticleCreateSerializer, CommentSerializer
 from .models import Article, Comment
 
@@ -8,7 +8,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework import status
 # Create your views here.
 
-# 게시글 조회 비로그인도 가능
+# 게시글 조회, 비로그인도 가능
 @api_view(['GET'])
 def article_list(request):
     articles = Article.objects.all()
@@ -29,16 +29,17 @@ def article_create(request):
 @api_view(['GET', 'PUT', 'DELETE'])
 @permission_classes([IsAuthenticated])
 def article_detail(request, article_id):
-    article = get_object_or_404(Article, id=article_id)
+    article = Article.objects.get(id=article_id)
 
     # 디테일 가져오기
     if request.method == 'GET':
         serializer = ArticleListSerializer(article)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
-    # 작성자인지 확인
+    # 수정 또는 삭제는 작성자만 가능
     if request.user != article.user:
-        return Response({'error': '게시글 수정/삭제는 작성자만 가능합니다.'}, status=status.HTTP_403_FORBIDDEN)
+        return Response({'error': '게시글 수정/삭제는 작성자만 가능합니다.'},
+                        status=status.HTTP_403_FORBIDDEN)
     
     # 수정
     if request.method == 'PUT':
@@ -56,8 +57,7 @@ def article_detail(request, article_id):
 @api_view(['GET', 'POST'])
 @permission_classes([IsAuthenticated])
 def article_comments(request, article_id):
-    article = get_object_or_404(Article, id=article_id)
-
+    article = Article.objects.get(id=article_id)
     # 댓글 가져오기
     if request.method == 'GET':
         comments = Comment.objects.filter(article=article)
@@ -75,12 +75,12 @@ def article_comments(request, article_id):
 @api_view(['DELETE'])
 @permission_classes([IsAuthenticated])
 def article_comment_delete(request, article_id, comment_id):
-    comment = get_object_or_404(Comment, id=comment_id, article_id=article_id)
+    comment = Comment.objects.get(id=comment_id, article_id=article_id)
     
-    # 댓글 작성자인지 확인
+    # 댓글 작성자만 삭제 가능
     if comment.user != request.user:
-        return Response({'error': '댓글 삭제는 작성자만 가능합니다.'}, status=status.HTTP_403_FORBIDDEN)
+        return Response({'error': '게시글 수정/삭제는 작성자만 가능합니다.'},
+                        status=status.HTTP_403_FORBIDDEN)
     
-    # 삭제
     comment.delete()
     return Response(status=status.HTTP_204_NO_CONTENT)

@@ -4,17 +4,26 @@
   <div>
     <ArticleListItem />
   </div>
-  <div>
-    <RouterLink :to="{name: 'article_create'}"><button>게시글 작성</button></RouterLink>
-  </div>
+    <div v-if="accountStore.isLogin">
+      <RouterLink :to="{name: 'article_create'}"><button>게시글 작성</button></RouterLink>
+    </div>
 </div>
 
 </template>
 
 <script setup>
+  import { onMounted } from 'vue'
   import { RouterView, RouterLink } from 'vue-router'
+  import { useAccountStore } from '@/stores/accounts';
   import ArticleListItem from '@/views/Community/ArticleListItem.vue'
+  const accountStore = useAccountStore()
 
+  // token이 있을 경우 유저 정보 다시 불러오기
+  onMounted(() => {
+    if (accountStore.token.value && !accountStore.userInfo) {
+      accountStore.getUserInfo()
+    }
+  })
 </script>
 
 <style scoped>

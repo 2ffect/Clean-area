@@ -18,6 +18,8 @@ export const useCommunityStore = defineStore('community', () => {
   const article = ref([])
   const router = useRouter()
 
+  const comments = ref([])
+
   console.log(token.value)
   const COMMUNITY_API_URL = 'http://127.0.0.1:8000/community'
   // 게시글 전체 조회
@@ -82,8 +84,24 @@ export const useCommunityStore = defineStore('community', () => {
     .catch(err => console.log(err.data))
   }
 
+  // 게시글 댓글 가져오기 
+  const getComments = function(article_id) {
+    axios ({
+      method : 'get',
+      url : `${COMMUNITY_API_URL}/article_detail/${article_id}/comments/`,
+      headers : {
+        Authorization: `Token ${token.value}`
+      }
+    })
+    .then(res => {
+      console.log('댓글 가져오기 성공')
+      console.log(res)
+      comments.value = res.data
+    })
+    .catch(err => console.log(err.data))
+  }
   return { 
-    articles, article,
-    getArticles, createArticle, getArticle, updateArticle,
+    articles, article, comments,
+    getArticles, createArticle, getArticle, updateArticle, getComments,
   }
 })

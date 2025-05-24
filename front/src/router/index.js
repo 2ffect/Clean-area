@@ -1,6 +1,7 @@
 import SignUpView from '@/views/UserPage/SignUpView.vue'
 import LogInView from '@/views/UserPage/LogInView.vue'
 import { createRouter, createWebHistory } from 'vue-router'
+import { useAccountStore } from '@/stores/accounts'
 
 import Home from '@/components/Home.vue'
 import Policy from '@/components/Policy.vue'
@@ -98,6 +99,18 @@ const router = createRouter({
       ]
     },
   ],
+  
 })
+
+// 비로그인 상태로 커뮤니티 접근 시 홈으로 돌려보내기
+router.beforeEach((to, from, next) => {
+  const store = useAccountStore()
+  if (to.name === 'community' && !store.isLogin) {
+    store.setMustLoginRedirect(true)
+    return next({ name: 'home' })
+  }
+  next()
+})
+
 
 export default router
