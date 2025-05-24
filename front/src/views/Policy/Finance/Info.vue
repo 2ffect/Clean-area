@@ -1,55 +1,36 @@
 <template>
-  <div class="link-container">
-    <RouterLink
-      :to="{ name: 'deposit' }"
-      class="link-button"
-      :class="{ active: route.name === 'deposit' }"
-    >예금 상품</RouterLink>
-
-    <RouterLink
-      :to="{ name: 'saving' }"
-      class="link-button"
-      :class="{ active: route.name === 'saving' }"
-    >적금 상품</RouterLink>
-
-    <RouterLink
-      :to="{ name: 'info' }"
-      class="link-button"
-      :class="{ active: route.name === 'info' }"
-    >주식 정보</RouterLink>
-  </div>
+  <h1>주식 정보</h1>
 </template>
 
 <script setup>
-import { RouterLink, useRoute } from 'vue-router'
+import { ref, onMounted, watch } from 'vue'
+import { useRoute, RouterLink } from 'vue-router'
+import { fetchBanks, fetchDepositProducts } from '@/stores/finances.js'
+
 const route = useRoute()
+const banks = ref([])
+const products = ref([])
+const selectedBank = ref('')
+
+// 데이터 불러오는 함수
+const getDepositProducts = () => {
+  fetchDepositProducts(selectedBank.value)
+    .then(res => products.value = res.data)
+}
+
+// 최초 마운트 시
+onMounted(() => {
+  fetchBanks().then(res => banks.value = res.data.banks)
+  getDepositProducts()
+})
+
+// 라우트 변경 감지 시 다시 불러오기
+watch(() => route.fullPath, () => {
+  getDepositProducts()
+})
 </script>
 
+
 <style scoped>
-.link-container {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  margin-top: 40px;
-}
 
-.link-button {
-  background-color: #e0e0e0;
-  color: #333;
-  padding: 12px 24px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-size: 18px;
-  font-weight: bold;
-  transition: all 0.3s ease;
-}
-
-.link-button:hover {
-  background-color: #d0d0d0;
-}
-
-.link-button.active {
-  background-color: #0064ff;
-  color: white;
-}
 </style>

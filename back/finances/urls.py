@@ -16,4 +16,11 @@ urlpatterns = [
   path('exchange/save/', views.save_exchange_data),
   # DB에 있는 환율 데이터 호출
   path('exchange/', views.exchange_rates),
+
+  # 예금 상품 가져오기
+  path('deposit-products/', views.deposit_products),
+  # 적금 상품 가져오기
+  path('saving-products/', views.saving_products),
+  # 은행명 가져오기
+  path('banks/', views.bank_list),
 ]

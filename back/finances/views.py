@@ -168,3 +168,35 @@ def exchange_rates(request):
     exchanges = Exchange.objects.all()
     serializer = ExchangeSerializer(exchanges, many=True)
     return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+###
+# 예금 상품 리스트 조회 (은행 필터링 가능)
+@api_view(['GET'])
+def deposit_products(request):
+    bank = request.GET.get('bank')
+    if bank:
+        products = DepositProduct.objects.filter(kor_co_nm=bank)
+    else:
+        products = DepositProduct.objects.all()
+    serializer = DepositProductWithOptionsSerializer(products, many=True)
+    return Response(serializer.data)
+
+# 적금 상품 리스트 조회 (은행 필터링 가능)
+@api_view(['GET'])
+def saving_products(request):
+    bank = request.GET.get('bank')
+    if bank:
+        products = SavingProduct.objects.filter(kor_co_nm=bank)
+    else:
+        products = SavingProduct.objects.all()
+    serializer = SavingProductWithOptionsSerializer(products, many=True)
+    return Response(serializer.data)
+
+# 예금 + 적금 전체 은행 목록 조회
+@api_view(['GET'])
+def bank_list(request):
+    deposit_banks = DepositProduct.objects.values_list('kor_co_nm', flat=True)
+    saving_banks = SavingProduct.objects.values_list('kor_co_nm', flat=True)
+    all_banks = sorted(set(deposit_banks).union(saving_banks))
+    return Response({"banks": all_banks})
