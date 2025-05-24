@@ -1,0 +1,14 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+  # API 호출로 예금 상품 정보 가져오기 + 저장 
+  path('deposit-products/save/', views.save_deposit_data),
+  # DB에 있는 예금 상품 리스트 호출
+  path('deposit-products/', views.deposit_products),
+  
+  # API 호출로 적금 상품 정보 가져오기 + 저장 
+  path('saving-products/save/', views.save_saving_data),
+  # DB에 있는 예금 상품 리스트 호출
+  path('saving-products/', views.saving_products),
+]
