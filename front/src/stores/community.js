@@ -100,7 +100,7 @@ export const useCommunityStore = defineStore('community', () => {
     })
     .catch(err => console.log(err.data))
   }
-
+  
   // 게시글 삭제
   const deleteArticles = function(article_id){
     axios({
@@ -116,10 +116,53 @@ export const useCommunityStore = defineStore('community', () => {
     })
     .catch(err => console.log(err.data))
   }
+
+
+
+  // 게시글 댓글 작성하기
+  const createComment = async function(payload, article_id) {
+    try {
+      await axios({
+        method: 'post',
+        url: `${COMMUNITY_API_URL}/article_detail/${article_id}/comments/`,
+        headers: {
+          Authorization: `Token ${token.value}`
+        },
+        data: payload
+      })
+      console.log('댓글 작성 성공')
+      // 댓글 push하지 않고 목록을 새로 가져오세요 (상위에서 호출)
+    } catch (err) {
+      console.error(err)
+    }
+  }
+
+
+  // # 댓글 삭제하기
+  //   path('article_detail/<int:article_id>/comment_delete/<int:comment_id>/'
+  const deleteComment = async function(article_id, comment_id) {
+    try {
+      await axios({
+        method : 'delete',
+        url : `${COMMUNITY_API_URL}/article_detail/${article_id}/comment_delete/${comment_id}/`,
+        headers : {
+          Authorization: `Token ${token.value}`
+        }
+      })
+      console.log('댓글 삭제 성공')
+
+      // 삭제 후 리스트 갱신
+      await getComments(article_id)
+
+    } catch (err) {
+      console.error('댓글 삭제 실패', err)
+    }
+  }
+
   return { 
     articles, article, 
     comments,
     getArticles, createArticle, getArticle, updateArticle, deleteArticles,
-    getComments,
+    getComments, createComment, deleteComment
   }
 })
