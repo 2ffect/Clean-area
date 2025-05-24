@@ -13,6 +13,7 @@ import ArticleScrap from '@/views/UserPage/ArticleScrap.vue'
 import PassWord from '@/views/UserPage/PassWord.vue'
 import ArticleDetail from '@/views/Community/ArticleDetail.vue'
 import ArticleCreate from '@/views/Community/ArticleCreate.vue'
+import ArticleUpdate from '@/views/Community/ArticleUpdate.vue'
 
 
 const router = createRouter({
@@ -64,6 +65,11 @@ const router = createRouter({
       path: '/article_detail/:article_id',
       name: 'article_detail',
       component: ArticleDetail
+    },
+    {
+      path: '/article_update/:article_id',
+      name: 'article_update',
+      component: ArticleUpdate
     },
     {
       path: '/user',

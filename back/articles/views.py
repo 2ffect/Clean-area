@@ -33,7 +33,7 @@ def article_detail(request, article_id):
 
     # 디테일 가져오기
     if request.method == 'GET':
-        serializer = ArticleCreateSerializer(article)
+        serializer = ArticleListSerializer(article)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
     # 작성자인지 확인

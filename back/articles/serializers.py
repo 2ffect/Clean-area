@@ -24,7 +24,7 @@ class ArticleListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Article
-        fields = ('id', 'title', 'user', 'nickname')
+        fields = ('id', 'title','content', 'created_at', 'user', 'nickname')
 
 # 댓글 시리얼라이즈
 class CommentSerializer(serializers.ModelSerializer):
