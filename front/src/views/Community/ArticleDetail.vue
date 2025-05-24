@@ -16,7 +16,6 @@
         </RouterLink>
         <button @click.prevent="onDeleteArticle">삭제</button>
       </div>
-      
     </div>
     <!-- 댓글 -->
      <div class="comments">
@@ -26,6 +25,7 @@
           <span>{{ comment.nickname }}</span> : <span>{{ comment.content }}</span> <span>{{ comment.created_at }}</span>
         </div>
      </div>
+
 </div>
 </template>
 

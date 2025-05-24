@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Article, Comment
+from .models import Article, Comment, ArticleScrap
 
 # 스크랩 시리얼라이즈
 class ArticleSerializer(serializers.ModelSerializer):
@@ -36,3 +36,10 @@ class CommentSerializer(serializers.ModelSerializer):
         fields = ('id', 'content', 'created_at', 'nickname')
 
         read_only_fields = ('article', 'user')
+
+# 게시글 스크랩 시리얼라이저
+class ArticleScrapSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ArticleScrap
+        fields = ('id', 'user', 'article')
+        read_only_fields = ('user')

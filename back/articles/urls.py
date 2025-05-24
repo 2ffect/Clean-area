@@ -9,4 +9,5 @@ urlpatterns = [
     path('article_detail/<int:article_id>/comments/', views.article_comments),
     # 댓글 삭제하기
     path('article_detail/<int:article_id>/comment_delete/<int:comment_id>/', views.article_comment_delete),
+    path('article_detail/<int:article_id>/scrap', views.article_scrap)
 ]
