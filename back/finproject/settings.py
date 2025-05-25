@@ -31,7 +31,6 @@ FINANCE_API_KEY = env('FINANCE_API_KEY')
 EXCHANGE_API_KEY = env('EXCHANGE_API_KEY')
 POLICY_API_KEY = env('POLICY_API_KEY')
 YOUTUBE_API_KEY = env('YOUTUBE_API_KEY')
-
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
