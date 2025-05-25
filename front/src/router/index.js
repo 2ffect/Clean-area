@@ -23,6 +23,7 @@ import Deposit from '@/views/Policy/Finance/Deposit.vue'
 import Saving from '@/views/Policy/Finance/Saving.vue'
 import Info from '@/views/Policy/Finance/Info.vue'
 import FinanceMain from '@/views/Policy/Finance/FinanceMain.vue'
+import Chatbot from '@/views/Chatbot/Chatbot.vue'
 
 
 const router = createRouter({
@@ -150,6 +151,11 @@ const router = createRouter({
         }
       ]
     },
+    {
+      path : '/chatbot',
+      name : 'chatbot',
+      component: Chatbot
+    }
   ],
   
 })

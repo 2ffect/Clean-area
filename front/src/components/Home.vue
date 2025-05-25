@@ -1,147 +1,282 @@
 <template>
   <div class="main-container">
-    <!-- 상단-->
-    <div class="top-section">
-      <!-- 챗봇 -->
-      <div class="chatbot-box">
-        <h2><span class="highlight">청년정책</span>, 챗봇으로 쉽게 찾아보세요!</h2>
-        <p class="subtitle">청년 우대 금융 상품, 청년 취업 정책, 청년 해외 정책 등 키워드로 찾아보아요.</p>
+    <div class="content-wrapper">
+      <!-- 좌측: 채팅창 영역 -->
+      <div class="chat-area">
+        <h2>
+          <span class="highlight">청년정책</span>, 챗봇으로 쉽게 찾아보세요!
+        </h2>
+        <p class="subtitle">
+          청년 우대 금융 상품, 청년 취업 정책, 청년 해외 정책 등 키워드로 찾아보아요.
+        </p>
         <div class="chatbot-content">
-          <div class="left-panel">
-            <h3>새롭게 찾아온 챗봇에게 물어보세요!</h3>
-            <br>
-            <div class="button-grid">
-              <router-link to="" class="chat-button blue">💬 챗봇 바로가기</router-link>
+          <div class="chatbot-chatbox">
+            <Chatbot />
+            <div v-if="!accountStore.isLogin" class="chatbot-overlay">
+              <p class="overlay-text">로그인을 하고 챗봇을 이용해보세요!</p>
             </div>
           </div>
-          <div class="right-panel">
-            <img src="#" alt="챗봇 캐릭터" class="bot-image" />
-          </div>
         </div>
       </div>
-      <!-- 로그인/프로필 -->
-      <div class="login-box">
-        <div class="login-profile">
-          <div v-if="accountStore.isLogin">
-            <span class="links">
-              <RouterLink :to="{ name: 'user_info' }">마이페이지</RouterLink> |
-              <RouterLink :to="{ name: 'policy_scrap' }">스크랩 한 정책</RouterLink> |
-              <RouterLink :to="{ name: 'article_scrap' }">스크랩 한 게시글</RouterLink>
-            </span>
-          </div>
-          <div v-else>
-            <p class="login-text">로그인 하시고 맞춤 정책정보 확인해보세요.</p>
-            <RouterLink :to="{ name: 'login' }"><button class="login-button">로그인</button></RouterLink>
-            <div class="login-links"><RouterLink :to="{ name: 'signup' }">회원가입</RouterLink></div>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- 하단 -->
-    <div class="bottom-section">
-      <!-- 정책 -->
-      <div class="preview-box">
-        <h3>📌 정책 모아보기</h3>
-        <ul class="preview-list">
-          <!-- <li v-for="policy in recentPolicies" :key="policy.id">{{ policy.title }}</li> -->
-        </ul>
-        <RouterLink :to="{ name: 'policy' }">
-          <button class="preview-button">정책 바로가기</button>
-        </RouterLink>
-      </div>
-      <!-- 게시글 -->
-      <div class="preview-box">
-        <h3>📰 게시글 모아보기</h3>
-        <ul class="preview-list">
-          <!-- <li v-for="article in recentArticles" :key="article.id">{{ article.title }}</li> -->
-        </ul>
-        <RouterLink :to="{ name: 'community' }">
-          <button class="preview-button">게시판 바로가기</button>
-        </RouterLink>
+      <!-- 우측: 로그인 박스 및 기타 메뉴 -->
+      <div class="right-area">
+        <div class="login-box box">
+          <div class="login-profile">
+            <div v-if="accountStore.isLogin">
+              <span class="links">
+                <RouterLink :to="{ name: 'user_info' }">마이페이지</RouterLink> |
+                <RouterLink :to="{ name: 'policy_scrap' }">스크랩 한 정책</RouterLink> |
+                <RouterLink :to="{ name: 'article_scrap' }">스크랩 한 게시글</RouterLink>
+              </span>
+            </div>
+            <div v-else>
+              <p class="login-text">로그인 하시고 맞춤 정책정보 확인해보세요.</p>
+              <RouterLink :to="{ name: 'login' }" class="login-button-wrapper">
+                <button class="login-button">로그인</button>
+              </RouterLink>
+              <div class="login-links">
+                <RouterLink :to="{ name: 'signup' }" class="signup-link">회원가입</RouterLink>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="policy-box box">
+          <div class="box-header">
+            <h3 class="box-title">📌 정책 모아보기</h3>
+            <RouterLink :to="{ name: 'policy' }">
+              <button class="preview-button">정책 바로가기</button>
+            </RouterLink>
+          </div>
+          <ul class="preview-list">
+            <!-- 정책 리스트 5개 렌더링 예정 -->
+          </ul>
+        </div>
+
+        <div class="article-box box">
+          <div class="box-header">
+            <h3 class="box-title">📰 게시글 모아보기</h3>
+            <RouterLink :to="{ name: 'community' }">
+              <button class="preview-button">게시판 바로가기</button>
+            </RouterLink>
+          </div>
+          <ul class="preview-list">
+            <!-- 게시글 리스트 5개 렌더링 예정 -->
+          </ul>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
-
-
-
 <script setup>
-  import { watch } from 'vue'
-  import { RouterView, RouterLink, useRoute, useRouter } from 'vue-router'
-  import { useAccountStore } from '@/stores/accounts.js'
-  const accountStore = useAccountStore()
+import { watch } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
+import { useAccountStore } from '@/stores/accounts.js'
+import Chatbot from '@/views/Chatbot/Chatbot.vue'
+const accountStore = useAccountStore()
 
-  // route.query.login_required 변경을 감시
-  watch(
-    () => accountStore.mustLoginRedirect,
-    (val) => {
-      if (val) {
-        alert('로그인해야 이용 가능합니다.')
-        accountStore.setMustLoginRedirect(false) // 다시 false로 초기화
-      }
-    },
-    { immediate: true }
-  )
-  const route = useRoute()
-  const router = useRouter()
-  
-  const logout = function(){
-    accountStore.logOut()
-  }
+watch(
+  () => accountStore.mustLoginRedirect,
+  (val) => {
+    if (val) {
+      alert('로그인해야 이용 가능합니다.')
+      accountStore.setMustLoginRedirect(false)
+    }
+  },
+  { immediate: true }
+)
+const route = useRoute()
+const router = useRouter()
 
-  const userinfo = function(){
-    accountStore.getUserInfo()
-  }
+const logout = function() {
+  accountStore.logOut()
+}
 
-
+const userinfo = function() {
+  accountStore.getUserInfo()
+}
 </script>
 
 <style scoped>
-/* 전체 레이아웃: 상단 2열 + 하단 2열 */
 .main-container {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-  padding: 40px;
-  background-color: #f9f9f9;
-  font-family: 'Pretendard', sans-serif;
   max-width: 1280px;
   margin: 0 auto;
+  padding: 32px;
+  background-color: #f9f9f9;
+  font-family: 'Pretendard', sans-serif;
+  max-height: 1280px;
+  overflow: hidden;
+  box-sizing: border-box;
 }
-
-/* 상단: 챗봇 + 로그인 */
-.top-section {
+.content-wrapper {
   display: flex;
-  justify-content: space-between;
   gap: 24px;
+  height: 600px;
+  min-height: 480px;
 }
 
-/* 하단: 정책 + 게시글 */
-.bottom-section {
+.chat-area {
+  flex: 3;
+  background-color: white;
+  border-radius: 12px;
+  padding: 20px;
   display: flex;
-  justify-content: space-between;
-  gap: 24px;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
 }
 
-/* 공통 박스 스타일 (로그인 / 정책 / 게시글) */
+.chatbot-content {
+  background: #e6f0ff;
+  border-radius: 12px;
+  padding: 18px;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.chatbot-chatbox {
+  position: relative;
+  flex: 1 1 0;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 10px;
+  overflow-y: auto;
+  min-height: 0;
+  max-height: 100%;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+}
+
+.chatbot-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(200, 200, 200, 0.7);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  text-align: center;
+  pointer-events: auto;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.overlay-text {
+  font-size: 16px;
+  color: #333;
+  font-weight: bold;
+  padding: 16px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.right-area {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  min-height: 0;
+}
+
 .box {
-  flex: 1;
   background-color: white;
   border-radius: 12px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  padding: 24px;
+  padding: 18px;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
-/* 챗봇 박스는 따로 유지 */
-.chatbot-box {
-  flex: 2;
-  background-color: white;
-  padding: 24px;
+.box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.box-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.preview-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: #444;
+}
+
+.preview-button {
+  background-color: #0064ff;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+  min-width: 110px;
+  flex-shrink: 0;
+}
+
+.login-button-wrapper {
+  display: flex;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.login-button {
+  background-color: #0064ff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.login-text {
+  font-size: 14px;
+  margin: 12px 0;
+  color: #333;
+  text-align: center;
+}
+
+.login-links {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.signup-link {
+  font-size: 12px;
+  color: #888;
+  text-decoration: none;
 }
 
 .highlight {
@@ -151,142 +286,14 @@
 .subtitle {
   font-size: 14px;
   color: #666;
-  margin-bottom: 20px;
-}
-
-.chatbot-content {
-  display: flex;
-  background: #e6f0ff;
-  border-radius: 12px;
-  padding: 24px;
-  align-items: center;
-}
-
-.left-panel {
-  flex: 1;
-}
-
-.left-panel h3 {
-  font-size: 16px;
   margin-bottom: 16px;
-}
-
-.button-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.chat-button {
-  background: white;
-  border: none;
-  border-radius: 24px;
-  padding: 10px 16px;
-  font-size: 14px;
-  cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  color: #333;
-}
-
-.chat-button.blue {
-  background-color: #0064ff;
-  color: white;
-}
-
-.right-panel {
-  flex: 0.6;
-  display: flex;
-  justify-content: center;
-}
-
-.bot-image {
-  width: 120px;
-}
-
-/* ▶ 로그인 박스 */
-.login-box {
-  flex: 1;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  min-height: 300px;
-  text-align: center;
-}
-
-.login-text {
-  font-size: 14px;
-  margin: 12px 0;
-  color: #333;
-}
-
-.login-button {
-  display: inline-block;
-  background-color: #003366;
-  color: white;
-  padding: 10px 20px;
-  border-radius: 8px;
-  margin: 12px 0;
-  text-decoration: none;
 }
 
 .links {
   display: flex;
   justify-content: center;
+  color: #888;
   gap: 12px;
   font-size: 12px;
 }
-
-.links a {
-  color: #333;
-  text-decoration: none;
-}
-
-/* 정책 / 게시글 공통 박스 */
-.preview-box {
-  flex: 1;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.preview-box h3 {
-  font-size: 16px;
-  margin-bottom: 12px;
-}
-
-.preview-list {
-  list-style: none;
-  padding-left: 0;
-  margin-bottom: 12px;
-}
-
-.preview-list li {
-  font-size: 14px;
-  margin-bottom: 6px;
-  color: #333;
-}
-
-.preview-button {
-  background-color: #0064ff;
-  color: white;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-size: 14px;
-  cursor: pointer;
-}
-
 </style>
