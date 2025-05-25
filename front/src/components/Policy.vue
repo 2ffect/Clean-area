@@ -13,8 +13,10 @@
 </template>
 
 <script setup>
+  import { onMounted } from 'vue'
   import { RouterView, RouterLink } from 'vue-router'
-
+  
+ 
 </script>
 
 <style scoped>
