@@ -2,6 +2,10 @@
   <div class="main">
     <h1>우대 금융</h1>
 
+    <RouterLink :to="{ name: 'deposit' }" class="info-text">
+      다른 금융 상품이 궁금하다면 ?
+    </RouterLink>
+
     <div class="card-container">
       <div class="policy-card" v-for="policy in policyStore.policies" :key="policy.plcyNo">
         <h3>{{ policy.plcyNm }}</h3>
@@ -9,10 +13,6 @@
         <p><strong>신청 기간:</strong> {{ policy.aplyYmD }}</p>
       </div>
     </div>
-
-    <RouterLink :to="{ name: 'deposit' }">
-      <p class="link-text">다른 금융 상품이 궁금하다면 ?</p>
-    </RouterLink>
   </div>
 </template>
 
@@ -66,16 +66,17 @@ onMounted(() => {
   margin-bottom: 0.5em;
 }
 
-.link-text {
-  text-align: center;
-  color: #0077cc;
-  font-weight: bold;
-  margin-top: 30px;
-  transition: color 0.3s ease;
+.info-text {
+  text-align: right;
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 0.5rem;
   cursor: pointer;
+  transition: color 0.3s ease;
+  text-decoration: none;
 }
 
-.link-text:hover {
-  color: #005fa3;
+.info-text:hover {
+  color: #555;
 }
 </style>

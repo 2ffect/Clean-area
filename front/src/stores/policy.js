@@ -38,6 +38,7 @@ export const usepolicyStore = defineStore('policy', () => {
 
   return { 
     policies,
+    getAllPolicies,
     getPolicies,
   }
 })
