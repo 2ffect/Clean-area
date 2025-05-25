@@ -1,24 +1,42 @@
 <template>
   <div class="chatbot-container">
     <div class="messages" ref="messagesContainer">
-      <div
-        v-for="(msg, idx) in messages"
-        :key="idx"
-        :class="['message', msg.role]"
-      >
+      <!-- 메시지 렌더링 -->
+      <div v-for="(msg, idx) in messages" :key="idx" :class="['message', msg.role]">
         <span>{{ msg.role === 'user' ? '🙋' : '🤖' }}</span>
-        <span>{{ msg.content }}</span>
+
+        <!-- 사용자 또는 일반 텍스트 응답 -->
+        <span v-if="msg.type === 'text'">
+          {{ msg.content || msg.reply }}
+        </span>
+
+        <!-- 정책 추천 응답 -->
+        <template v-else-if="msg.type === 'recommend' && msg.reply">
+          <div>
+            <strong>• DB 기반 추천 정책:</strong>
+            <ul>
+              <li v-for="(title, i) in msg.reply.db_policies" :key="i">- {{ title }}</li>
+            </ul>
+          </div>
+          <div>
+            <strong>• AI 추가 추천:</strong>
+            <p>{{ msg.reply.gpt_supplement }}</p>
+          </div>
+        </template>
       </div>
-      <!-- 스크롤 기준점 -->
+
+      <!-- 로딩 애니메이션 -->
       <div ref="bottomRef"></div>
-      <div v-if="loading" class="message bot loading">
-        <span>🤖</span>
-        <span class="skeleton"></span>
+      <div v-if="loading" class="message assistant loading">
+        <span>🤖</span><span class="skeleton"></span>
       </div>
     </div>
+
+    <!-- 입력창 -->
     <form @submit.prevent="handleSend" class="input-area">
       <input
-        v-model="input"
+        :value="input"
+        @input="updateInput($event)"
         type="text"
         placeholder="질문을 입력하세요"
         :disabled="loading"
@@ -31,60 +49,67 @@
 
 <script setup>
 import { ref, watch, nextTick } from 'vue'
-import axios from 'axios'
+import { useChatbotStore } from '@/stores/chatbot'
+import { useRouter } from 'vue-router'
 
+const store = useChatbotStore()
 const messages = ref([])
 const input = ref('')
 const loading = ref(false)
+const router = useRouter()
 const bottomRef = ref(null)
 
-const fetchAIResponse = async (userInput) => {
-  // 실제 서비스에서는 백엔드 프록시 서버를 통해 호출하세요!
-  const apiKey = import.meta.env.VITE_OPENAI_API_KEY
-  const endpoint = 'https://api.openai.com/v1/chat/completions'
-  const headers = {
-    'Content-Type': 'application/json',
-    Authorization: `Bearer ${apiKey}`,
-  }
-  const data = {
-    model: 'gpt-3.5-turbo',
-    messages: [
-      ...messages.value.map((m) => ({
-        role: m.role === 'user' ? 'user' : 'assistant',
-        content: m.content,
-      })),
-      { role: 'user', content: userInput },
-    ],
-  }
-  const res = await axios.post(endpoint, data, { headers })
-  return res.data.choices[0].message.content
+// input 값 갱신
+const updateInput = (e) => {
+  input.value = e.target.value
 }
 
+// 메시지 전송 처리
 const handleSend = async () => {
-  if (!input.value.trim() || loading.value) return
-  messages.value.push({ role: 'user', content: input.value })
-  loading.value = true
-  const userInput = input.value
+  const trimmed = input.value.trim()
+  if (!trimmed) return alert('메시지를 입력하세요.')
+  if (loading.value) return
+
+  const userInput = trimmed
   input.value = ''
+  messages.value.push({ role: 'user', type: 'text', content: userInput })
+  loading.value = true
+
   try {
-    const aiReply = await fetchAIResponse(userInput)
-    messages.value.push({ role: 'bot', content: aiReply })
-  } catch (e) {
-    messages.value.push({ role: 'bot', content: '오류가 발생했습니다.' })
+    const response = await store.sendMessage(messages.value)
+
+    if (response.type === 'recommend') {
+      messages.value.push({
+        role: 'assistant',
+        type: 'recommend',
+        reply: response.reply
+      })
+    } else {
+      messages.value.push({
+        role: 'assistant',
+        type: 'text',
+        content: response.reply || '응답이 비어 있습니다.'
+      })
+    }
+
+  } catch (err) {
+    const msg = err.response?.data?.error
+    if (msg?.includes('신상정보')) {
+      alert(msg)
+      router.push('/chatbot/profile')
+    } else {
+      messages.value.push({ role: 'assistant', type: 'text', content: '오류가 발생했습니다.' })
+    }
   } finally {
     loading.value = false
   }
 }
 
-// 메시지 추가될 때마다 자동 스크롤
-watch(
-  messages,
-  async () => {
-    await nextTick()
-    bottomRef.value?.scrollIntoView({ behavior: 'smooth' })
-  },
-  { deep: true }
-)
+// 새로운 메시지에 대한 자동 스크롤
+watch(messages, async () => {
+  await nextTick()
+  bottomRef.value?.scrollIntoView({ behavior: 'smooth' })
+}, { deep: true })
 </script>
 
 <style scoped>
@@ -94,7 +119,7 @@ watch(
   height: 100%;
   background: #fff;
   border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   padding: 0;
 }
 
@@ -118,7 +143,7 @@ watch(
   padding: 6px 10px;
   border-radius: 8px;
   max-width: 90%;
-  word-break: break-all;
+  word-break: break-word;
 }
 
 .message.user {
@@ -126,7 +151,7 @@ watch(
   background: #e6f0ff;
 }
 
-.message.bot {
+.message.assistant {
   align-self: flex-start;
   background: #f5f5f5;
 }

@@ -23,4 +23,5 @@ urlpatterns = [
     path('community/', include('articles.urls')),
     path('finances/', include('finances.urls')),
     path('policy/', include('policies.urls')),
+    path('chatbot/', include('chatbot.urls')),
 ]

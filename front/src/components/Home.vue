@@ -87,16 +87,8 @@ watch(
   },
   { immediate: true }
 )
-const route = useRoute()
-const router = useRouter()
 
-const logout = function() {
-  accountStore.logOut()
-}
 
-const userinfo = function() {
-  accountStore.getUserInfo()
-}
 </script>
 
 <style scoped>

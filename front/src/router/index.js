@@ -28,6 +28,7 @@ import FinancePolicyDetail from '@/views/Policy/Detail/FinancePolicyDetail.vue'
 import GlobalPolicyDetail from '@/views/Policy/Detail/GlobalPolicyDetail.vue'
 import JobPolicyDetail from '@/views/Policy/Detail/JobPolicyDetail.vue'
 import Chatbot from '@/views/Chatbot/Chatbot.vue'
+import ProfileForm from '@/views/Chatbot/ProfileForm.vue'
 
 
 const router = createRouter({
@@ -171,9 +172,14 @@ const router = createRouter({
       ]
     },
     {
-      path : '/chatbot',
-      name : 'chatbot',
+      path: '/chatbot',
+      name: 'chatbot',
       component: Chatbot
+    },
+    {
+      path: '/chatbot/profile',
+      name: 'chatbot_profile',
+      component: ProfileForm
     }
   ],
   
