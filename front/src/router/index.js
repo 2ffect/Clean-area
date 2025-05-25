@@ -22,6 +22,7 @@ import GlobalPolicy from '@/views/Policy/GlobalPolicy.vue'
 import Deposit from '@/views/Policy/Finance/Deposit.vue'
 import Saving from '@/views/Policy/Finance/Saving.vue'
 import Info from '@/views/Policy/Finance/Info.vue'
+import FinanceMain from '@/views/Policy/Finance/FinanceMain.vue'
 
 
 const router = createRouter({
@@ -69,24 +70,27 @@ const router = createRouter({
         },
         {
           path: '/finance',
-          name: 'deposit',
-          component: Deposit
+          name: 'financemain',
+          component: FinanceMain,
+          children: [
+            {
+              path: '',
+              name: 'deposit',
+              component: Deposit
+            },
+            {
+              path: '/finance_saving',
+              name: 'saving',
+              component: Saving,
+            },
+            {
+              path: '/finance_info',
+              name: 'info',
+              component: Info,
+            }
+          ]
         },
-        {
-          path: '/finance_saving',
-          name: 'saving',
-          component: Saving,
-        },
-        {
-          path: '/finance_info',
-          name: 'info',
-          component: Info,
-        }
       ]
-      },
-      {
-
-    
     },
     {
       path: '/map',

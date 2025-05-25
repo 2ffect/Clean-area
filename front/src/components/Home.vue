@@ -44,7 +44,7 @@
       <div class="preview-box">
         <h3>📌 정책 모아보기</h3>
         <ul class="preview-list">
-          <li v-for="policy in recentPolicies" :key="policy.id">{{ policy.title }}</li>
+          <!-- <li v-for="policy in recentPolicies" :key="policy.id">{{ policy.title }}</li> -->
         </ul>
         <RouterLink :to="{ name: 'policy' }">
           <button class="preview-button">정책 바로가기</button>
@@ -54,7 +54,7 @@
       <div class="preview-box">
         <h3>📰 게시글 모아보기</h3>
         <ul class="preview-list">
-          <li v-for="article in recentArticles" :key="article.id">{{ article.title }}</li>
+          <!-- <li v-for="article in recentArticles" :key="article.id">{{ article.title }}</li> -->
         </ul>
         <RouterLink :to="{ name: 'community' }">
           <button class="preview-button">게시판 바로가기</button>

@@ -1,4 +1,4 @@
-from .models import DepositProduct, DepositOption, SavingProduct, SavingOption
+from .models import DepositProduct, DepositOption, SavingProduct, SavingOption, Exchange
 from rest_framework import serializers
 
 # 예금
@@ -38,3 +38,10 @@ class SavingProductWithOptionsSerializer(serializers.ModelSerializer):
     def get_options(self, obj):
         options = SavingOption.objects.filter(saving_product=obj)
         return SavingOptionSerializer(options, many=True).data
+
+# 환율
+class ExchangeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Exchange
+        fields = '__all__'
+
