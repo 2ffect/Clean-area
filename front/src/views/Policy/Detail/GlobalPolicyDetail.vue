@@ -9,7 +9,11 @@
     <p><strong>재직여부:</strong> {{ policyStore.policy.jobCd }}</p>
     <p><strong>지원기간:</strong> {{ policyStore.policy.aplyYmD }}</p>
   </div>
-
+  <div>
+    <!-- 스크랩 DB에 현재 user가 현재 policy를 스크랩해놨으면 삭제 -->
+    <button v-if="policyStore.isPolicyScrapped" @click.prevent="onUnscrapPolicy">스크랩 취소</button>
+    <button v-else @click.prevent="onScrapPolicy">스크랩하기</button>
+  </div>
   <div class="back-button">
     <RouterLink :to="{ name: 'global_policy' }">
       <button>목록으로 돌아가기</button>
@@ -25,9 +29,17 @@
   const route = useRoute()
   const policyStore = usePolicyStore()
   // route.params.policy_id랑 일치하는 정책정보 가져와서 출력
+  const onUnscrapPolicy = function(){
+    policyStore.unscrapPolicy(route.params.policy_id)
+  }
+
+  const onScrapPolicy = function(){
+    policyStore.scrapPolicy(route.params.policy_id)
+  }
   
   onMounted(()=>{
     policyStore.getPolicy(route.params.policy_id)
+    policyStore.checkIfScrapped(route.params.policy_id)
   })
 </script>
 
