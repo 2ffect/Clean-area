@@ -59,10 +59,12 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { fetchBanks, fetchSavingProducts } from '@/stores/finances.js'
 
 const banks = ref([])
 const products = ref([])
+const router = useRouter()
 const selectedBank = ref('')
 const selectedType = ref('정액적립식')
 // 호출 시간 기록

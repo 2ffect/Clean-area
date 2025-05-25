@@ -50,6 +50,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { fetchBanks, fetchDepositProducts } from '@/stores/finances.js'
 
 // 은행 이름 리스트 
@@ -62,6 +63,8 @@ const selectedBank = ref('')
 // 호출 시간 기록
 const fetchedTime = ref(null)
 const formattedTime = ref('')
+
+const router = useRouter()
 
 // 상품 가져오기 + api 호출시간 명시
 const getDepositProducts = () => {
@@ -108,6 +111,7 @@ onMounted(() => {
   fetchBanks().then(res => banks.value = res.data.banks)
   getDepositProducts()
 })
+
 </script>
 
 <style scoped>
