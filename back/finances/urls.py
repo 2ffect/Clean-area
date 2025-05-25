@@ -23,4 +23,7 @@ urlpatterns = [
   path('saving-products/', views.saving_products),
   # 은행명 가져오기
   path('banks/', views.bank_list),
+
+  # 유브 영상 검색
+  path('youtube/', views.youtube_search),
 ]

@@ -97,6 +97,11 @@ const searchCenter = () => {
       } else {
         map.setCenter(new window.kakao.maps.LatLng(locationStore.latitude, locationStore.longitude))
       }
+
+      if (markers.length > 0) {
+        const { place, marker } = markers[0]
+        showInfo(place, marker)
+      }
     }
   })
 }

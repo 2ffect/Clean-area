@@ -12,10 +12,12 @@ from .serializers import DepositProductWithOptionsSerializer, SavingProductWithO
 
 FINANCE_API_KEY = settings.FINANCE_API_KEY
 EXCHANGE_API_KEY = settings.EXCHANGE_API_KEY
+YOUTUBE_API_KEY = settings.YOUTUBE_API_KEY
 
 DEPOSIT_URL = 'http://finlife.fss.or.kr/finlifeapi/depositProductsSearch.json'
 SAVING_URL = 'http://finlife.fss.or.kr/finlifeapi/savingProductsSearch.json'
 EXCHANGE_URL = 'https://www.koreaexim.go.kr/site/program/financial/exchangeJSON'
+YOUTUBE_API_URL = 'https://www.googleapis.com/youtube/v3/search'
 
 # 예금 저장
 @api_view(['GET'])
@@ -200,3 +202,20 @@ def bank_list(request):
     saving_banks = SavingProduct.objects.values_list('kor_co_nm', flat=True)
     all_banks = sorted(set(deposit_banks).union(saving_banks))
     return Response({"banks": all_banks})
+
+# 유튜브 영상 검색결과 가져오기
+@api_view(['GET'])
+def youtube_search(request):
+    keyword = request.GET.get('q')
+    if not keyword:
+        return Response({'error': 'Missing keyword parameter'}, status=400)
+
+    params = {
+        'key': settings.YOUTUBE_API_KEY,  # 안전하게 관리됨
+        'part': 'snippet',
+        'type': 'video',
+        'q': keyword,
+        'maxResults': 15
+    }
+    response = requests.get(YOUTUBE_API_URL, params=params)
+    return Response(response.json())

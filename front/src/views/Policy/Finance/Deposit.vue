@@ -12,6 +12,7 @@
 
     <!-- 안내 문구 -->
     <p class="info-text">모든 금리는 우대 금리를 모두 반영한 최고 금리로 표시됩니다.</p>
+    <p class="info-text">아래 정보는 {{ formattedTime }} 기준 금융감독원으로부터 제공받은 정보입니다.</p>
 
     <!-- 예금 테이블 -->
     <table class="product-table">
@@ -51,20 +52,34 @@
 import { ref, onMounted } from 'vue'
 import { fetchBanks, fetchDepositProducts } from '@/stores/finances.js'
 
+// 은행 이름 리스트 
 const banks = ref([])
+// 상품 리스트 
 const products = ref([])
+// 은행 상품 필터
 const selectedBank = ref('')
 
+// 호출 시간 기록
+const fetchedTime = ref(null)
+const formattedTime = ref('')
+
+// 상품 가져오기 + api 호출시간 명시
 const getDepositProducts = () => {
   fetchDepositProducts(selectedBank.value)
-    .then(res => products.value = res.data)
+    .then(res => {
+      products.value = res.data
+      fetchedTime.value = new Date()
+      formattedTime.value = formatDate(fetchedTime.value)
+    })
 }
 
+// 이자율 가져오기 
 const getRate = (options, term) => {
   const opt = options.find(o => o.save_trm === term)
   return opt ? `${opt.intr_rate2}%` : '-'
 }
 
+// 최대 이자율 찾기
 const maxTerm = (options) => {
   const terms = [6, 12, 24, 36]
   let maxRate = -1
@@ -77,6 +92,16 @@ const maxTerm = (options) => {
     }
   }
   return maxTerm
+}
+
+// 제공 시간 포맷 함수
+const formatDate = (date) => {
+  const yyyy = date.getFullYear()
+  const mm = String(date.getMonth() + 1).padStart(2, '0')
+  const dd = String(date.getDate()).padStart(2, '0')
+  const hh = String(date.getHours()).padStart(2, '0')
+  const min = String(date.getMinutes()).padStart(2, '0')
+  return `${yyyy}/${mm}/${dd} - ${hh}:${min}`
 }
 
 onMounted(() => {

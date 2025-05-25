@@ -29,7 +29,8 @@
 
     <!-- 안내 문구 -->
     <p class="info-text">모든 금리는 우대 금리를 모두 반영한 최고 금리로 표시됩니다.</p>
-
+    <p class="info-text">아래 정보는 {{ formattedTime }} 기준 금융감독원으로부터 제공받은 정보입니다.</p>
+    
     <!-- 적금 테이블 -->
     <table class="product-table">
       <thead>
@@ -64,10 +65,15 @@ const banks = ref([])
 const products = ref([])
 const selectedBank = ref('')
 const selectedType = ref('정액적립식')
+// 호출 시간 기록
+const fetchedTime = ref(null)
+const formattedTime = ref('')
 
 const getSavingProducts = () => {
   fetchSavingProducts(selectedBank.value).then(res => {
     products.value = res.data
+      fetchedTime.value = new Date()
+      formattedTime.value = formatDate(fetchedTime.value)
   })
 }
 
@@ -91,6 +97,17 @@ const highestRateTerm = (product) => {
 const filteredProducts = computed(() =>
   products.value.filter(product => product.options.some(opt => opt.rsrv_type_nm === selectedType.value))
 )
+
+// 제공받은 시간 포맷 함수
+const formatDate = (date) => {
+  const yyyy = date.getFullYear()
+  const mm = String(date.getMonth() + 1).padStart(2, '0')
+  const dd = String(date.getDate()).padStart(2, '0')
+  const hh = String(date.getHours()).padStart(2, '0')
+  const min = String(date.getMinutes()).padStart(2, '0')
+  return `${yyyy}/${mm}/${dd} - ${hh}:${min}`
+}
+
 </script>
 
 <style scoped>
