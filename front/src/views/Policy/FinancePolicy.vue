@@ -7,21 +7,22 @@
     </RouterLink>
 
     <div class="card-container">
-      <div class="policy-card" v-for="policy in policyStore.policies" :key="policy.plcyNo">
-        <h3>{{ policy.plcyNm }}</h3>
-        <p>{{ policy.plcyExplnCn }}</p>
-        <p><strong>신청 기간:</strong> {{ policy.aplyYmD }}</p>
-      </div>
+      <RouterLink :to="{name:'finance_policy_detail', params:{'policy_id': policy.id}}" class="policy-card" v-for="policy in policyStore.policies" :key="policy.plcyNo" :policy="policy">
+          <h3>{{ policy.plcyNm }}</h3>
+          <p>{{ policy.plcyExplnCn }}</p>
+          <p><strong>신청 기간:</strong> {{ policy.aplyYmD }}</p>
+      </RouterLink>
     </div>
   </div>
+
 </template>
 
 <script setup>
 import { onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
-import { usepolicyStore } from '@/stores/policy'
+import { usePolicyStore } from '@/stores/policy'
 
-const policyStore = usepolicyStore()
+const policyStore = usePolicyStore()
 
 onMounted(() => {
   policyStore.getPolicies('finance')
@@ -43,6 +44,8 @@ onMounted(() => {
 }
 
 .policy-card {
+  text-decoration: none; 
+  color: inherit;         
   background-color: #edf5fa;
   border-radius: 12px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);

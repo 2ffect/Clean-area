@@ -23,6 +23,10 @@ import Deposit from '@/views/Policy/Finance/Deposit.vue'
 import Saving from '@/views/Policy/Finance/Saving.vue'
 import Info from '@/views/Policy/Finance/Info.vue'
 import FinanceMain from '@/views/Policy/Finance/FinanceMain.vue'
+import PolicyDetail from '@/views/Policy/Detail/FinancePolicyDetail.vue'
+import FinancePolicyDetail from '@/views/Policy/Detail/FinancePolicyDetail.vue'
+import GlobalPolicyDetail from '@/views/Policy/Detail/GlobalPolicyDetail.vue'
+import JobPolicyDetail from '@/views/Policy/Detail/JobPolicyDetail.vue'
 
 
 const router = createRouter({
@@ -91,6 +95,21 @@ const router = createRouter({
           ]
         },
       ]
+    },
+    {
+      path: '/policy_detail/:policy_id',
+      name: 'finance_policy_detail',
+      component: FinancePolicyDetail
+    },
+    {
+      path: '/policy_detail/:policy_id',
+      name: 'global_policy_detail',
+      component: GlobalPolicyDetail
+    },
+    {
+      path: '/policy_detail/:policy_id',
+      name: 'job_policy_detail',
+      component: JobPolicyDetail
     },
     {
       path: '/map',

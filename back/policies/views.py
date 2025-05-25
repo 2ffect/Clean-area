@@ -5,6 +5,7 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 import json
 import requests
+from rest_framework import status
 from .models import SchoolCode, JobCode, MaritalStatusCode, Policy, Region
 from .serializers import PolicySerializer
 # Create your views here.
@@ -148,3 +149,10 @@ def filter_policies(request, keyword):
     filtered = Policy.objects.filter(plcyKywdNm__icontains=keyword)
     serializer = PolicySerializer(filtered, many=True)
     return Response(serializer.data)
+
+# 단일 정책 조회
+@api_view(['GET'])
+def policy_detail(request, policy_id):
+    policy = Policy.objects.get(id=policy_id)
+    serializer = PolicySerializer(policy)
+    return Response(serializer.data, status=status.HTTP_200_OK)

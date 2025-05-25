@@ -4,6 +4,6 @@ from . import views
 
 
 urlpatterns = [
-  # path('save/', views.save_policies),
-  path('<str:keyword>/', views.filter_policies)
+  path('<str:keyword>/', views.filter_policies),
+  path('policy_detail/<int:policy_id>/', views.policy_detail),
 ]

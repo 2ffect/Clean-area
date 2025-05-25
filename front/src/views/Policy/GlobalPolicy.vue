@@ -3,20 +3,20 @@
     <h1>해외 정책</h1>
 
     <div class="card-container">
-      <div class="policy-card" v-for="policy in policyStore.policies" :key="policy.plcyNo">
+      <RouterLink :to="{name:'global_policy_detail', params: {'policy_id': policy.id}}" class="policy-card" v-for="policy in policyStore.policies" :key="policy.plcyNo">
         <h3>{{ policy.plcyNm }}</h3>
         <p>{{ policy.plcyExplnCn }}</p>
         <p><strong>신청 기간:</strong> {{ policy.aplyYmD }}</p>
-      </div>
+      </RouterLink>
     </div>
   </div>
 </template>
 
 <script setup>
 import { onMounted } from 'vue'
-import { usepolicyStore } from '@/stores/policy'
+import { usePolicyStore } from '@/stores/policy'
 
-const policyStore = usepolicyStore()
+const policyStore = usePolicyStore()
 
 onMounted(() => {
   policyStore.getPolicies('global')
@@ -38,6 +38,8 @@ onMounted(() => {
 }
 
 .policy-card {
+  text-decoration: none; 
+  color: inherit;  
   background-color: #edf5fa;
   border-radius: 12px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
