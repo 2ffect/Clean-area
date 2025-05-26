@@ -1,0 +1,564 @@
+﻿[
+{
+  "model": "accounts.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$600000$HPG2uo8MRq3plerao4jG6F$Eu3qGMlpMXBBarAUl6d2gInszM6rgW4vIYc+bqjiCDk=",
+    "last_login": "2025-05-26T05:27:35.312Z",
+    "is_superuser": false,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-05-26T05:05:32.131Z",
+    "nickname": "정책탐험가",
+    "birthdate": "2025-05-06",
+    "phonenum": "01011111111",
+    "gender": "M",
+    "username": "정책탐험가",
+    "email": "dummy1@a.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$600000$qMuH7dLUaj5xuddqlGaIvO$Qm+ftGzbtmn7rk2kQttCYB6jkVBy4pNtKijPlkSSnCM=",
+    "last_login": "2025-05-26T05:07:00.561Z",
+    "is_superuser": false,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-05-26T05:06:52.951Z",
+    "nickname": "청년정책러버",
+    "birthdate": "2025-05-02",
+    "phonenum": "01000000000",
+    "gender": "M",
+    "username": "청년정책러버",
+    "email": "dummy2@a.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 6,
+  "fields": {
+    "password": "pbkdf2_sha256$600000$tFIHxnLz58vIMCwvsBMrDD$zo7cGtDn1D8ODH/BjF4QSSuK2S4EZ3ERROfIjC6flM8=",
+    "last_login": "2025-05-26T05:24:39.815Z",
+    "is_superuser": false,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-05-26T05:07:49.714Z",
+    "nickname": "서울사는청년",
+    "birthdate": "2025-05-08",
+    "phonenum": "010555",
+    "gender": "M",
+    "username": "서울사는청년",
+    "email": "dummy3@a.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 7,
+  "fields": {
+    "password": "pbkdf2_sha256$600000$e1ZRF5bNq95shMpryHlITS$jJ50r8ItJiRY2qZ0TNRJN3aC/dG9xapmGDfOxLxCevE=",
+    "last_login": "2025-05-26T05:25:30.314Z",
+    "is_superuser": false,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-05-26T05:08:34.270Z",
+    "nickname": "복지정보캐는중",
+    "birthdate": "2025-05-08",
+    "phonenum": "01055555",
+    "gender": "M",
+    "username": "복지정보캐는중",
+    "email": "dummy4@a.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 8,
+  "fields": {
+    "password": "pbkdf2_sha256$600000$PNGZHnVphZ0wYwSnWBlxLM$8k78jCPsfIIPvcWOrhbEaaF5NWOG8c74LeLG4oGtLbU=",
+    "last_login": "2025-05-26T05:27:01.682Z",
+    "is_superuser": false,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-05-26T05:09:29.759Z",
+    "nickname": "정책덕후",
+    "birthdate": "2025-05-07",
+    "phonenum": "01099999999",
+    "gender": "F",
+    "username": "정책덕후",
+    "email": "dummy5@a.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 9,
+  "fields": {
+    "password": "pbkdf2_sha256$600000$4hEidyIwyyQZhat6IvgZmf$0tmDH/eIzK+o6tLHkOxKj8d2QquNRw8eilglHI0cp7M=",
+    "last_login": "2025-05-26T05:11:36.918Z",
+    "is_superuser": false,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-05-26T05:11:26.831Z",
+    "nickname": "슬기로운청년생활",
+    "birthdate": "2025-05-08",
+    "phonenum": "010",
+    "gender": "F",
+    "username": "슬기로운청년생활",
+    "email": "dummy6@a.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 10,
+  "fields": {
+    "password": "pbkdf2_sha256$600000$m4vyhJgjqjSc70CXOwaubz$9vtS2vw/iwwlSJvEI1sbKl2b4x4cl0qsLdLDaDIh+Uc=",
+    "last_login": "2025-05-26T05:12:30.439Z",
+    "is_superuser": false,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-05-26T05:12:22.536Z",
+    "nickname": "청년백서",
+    "birthdate": "2025-05-05",
+    "phonenum": "01025552",
+    "gender": "M",
+    "username": "청년백서",
+    "email": "dummy7@a.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 11,
+  "fields": {
+    "password": "pbkdf2_sha256$600000$x0M3S2fRI6LOZz6xyQcf8s$o9Hbaz4JIMYotE7qSeuxF5HfjfLSgJYkRYQBcDGrfIM=",
+    "last_login": "2025-05-26T05:13:54.732Z",
+    "is_superuser": false,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-05-26T05:13:44.104Z",
+    "nickname": "면접은깔끔하게",
+    "birthdate": "2025-04-30",
+    "phonenum": "010",
+    "gender": "M",
+    "username": "면접은깔끔하게",
+    "email": "dummy8@a.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 12,
+  "fields": {
+    "password": "pbkdf2_sha256$600000$uhVh0SHZ9dLM7ynTRTp5hg$sOGlJ+Nm065wdSYHO8yGsE35UeGCzI9ZJLQlpP6TM5Q=",
+    "last_login": "2025-05-26T05:14:39.364Z",
+    "is_superuser": false,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-05-26T05:14:30.049Z",
+    "nickname": "세금절약러",
+    "birthdate": "2025-05-07",
+    "phonenum": "1",
+    "gender": "M",
+    "username": "세금절약러",
+    "email": "dummy9@a.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 13,
+  "fields": {
+    "password": "pbkdf2_sha256$600000$UI8MGXZckamF3CAjQxX6Jg$BwIxy54aVmuYkAWhoSSslkmQtDlBREj3b5dOcIwdIbo=",
+    "last_login": "2025-05-26T05:16:07.914Z",
+    "is_superuser": false,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-05-26T05:16:01.162Z",
+    "nickname": "지방청년입니다",
+    "birthdate": "2025-05-08",
+    "phonenum": "010",
+    "gender": "M",
+    "username": "지방청년입니다",
+    "email": "dummy10@a.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 14,
+  "fields": {
+    "password": "pbkdf2_sha256$600000$tQpQLFi703X1T2z2fJEBSK$eH5UAIIqh3MqiGVOxXNLIQVE8FtPHgYwrozWzBAkuGM=",
+    "last_login": "2025-05-26T05:29:52.639Z",
+    "is_superuser": true,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2025-05-26T05:19:37.574Z",
+    "nickname": "admin",
+    "birthdate": "1111-11-11",
+    "phonenum": "01000000000",
+    "gender": "M",
+    "username": "admin",
+    "email": "admin@admin.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "articles.article",
+  "pk": 1,
+  "fields": {
+    "user": 4,
+    "title": "청년 주거 지원 정책 완전 정리",
+    "content": "정부에서 제공하는 청년 전세자금 대출과 월세 지원 정책을 한눈에 정리해봤어요!",
+    "created_at": "2025-05-26T05:06:13.053Z",
+    "updated_at": "2025-05-26T05:06:13.053Z"
+  }
+},
+{
+  "model": "articles.article",
+  "pk": 2,
+  "fields": {
+    "user": 5,
+    "title": "2025 청년도약계좌 신청 후기",
+    "content": "직접 신청하면서 느낀 꿀팁과 주의할 점을 공유합니다.",
+    "created_at": "2025-05-26T05:07:21.800Z",
+    "updated_at": "2025-05-26T05:07:21.800Z"
+  }
+},
+{
+  "model": "articles.article",
+  "pk": 3,
+  "fields": {
+    "user": 6,
+    "title": "청년 창업 지원금 받는 방법",
+    "content": "서울시 청년창업 지원 프로그램에 참여한 후기와 신청 조건 정리.",
+    "created_at": "2025-05-26T05:08:07.765Z",
+    "updated_at": "2025-05-26T05:08:07.765Z"
+  }
+},
+{
+  "model": "articles.article",
+  "pk": 4,
+  "fields": {
+    "user": 7,
+    "title": "청년 월세 특별지원 받는 조건은?",
+    "content": "2024년부터 변경된 신청 기준과 구비서류를 확인하세요.",
+    "created_at": "2025-05-26T05:08:58.049Z",
+    "updated_at": "2025-05-26T05:08:58.049Z"
+  }
+},
+{
+  "model": "articles.article",
+  "pk": 5,
+  "fields": {
+    "user": 8,
+    "title": "청년 전세대출 이자 지원 후기",
+    "content": "저소득 청년을 위한 이자 지원 프로그램을 이용한 실제 후기입니다.",
+    "created_at": "2025-05-26T05:10:00.076Z",
+    "updated_at": "2025-05-26T05:10:00.076Z"
+  }
+},
+{
+  "model": "articles.article",
+  "pk": 6,
+  "fields": {
+    "user": 9,
+    "title": "청년 우대형 청약통장 꿀팁",
+    "content": "이자 혜택과 비과세 혜택을 놓치지 마세요. 가입 조건 정리!",
+    "created_at": "2025-05-26T05:11:50.821Z",
+    "updated_at": "2025-05-26T05:11:50.821Z"
+  }
+},
+{
+  "model": "articles.article",
+  "pk": 7,
+  "fields": {
+    "user": 10,
+    "title": "대학생 공공근로 후기",
+    "content": "학교 행정실에서 일하면서 느낀 점, 시급, 근무 시간 등 솔직 후기!",
+    "created_at": "2025-05-26T05:12:53.644Z",
+    "updated_at": "2025-05-26T05:12:53.644Z"
+  }
+},
+{
+  "model": "articles.article",
+  "pk": 8,
+  "fields": {
+    "user": 11,
+    "title": "청년 면접 정장 무료 대여 후기",
+    "content": "서울시에서 제공하는 면접 정장 대여 서비스를 이용해봤습니다. 품질과 절차 모두 만족스러웠어요.",
+    "created_at": "2025-05-26T05:14:09.612Z",
+    "updated_at": "2025-05-26T05:14:09.612Z"
+  }
+},
+{
+  "model": "articles.article",
+  "pk": 9,
+  "fields": {
+    "user": 12,
+    "title": "중소기업 취업청년 소득세 감면 신청하기 !",
+    "content": "연말정산 때 큰 도움이 된 제도예요. 신청 방법과 유의사항을 정리해봤어요.",
+    "created_at": "2025-05-26T05:15:20.613Z",
+    "updated_at": "2025-05-26T05:15:20.613Z"
+  }
+},
+{
+  "model": "articles.article",
+  "pk": 10,
+  "fields": {
+    "user": 13,
+    "title": "청년 교통비 지원 정책 총정리",
+    "content": "지방 거주 청년들을 위한 교통비 환급 제도를 알아봤습니다. 신청 기간 꼭 확인하세요!",
+    "created_at": "2025-05-26T05:16:20.170Z",
+    "updated_at": "2025-05-26T05:16:20.170Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 1,
+  "fields": {
+    "article": 2,
+    "user": 13,
+    "content": "꿀팁 감사합니다 !",
+    "created_at": "2025-05-26T05:24:20.522Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 2,
+  "fields": {
+    "article": 7,
+    "user": 13,
+    "content": "대학생이시군요 화이팅 입니다~",
+    "created_at": "2025-05-26T05:24:32.105Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 3,
+  "fields": {
+    "article": 10,
+    "user": 6,
+    "content": "서울로 오시죠 ㅋㅋ",
+    "created_at": "2025-05-26T05:24:54.408Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 4,
+  "fields": {
+    "article": 4,
+    "user": 6,
+    "content": "저도 이거 받고 있어요 !! 스크랩 합니다~",
+    "created_at": "2025-05-26T05:25:09.433Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 5,
+  "fields": {
+    "article": 1,
+    "user": 6,
+    "content": "헉 탐험가님의 꿀팁이라~",
+    "created_at": "2025-05-26T05:25:22.112Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 7,
+  "fields": {
+    "article": 3,
+    "user": 7,
+    "content": "캐가요~♥",
+    "created_at": "2025-05-26T05:25:52.657Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 8,
+  "fields": {
+    "article": 2,
+    "user": 7,
+    "content": "캐가요~♥",
+    "created_at": "2025-05-26T05:25:56.030Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 10,
+  "fields": {
+    "article": 6,
+    "user": 7,
+    "content": "캐가요~♥",
+    "created_at": "2025-05-26T05:26:03.219Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 11,
+  "fields": {
+    "article": 5,
+    "user": 7,
+    "content": "캐가요~♥",
+    "created_at": "2025-05-26T05:26:06.036Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 12,
+  "fields": {
+    "article": 7,
+    "user": 7,
+    "content": "캐가요~♥",
+    "created_at": "2025-05-26T05:26:13.237Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 13,
+  "fields": {
+    "article": 9,
+    "user": 7,
+    "content": "캐가요~♥",
+    "created_at": "2025-05-26T05:26:15.680Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 14,
+  "fields": {
+    "article": 10,
+    "user": 7,
+    "content": "캐가요~♥",
+    "created_at": "2025-05-26T05:26:17.931Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 15,
+  "fields": {
+    "article": 8,
+    "user": 7,
+    "content": "캐가요~♥",
+    "created_at": "2025-05-26T05:26:21.704Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 16,
+  "fields": {
+    "article": 1,
+    "user": 7,
+    "content": "캐가요~♥",
+    "created_at": "2025-05-26T05:26:35.366Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 17,
+  "fields": {
+    "article": 1,
+    "user": 8,
+    "content": "공유 감사하빈다.",
+    "created_at": "2025-05-26T05:27:13.963Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 18,
+  "fields": {
+    "article": 4,
+    "user": 8,
+    "content": "공유 감사하빈다.",
+    "created_at": "2025-05-26T05:27:18.265Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 19,
+  "fields": {
+    "article": 9,
+    "user": 8,
+    "content": "공유 감사하빈다.",
+    "created_at": "2025-05-26T05:27:21.104Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 20,
+  "fields": {
+    "article": 6,
+    "user": 8,
+    "content": "공유 감사하빈다.",
+    "created_at": "2025-05-26T05:27:23.357Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 21,
+  "fields": {
+    "article": 3,
+    "user": 4,
+    "content": "헉 이런 방법이 !",
+    "created_at": "2025-05-26T05:27:45.672Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 22,
+  "fields": {
+    "article": 8,
+    "user": 4,
+    "content": "면접 꼭 합격하세요 !~",
+    "created_at": "2025-05-26T05:27:55.465Z"
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 23,
+  "fields": {
+    "article": 1,
+    "user": 4,
+    "content": "다들 감사합니다 ^^",
+    "created_at": "2025-05-26T05:28:03.959Z"
+  }
+}
+]

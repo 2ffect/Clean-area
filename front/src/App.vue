@@ -2,7 +2,9 @@
   <header>
     <nav class="navbar">
       <div class="nav-left">
-        <RouterLink :to="{name: 'home'}" class="logo">오팀장나라</RouterLink>
+        <RouterLink :to="{name: 'home'}" class="logo">
+          <img src="/logo.png" alt="로고" class="logo-img" />
+        </RouterLink>
         <RouterLink :to="{name: 'finance_policy'}">청년정책</RouterLink> | 
         <RouterLink :to="{name: 'map'}">청년센터찾기</RouterLink> | 
         <span class="nav-link" @click="goToCommunity">커뮤니티</span> | 
@@ -61,54 +63,116 @@
 </script>
 
 <style scoped>
-.navbar {
+ .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 24px 24px;
-  border-bottom: 1px solid #ddd;
-  background-color: #fff;
-  font-family: 'Noto Sans KR', sans-serif;
+  padding: 20px 32px;
+  border-bottom: 1px solid #e6eaf2;
+  background-color: #f9f9f9;
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
   max-width: 1280px;
   margin: 0 auto;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
 }
 
 .nav-left,
 .nav-right {
   display: flex;
-  gap: 24px;
+  gap: 22px;
   align-items: center;
 }
 
-.navbar a {
+.logo {
+  display: flex;
+  align-items: center;
+  /* 배경색 없음 */
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  /* 호버 효과 제거 */
+}
+
+.logo:hover,
+.logo:active,
+.logo:focus {
+  background: none;
+  color: inherit;
+  /* 호버 효과 완전 제거 */
+  pointer-events: auto;
+}
+
+.logo-img {
+  height: 80px;   /* 원하는 만큼 크게 조정 */
+  width: auto;
+  display: block;
+  margin-right: 0;
+  /* 둥근 모서리나 그림자 등 추가 스타일 없음 */
+}
+
+
+.navbar a,
+.nav-link {
   text-decoration: none;
   color: #333;
   font-weight: 500;
+  font-size: 16px;
+  transition: color 0.18s;
+  padding: 4px 8px;
+  border-radius: 6px;
 }
 
-.nav-link:hover,
 .navbar a:hover,
-.navbar button:hover {
-  color: #007bff;
+.nav-link:hover {
+  color: #0064ff;
+  background: #eef4ff;
 }
-
 
 .navbar button {
-  background: none;
   border: none;
+  border-radius: 8px;
+  padding: 7px 18px;
+  font-size: 15px;
+  font-family: inherit;
+  font-weight: 500;
   cursor: pointer;
-  font-size: 1rem;
-  color: #333;
+  transition: background 0.18s;
+  margin-left: 2px;
 }
 
-.login-icon {
-  margin-right: 4px;
+.navbar button:hover {
+  background-color: #f9f9f9;
 }
 
-.logo {
-  font-size: 20px;
-  font-weight: bold;
-  color: white;
+.navbar .signup-link {
+  font-size: 13px;
+  color: #888;
   text-decoration: none;
+  margin-right: 2px;
+  transition: color 0.18s;
 }
+
+.navbar .signup-link:hover {
+  color: #0064ff;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 8px;
+    border-radius: 0 0 8px 8px;
+  }
+  .nav-left, .nav-right {
+    gap: 12px;
+  }
+  .logo {
+    font-size: 17px;
+    padding: 4px 10px;
+  }
+}
+
 </style>

@@ -74,7 +74,7 @@ class Command(BaseCommand):
         for code, name in REGION_MAP.items():
             Region.objects.update_or_create(code=code, defaults={'name': name})
 
-        self.stdout.write(self.style.SUCCESS('✔ 코드 사전 정규화 완료'))
+        self.stdout.write(self.style.SUCCESS('✔ 모델 별 코드 사전 정규화 완료'))
 
         # 정책 데이터 fetch
         policies = fetch_all_keywords()

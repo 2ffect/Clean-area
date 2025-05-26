@@ -34,6 +34,10 @@
         <div class="login-box box">
           <div class="login-profile">
             <div v-if="accountStore.isLogin">
+              <div class="welcome-icon">🙋‍♂️</div>
+              <p class="welcome-message">
+                {{ accountStore.userInfo.username + ' (' + accountStore.userInfo.nickname + ') 님 안녕하세요 !' }}
+              </p>
               <span class="links">
                 <RouterLink :to="{ name: 'user_info' }">마이페이지</RouterLink> |
                 <RouterLink :to="{ name: 'policy_scrap' }">스크랩 한 정책</RouterLink> |
@@ -55,13 +59,32 @@
         <div class="policy-box box">
           <div class="box-header">
             <h3 class="box-title">📌 정책 모아보기</h3>
-            <RouterLink :to="{ name: 'policy' }">
+            <RouterLink :to="{ name: 'finance_policy' }">
               <button class="preview-button">정책 바로가기</button>
             </RouterLink>
           </div>
-          <ul class="preview-list">
-            <!-- 정책 리스트 5개 렌더링 예정 -->
-          </ul>
+            <ul class="preview-list">
+              <li
+                v-for="policy in policyStore.policies
+                  .filter(p => p.plcyKywdNm === '금리혜택')
+                  .slice(0, 5)"
+                :key="policy.plcyNo"
+                class="preview-item"
+              >
+                <RouterLink
+                  :to="{
+                    name: 'policy_detail',
+                    params: {
+                      policy_keyword: policy.plcyKywdNm,
+                      policy_id: policy.plcyNo
+                    }
+                  }"
+                  class="policy-link"
+                >
+                  <span class="policy-label">[청년우대금융]</span>  <span class="policy-title">{{ policy.plcyNm }}</span>
+                </RouterLink>
+              </li>
+            </ul>
         </div>
 
         <div class="article-box box">
@@ -71,9 +94,20 @@
               <button class="preview-button">게시판 바로가기</button>
             </RouterLink>
           </div>
-          <ul class="preview-list">
-            <!-- 게시글 리스트 5개 렌더링 예정 -->
-          </ul>
+            <ul class="preview-list">
+              <li
+                v-for="article in communityStore.articles.slice(0, 5)"
+                :key="article.id"
+                class="preview-item"
+              >
+                <RouterLink
+                  :to="{ name: 'article_detail', params: { article_id: article.id } }"
+                  class="policy-link"
+                >
+                  <span class="policy-label">[{{ article.nickname }}]</span>  <span class="policy-title">{{ article.title }}</span>
+                </RouterLink>
+              </li>
+            </ul>
         </div>
       </div>
     </div>
@@ -81,15 +115,19 @@
 </template>
 
 <script setup>
-import { ref, watch, onMounted , watchEffect } from 'vue'
+import { ref, watch, watchEffect, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useAccountStore } from '@/stores/accounts.js'
 import { useChatbotStore } from '@/stores/chatbot.js'
+import { usePolicyStore } from '@/stores/policy'
+import { useCommunityStore } from '@/stores/community'
 import Chatbot from '@/views/Chatbot/Chatbot.vue'
 
 const accountStore = useAccountStore()
 const chatbotStore = useChatbotStore()
-const isMissingProfile = ref(false)    
+const policyStore = usePolicyStore()
+const communityStore = useCommunityStore()
+const isMissingProfile = ref(false)
 
 watch(
   () => accountStore.mustLoginRedirect,
@@ -111,26 +149,30 @@ watchEffect(async () => {
   }
 })
 
+onMounted(() => {
+  communityStore.getArticles()
+})
 </script>
 
 <style scoped>
+/* 전체 레이아웃 */
 .main-container {
   max-width: 1280px;
   margin: 0 auto;
   padding: 32px;
   background-color: #f9f9f9;
   font-family: 'Pretendard', sans-serif;
-  max-height: 1280px;
   overflow: hidden;
   box-sizing: border-box;
 }
+
 .content-wrapper {
   display: flex;
   gap: 24px;
-  height: 600px;
-  min-height: 480px;
+  height: 800px;
 }
 
+/* 좌측: 챗봇 */
 .chat-area {
   flex: 3;
   background-color: white;
@@ -138,31 +180,25 @@ watchEffect(async () => {
   padding: 20px;
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  min-height: 0;
 }
 
 .chatbot-content {
   background: #e6f0ff;
   border-radius: 12px;
   padding: 18px;
-  flex: 1 1 0;
+  flex: 1;
   display: flex;
   flex-direction: column;
-  min-height: 0;
 }
 
 .chatbot-chatbox {
   position: relative;
-  flex: 1 1 0;
+  flex: 1;
   background: white;
   border-radius: 12px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   padding: 10px;
   overflow-y: auto;
-  min-height: 0;
-  max-height: 100%;
-  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
 }
@@ -179,7 +215,6 @@ watchEffect(async () => {
   justify-content: center;
   align-items: center;
   z-index: 10;
-  text-align: center;
   pointer-events: auto;
   animation: fadeIn 0.4s ease-in-out;
 }
@@ -189,37 +224,27 @@ watchEffect(async () => {
   color: #333;
   font-weight: bold;
   padding: 16px;
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.85);
   border-radius: 8px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
+/* 오른쪽 사이드 */
 .right-area {
   flex: 2;
   display: flex;
   flex-direction: column;
   gap: 18px;
-  min-width: 0;
-  min-height: 0;
 }
 
+/* 공통 박스 */
 .box {
   background-color: white;
   border-radius: 12px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   padding: 18px;
-  flex: 1 1 0;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
 }
 
 .box-header {
@@ -235,17 +260,49 @@ watchEffect(async () => {
   margin: 0;
 }
 
+/* 리스트 출력 */
 .preview-list {
   list-style: none;
-  padding-left: 0;
+  padding: 0;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 14px;
-  color: #444;
 }
 
+.preview-item {
+  padding: 8px 10px;
+  margin-bottom: 4px;
+  background-color: #f9f9f9;
+  border-radius: 6px;
+  border: 1px solid #eee;
+  transition: background-color 0.2s ease;
+}
+
+.preview-item:hover {
+  background-color: #eef4ff;
+}
+
+.policy-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.policy-label {
+  font-size: 0.75rem;
+  color: #0064ff;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.policy-title {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 버튼 및 기타 스타일 */
 .preview-button {
   background-color: #0064ff;
   color: white;
@@ -254,15 +311,11 @@ watchEffect(async () => {
   border-radius: 8px;
   font-size: 14px;
   cursor: pointer;
-  text-align: center;
-  min-width: 110px;
-  flex-shrink: 0;
 }
 
 .login-button-wrapper {
   display: flex;
   justify-content: center;
-  text-decoration: none;
 }
 
 .login-button {
@@ -306,8 +359,29 @@ watchEffect(async () => {
 .links {
   display: flex;
   justify-content: center;
-  color: #888;
   gap: 12px;
   font-size: 12px;
+  color: #888;
 }
+
+.welcome-message {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.welcome-icon {
+  font-size: 1.8rem;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+/* fadeIn 애니메이션 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 </style>
