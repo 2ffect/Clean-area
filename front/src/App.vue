@@ -63,12 +63,12 @@ a:focus {
   align-items: center;
   padding: 20px 32px;
   border-bottom: 1px solid #e6eaf2;
-  background-color: #f9f9f9;
+  background-color: #ffffff;
   font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
   max-width: 1280px;
   margin: 0 auto;
-  border-radius: 0 0 12px 12px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  /* border-radius: 0 0 12px 12px; */
+  /* box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04); */
   box-sizing: border-box;
 }
 

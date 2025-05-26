@@ -152,7 +152,7 @@ button:hover {
   max-width: 1280px;
   margin: 0 auto;
   padding: 32px;
-  background-color: #f9f9f9;
+  background-color: #ffffff;
   font-family: 'Pretendard', sans-serif;
   overflow: hidden;
   box-sizing: border-box;
@@ -166,7 +166,7 @@ button:hover {
 
 .chat-area {
   flex: 3;
-  background-color: white;
+  background-color: #f9f9f9;
   border-radius: 16px;
   padding: 24px;
   display: flex;
@@ -175,23 +175,25 @@ button:hover {
 
 .chatbot-content {
   background: #e6f0ff;
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 18px;
   flex: 1;
   display: flex;
   flex-direction: column;
+  height: 100%;   /* ✅ 고정 높이 유지 */
 }
 
 .chatbot-chatbox {
   position: relative;
   flex: 1;
   background: white;
-  border-radius: 16px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-  padding: 14px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 10px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
+  max-height: 100%; /* ✅ 스크롤 영역이 부모 높이 이내로 유지되도록 */
 }
 
 .chatbot-overlay {
@@ -227,7 +229,7 @@ button:hover {
 }
 
 .box {
-  background-color: white;
+  background-color: #f9f9f9;
   border-radius: 16px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
   padding: 24px;
