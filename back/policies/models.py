@@ -9,7 +9,6 @@ class SchoolCode(models.Model):
     def __str__(self):
         return self.name
 
-
 # 취업 상태 코드 모델
 class JobCode(models.Model):
     code = models.CharField(max_length=10, unique=True)
@@ -30,6 +29,7 @@ class MaritalStatusCode(models.Model):
 
 # 지역 (zipCd 앞 두자리 기준)
 class Region(models.Model):
+    code = models.CharField(max_length=10, unique=True)
     name = models.CharField(max_length=20, unique=True)
 
     def __str__(self):

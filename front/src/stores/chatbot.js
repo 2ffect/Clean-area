@@ -40,7 +40,24 @@ export const useChatbotStore = defineStore('chatbot', () => {
       throw err
     })
   }
+
+  const checkProfileInfo = async () => {
+    try {
+      const res = await axios.get(`${CHATBOT_API_URL}profile/`, {
+        headers: {
+          Authorization: `Token ${token.value}`
+        }
+      })
+      return res.data.is_complete === true
+    } catch (err) {
+      console.error('프로필 정보 확인 실패', err)
+      return false
+    }
+  }
+
+
   return { 
-    sendMessage 
+    sendMessage,
+    checkProfileInfo,
   }
 })

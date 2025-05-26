@@ -4,12 +4,12 @@
     <form @submit.prevent="submitProfile">
       <label>
         나이:
-        <input type="number" v-model.number="form.age" required />
+        <input type="number" v-model.number="age" required />
       </label>
 
       <label>
         지역:
-        <select v-model="form.region" required>
+        <select v-model="region" required>
           <option disabled value="">-- 선택하세요 --</option>
           <option v-for="(name, code) in REGION_MAP" :key="code" :value="code">{{ name }}</option>
         </select>
@@ -17,7 +17,7 @@
 
       <label>
         학력:
-        <select v-model="form.education" required>
+        <select v-model="education" required>
           <option disabled value="">-- 선택하세요 --</option>
           <option v-for="(name, code) in SCHOOL_CD_MAP" :key="code" :value="code">{{ name }}</option>
         </select>
@@ -25,7 +25,7 @@
 
       <label>
         취업 상태:
-        <select v-model="form.employment_status" required>
+        <select v-model="job_status" required>
           <option disabled value="">-- 선택하세요 --</option>
           <option v-for="(name, code) in JOB_CD_MAP" :key="code" :value="code">{{ name }}</option>
         </select>
@@ -33,7 +33,7 @@
 
       <label>
         결혼 여부:
-        <select v-model="form.marital_status" required>
+        <select v-model="marital_status" required>
           <option disabled value="">-- 선택하세요 --</option>
           <option v-for="(name, code) in MRG_STTS_CD_MAP" :key="code" :value="code">{{ name }}</option>
         </select>
@@ -54,13 +54,12 @@ const router = useRouter()
 const store = useAccountStore()
 
 // 입력 폼
-const form = ref({
-  age: '',
-  region: '',
-  education: '',
-  employment_status: '',
-  marital_status: ''
-})
+const age = ref('')
+const region = ref('')
+const education = ref('')
+const job_status = ref('')
+const marital_status = ref('')
+
 
 // 코드 → 라벨 매핑
 const REGION_MAP = {
@@ -89,38 +88,36 @@ const MRG_STTS_CD_MAP = {
 
 // 제출 요청
 const submitProfile = async () => {
-  const { age, region, education, employment_status, marital_status } = form.value
+  const payload = {
+    age: age.value,
+    region: region.value,
+    education: education.value,
+    employment_status: job_status.value,
+    marital_status: marital_status.value
+  }
 
   // 입력값 누락 여부 검사
-  if (!age || age <= 0) {
+  if (!payload.age || payload.age <= 0) {
     alert('나이를 올바르게 입력해주세요.')
     return
   }
-  if (!region) {
+  if (!payload.region) {
     alert('지역을 선택해주세요.')
     return
   }
-  if (!education) {
+  if (!payload.education) {
     alert('학력을 선택해주세요.')
     return
   }
-  if (!employment_status) {
+  if (!payload.employment_status) {
     alert('취업 상태를 선택해주세요.')
     return
   }
-  if (!marital_status) {
+  if (!payload.marital_status) {
     alert('결혼 여부를 선택해주세요.')
     return
   }
 
-  const payload = {
-    age,
-    region,
-    education,
-    employment_status,
-    marital_status
-  }
-  
   try {
     await axios.post('http://localhost:8000/chatbot/profile/', payload, {
       headers: { Authorization: `Token ${store.token}` }

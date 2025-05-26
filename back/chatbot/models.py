@@ -34,8 +34,7 @@ class UserProfileData(models.Model):
         ])
 
 # ChatLog
-# 유저별로 최대 15개의 대화만 유지되도록 설계 (뷰에서 FIFO 방식으로 삭제 구현 가능).
-# 로그아웃 시 전체 삭제도 가능하도록 외래키 on_delete=models.CASCADE 설정.
+# 유저별로 최대 15개의 대화만 유지되도록 설계 (뷰에서 FIFO 방식으로 삭제 구현 가능)
 
 # UserProfileData 모델
 # 필수 신상정보 필드(나이, 지역, 학력, 취업상태, 결혼상태) 저장.

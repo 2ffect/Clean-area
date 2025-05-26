@@ -1,14 +1,11 @@
 <template>
   <div class="chatbot-container">
     <div class="messages" ref="messagesContainer">
-      <!-- 메시지 렌더링 -->
       <div v-for="(msg, idx) in messages" :key="idx" :class="['message', msg.role]">
         <span>{{ msg.role === 'user' ? '🙋' : '🤖' }}</span>
 
-        <!-- 사용자 또는 일반 텍스트 응답 -->
-        <span v-if="msg.type === 'text'">
-          {{ msg.content || msg.reply }}
-        </span>
+        <!-- 일반 텍스트 응답 -->
+        <div v-if="msg.type === 'text'" v-html="formatGPTText(msg.content || msg.reply)" />
 
         <!-- 정책 추천 응답 -->
         <template v-else-if="msg.type === 'recommend' && msg.reply">
@@ -20,19 +17,18 @@
           </div>
           <div>
             <strong>• AI 추가 추천:</strong>
-            <p>{{ msg.reply.gpt_supplement }}</p>
+            <p v-html="formatGPTText(msg.reply.gpt_supplement)" />
           </div>
         </template>
       </div>
 
-      <!-- 로딩 애니메이션 -->
       <div ref="bottomRef"></div>
+
       <div v-if="loading" class="message assistant loading">
         <span>🤖</span><span class="skeleton"></span>
       </div>
     </div>
 
-    <!-- 입력창 -->
     <form @submit.prevent="handleSend" class="input-area">
       <input
         :value="input"
@@ -59,12 +55,22 @@ const loading = ref(false)
 const router = useRouter()
 const bottomRef = ref(null)
 
-// input 값 갱신
+// GPT 응답 줄바꿈 처리
+const formatGPTText = (text) => {
+  return text
+    .replace(/([^\n])\.(\s|$)/g, '$1.<br>')       // 마침표 후 줄바꿈
+    .replace(/([^\n]):(\s|$)/g, '$1:<br>')         // 콜론 후 줄바꿈
+    .replace(/•/g, '<br>•')                        // • 항목 줄바꿈
+    .replace(/^- /gm, '<br>- ')                    // - 항목 줄바꿈
+    .replace(/\n/g, '<br>')                        // 기타 줄바꿈
+}
+
+// 입력 값 갱신
 const updateInput = (e) => {
   input.value = e.target.value
 }
 
-// 메시지 전송 처리
+// 메시지 전송
 const handleSend = async () => {
   const trimmed = input.value.trim()
   if (!trimmed) return alert('메시지를 입력하세요.')
@@ -105,7 +111,7 @@ const handleSend = async () => {
   }
 }
 
-// 새로운 메시지에 대한 자동 스크롤
+// 스크롤 자동 이동
 watch(messages, async () => {
   await nextTick()
   bottomRef.value?.scrollIntoView({ behavior: 'smooth' })
@@ -137,8 +143,8 @@ watch(messages, async () => {
 
 .message {
   display: flex;
-  align-items: flex-start;
-  gap: 8px;
+  flex-direction: column;
+  gap: 4px;
   font-size: 15px;
   padding: 6px 10px;
   border-radius: 8px;
