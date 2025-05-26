@@ -92,7 +92,8 @@ export const usePolicyStore = defineStore('policy', () => {
           Authorization: `Token ${token.value}`
         }
       })
-      isPolicyScrapped.value = res.data.isPolicyScrapped
+      isPolicyScrapped.value = res.data.is_scrapped
+      
     } catch (err) {
       console.error('스크랩 여부 확인 실패', err)
       isPolicyScrapped.value = false

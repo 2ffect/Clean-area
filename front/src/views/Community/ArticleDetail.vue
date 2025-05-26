@@ -1,47 +1,59 @@
 <template>
-<div class="main">
-  <h1>게시글 디테일 페이지</h1>
-  <div>
-    <RouterLink :to="{ name: 'community'}">
-      <button>목록 보기</button>
-    </RouterLink>
-    <p>제목: {{ communityStore.article.title }}</p>
-    <p>작성자: {{ communityStore.article.nickname }}</p>
-    <p>작성시간: {{ communityStore.article.created_at }}</p>
-    <p>내용: {{ communityStore.article.content }}</p>
-      <div v-if="isArticleAuthor">
-        <RouterLink  :to="{ name: 'article_update', params: { article_id: communityStore.article.id }}">
-          <button>수정</button>
-        </RouterLink>
-        <button @click.prevent="onDeleteArticle">삭제</button>
+  <div class="main">
+    <div class="article-card">
+      <div class="article-header">
+        <h2 class="article-title">{{ communityStore.article.title }}</h2>
+        <div class="article-meta">
+          <span>작성자: {{ communityStore.article.nickname }}</span>
+          <span>작성일: {{ communityStore.article.created_at }}</span>
+        </div>
       </div>
-  </div>
-  <!-- 스크랩 버튼 -->
-  <div >
-    <!-- 스크랩 이미 되어있으면 스크랩 취소 -> delete -->
-    <button v-if="communityStore.isScrapped" @click.prevent="onUnscrapArticle">스크랩취소</button>
-     <!-- 스크랩 안되어있으면 스크랩 버튼 -> post -->
-    <button v-else @click.prevent="onScrapArticle">스크랩하기</button>
 
-  </div>
-  <!-- 댓글 리스트 -->
-  <div class="comments">
-    <div v-for="comment in communityStore.comments" :key="comment.id">
-      <span>{{ comment.nickname }}</span> : <span>{{ comment.content }}</span> <span>{{ comment.created_at }}</span>
-      <span v-if="isCommentAuthor(comment)">
-        <button @click.prevent="onDeleteComment(comment.id)">삭제</button>
-      </span>
+      <div class="article-content">
+        <p>{{ communityStore.article.content }}</p>
+      </div>
+
+      <div class="article-actions">
+        <RouterLink :to="{ name: 'community' }">
+          <button class="btn">목록 보기</button>
+        </RouterLink>
+
+        <div v-if="isArticleAuthor" class="author-controls">
+          <RouterLink :to="{ name: 'article_update', params: { article_id: communityStore.article.id }}">
+            <button class="btn">수정</button>
+          </RouterLink>
+          <button class="btn delete" @click.prevent="onDeleteArticle">삭제</button>
+        </div>
+
+        <div class="scrap-btn">
+          <button class="btn" v-if="communityStore.isScrapped" @click.prevent="onUnscrapArticle">스크랩 취소</button>
+          <button class="btn" v-else @click.prevent="onScrapArticle">스크랩 하기</button>
+        </div>
+      </div>
     </div>
 
-    <!-- 댓글 작성 폼 -->
-    <form @submit.prevent="onCreateComment">
-      <label for="commentContent">댓글 : </label>
-      <textarea id="commentContent" v-model="commentContent"></textarea>
-      <button type="submit">작성</button>
-    </form>
+    <!-- 댓글 -->
+    <div class="comment-section">
+      <h3>댓글</h3>
+      <div v-for="comment in communityStore.comments" :key="comment.id" class="comment-card">
+        <p>
+          <strong>{{ comment.nickname }}</strong> : {{ comment.content }}
+          <span class="comment-date">{{ comment.created_at }}</span>
+          <span v-if="isCommentAuthor(comment)">
+            <button class="comment-delete" @click.prevent="onDeleteComment(comment.id)">삭제</button>
+          </span>
+        </p>
+      </div>
+
+      <!-- 댓글 작성 -->
+      <form class="comment-form" @submit.prevent="onCreateComment">
+        <textarea v-model="commentContent" placeholder="댓글을 입력하세요"></textarea>
+        <button type="submit" class="btn">댓글 작성</button>
+      </form>
+    </div>
   </div>
-</div>
 </template>
+
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
@@ -109,7 +121,126 @@ onMounted(() => {
 
 <style scoped>
 .main {
-  max-width: 1280px;
+  max-width: 960px;
   margin: 0 auto;
+  padding: 32px;
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
 }
+
+.article-card {
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  margin-bottom: 32px;
+}
+
+.article-header {
+  margin-bottom: 16px;
+}
+
+.article-title {
+  font-size: 22px;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.article-meta {
+  font-size: 14px;
+  color: #777;
+  display: flex;
+  gap: 20px;
+}
+
+.article-content {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+.article-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.author-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.scrap-btn {
+  margin-top: 10px;
+}
+
+.btn {
+  all: unset;
+  background-color: #0064ff;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  margin-right: 10px;
+}
+
+.btn:hover {
+  background-color: #0053d6;
+}
+
+.btn.delete {
+  background-color: #e74c3c;
+}
+
+.btn.delete:hover {
+  background-color: #c0392b;
+}
+
+/* 댓글 스타일 */
+.comment-section {
+  background-color: #f2f5fa;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.comment-card {
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.comment-date {
+  font-size: 12px;
+  color: #999;
+  margin-left: 10px;
+}
+
+.comment-delete {
+  all: unset;
+  margin-left: 10px;
+  color: #e74c3c;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.comment-form {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.comment-form textarea {
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
 </style>
