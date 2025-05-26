@@ -11,12 +11,12 @@
       </div>
       <div class="nav-right">
         <template v-if="accountStore.isLogin">
-          <button @click.prevent="userinfo">마이페이지</button>
+          <button @click.prevent="userinfo">마이페이지</button>|
           <button @click.prevent="logout">로그아웃</button>
         </template>
         <template v-else>
           <RouterLink :to="{ name: 'signup' }">
-            <button>회원가입</button></RouterLink>
+            <button>회원가입</button></RouterLink>|
           <RouterLink :to="{ name: 'login' }">
             <button>로그인</button>
           </RouterLink>
@@ -75,7 +75,7 @@ a:focus {
 .nav-left,
 .nav-right {
   display: flex;
-  gap: 20px;
+  gap: 10px;
   align-items: center;
 }
 
@@ -85,14 +85,15 @@ a:focus {
   display: block;
 }
 
-.nav-item,
+
 .nav-link,
 .nav-item { 
   text-decoration: none;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
   color: #333;
-  font-weight: 500;
-  font-size: 15px;
-  padding: 6px 10px;
+  font-weight: 600;
+  font-size: 18px;
+  padding: 10px 10px;
   border-radius: 8px;
   transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.1s ease;
   box-shadow: inset 0 0 0 transparent;
@@ -100,16 +101,16 @@ a:focus {
 
 .nav-right button {
   all: unset;
-  background-color: #f9f9f9;
+  background-color: #ffffff;
   color: #333;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: bold;
   border-radius: 8px;
-  padding: 10px 16px;
+  padding: 6px 6px;
   cursor: pointer;
   text-align: center;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* 살짝 튀어나온 느낌 */
+  /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); 살짝 튀어나온 느낌 */
 }
 
 .nav-right button:hover {

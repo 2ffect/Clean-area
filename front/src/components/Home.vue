@@ -24,8 +24,10 @@
         <div class="login-box box">
           <div class="login-profile">
             <div v-if="accountStore.isLogin">
+              <br>
               <div class="welcome-icon">🙋‍♂️</div>
               <p class="welcome-message">{{ accountStore.userInfo.username + ' (' + accountStore.userInfo.nickname + ') 님 안녕하세요 !' }}</p>
+              <br>
               <span class="links">
                 <RouterLink :to="{ name: 'user_info' }">마이페이지</RouterLink> |
                 <RouterLink :to="{ name: 'policy_scrap' }">스크랩 한 정책</RouterLink> |
@@ -33,7 +35,7 @@
               </span>
             </div>
             <div v-else>
-              <p class="login-text">로그인 하시고 맞춤 정책정보 확인해보세요.</p>
+              <p class="login-text">로그인하여 맞춤 정책정보를 확인하세요.</p>
               <div class="login-actions">
                 <RouterLink :to="{ name: 'login' }" class="login-button-wrapper">
                   <button class="login-button">로그인</button>
@@ -119,19 +121,36 @@ onMounted(() => {
 
 <style scoped>
 button,
-.preview-button,
 .login-button {
   all: unset;
   background-color: #0064ff;
   color: white;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   border-radius: 10px;
-  padding: 10px 18px;
+  padding: 5px 16px;
   cursor: pointer;
   text-align: center;
   transition: background-color 0.2s ease;
   text-decoration: none; /* 밑줄 제거 */
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.preview-button{
+  all: unset;
+  background-color: #0066ffee;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 10px;
+  padding: 6px 16px;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.2s ease;
+  text-decoration: none; /* 밑줄 제거 */
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 6px 2px rgba(0, 0, 0, 0.1);
 }
 
 a,
@@ -172,6 +191,7 @@ button:hover {
   display: flex;
   flex-direction: column;
   height: 100%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 .chatbot-content {
@@ -215,7 +235,7 @@ button:hover {
 .overlay-text {
   font-size: 15px;
   color: #333;
-  font-weight: 500;
+  font-weight: bold;
   padding: 16px;
   background-color: rgba(255, 255, 255, 0.9);
   border-radius: 10px;
@@ -236,6 +256,7 @@ button:hover {
   padding: 24px;
   display: flex;
   flex-direction: column;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
 .box-header {
@@ -248,20 +269,23 @@ button:hover {
 .box-title {
   font-size: 16px;
   font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
 }
 
 .preview-list {
   list-style: none;
   padding: 0;
   margin: 0;
+  
 }
 
 .preview-item {
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: 8px;
   background-color: #f9f9f9;
   margin-bottom: 8px;
   transition: background-color 0.2s ease;
+  box-shadow: 0 2px 4px 2px rgba(0, 0, 0, 0.1);
 }
 
 .preview-item:hover {
@@ -291,19 +315,22 @@ button:hover {
 
 .login-text {
   font-size: 14px;
+  font-weight: bold;
   color: #333;
   text-align: center;
-  margin: 12px 0;
+  margin: 10px 0;
 }
 
 .signup-link {
-  font-size: 13px;
+  font-size: 14px;
   color: #888;
   text-decoration: none;
+  
 }
 
 .highlight {
   color: #0064ff;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
 }
 
 .subtitle {
@@ -317,8 +344,16 @@ button:hover {
   justify-content: center;
   gap: 12px;
   font-size: 13px;
+  font-weight: bold;
   color: #666;
 }
+
+.links a,
+.links a:visited {
+  color: #666;
+  text-decoration: none; /* 필요 시 밑줄 제거 */
+}
+
 
 .welcome-message {
   font-size: 14px;
@@ -326,10 +361,11 @@ button:hover {
   color: #333;
   margin-bottom: 8px;
   text-align: center;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
 }
 
 .welcome-icon {
-  font-size: 1.8rem;
+  font-size: 2rem;
   text-align: center;
   margin-bottom: 6px;
 }
