@@ -48,7 +48,7 @@ export const usePolicyStore = defineStore('policy', () => {
       console.log('정첵 디테일 가져오기 성공')
       policy.value = res.data
     })
-    .catch( err=> console.log(err.data))
+    .catch( err => console.log(err.data))
   }
 
   const scrapPolicy = function(policy_id){

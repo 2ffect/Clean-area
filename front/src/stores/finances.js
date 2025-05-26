@@ -1,4 +1,6 @@
 import axios from 'axios'
+import { defineStore } from 'pinia'
+import { ref, computed } from 'vue'
 
 const FINANCE_API_URL = 'http://localhost:8000/finances'
 
@@ -47,3 +49,35 @@ export function fetchSavingProducts(bank = '') {
     return axios.get(url)
   })
 }
+
+export const useExchangeStore = defineStore('exchange',()=>{
+  const exchange = ref([])
+  const saveExchangeRate = function(){
+    axios({
+      method: 'get',
+      url: `${FINANCE_API_URL}/exchange/save/`
+    })
+    .then(res => { 
+      console.log(res)
+      console.log('환율정보 저장완료')
+    })
+    .catch(err => console.log(err))
+  }
+
+  const getExchange = function(){
+    axios({
+      method: 'get',
+      url: `${FINANCE_API_URL}/exchange/`
+    })
+    .then(res => {
+      console.log(res)
+      exchange.value = res.data
+      console.log('환율 정보 불러오기 완료')
+    })
+  }
+
+  return {
+    exchange,
+    saveExchangeRate, getExchange,
+  }
+}, {persist: true})

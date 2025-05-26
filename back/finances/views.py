@@ -118,7 +118,13 @@ def save_exchange_data(request):
         'searchdate': get_search_date(),
         'data': 'AP01',
     }
-    response = requests.get(EXCHANGE_URL, params=params, verify=False)
+    # mac용
+    # response = requests.get(EXCHANGE_URL, params=params, verify=False)
+    
+    # window용
+    response = requests.get(EXCHANGE_URL, params=params, verify=certifi.where())
+
+
     data = response.json()
 
     print("API 응답 데이터:", data)  # 실제 데이터 확인
