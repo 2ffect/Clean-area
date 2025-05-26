@@ -25,6 +25,7 @@ import Info from '@/views/Policy/Finance/Info.vue'
 import FinanceMain from '@/views/Policy/Finance/FinanceMain.vue'
 import Chatbot from '@/views/Chatbot/Chatbot.vue'
 import PolicyDetail from '@/views/Policy/PolicyDetail.vue'
+import Exchange from '@/views/Policy/Finance/Exchange.vue'
 
 
 const router = createRouter({
@@ -89,6 +90,11 @@ const router = createRouter({
               path: '/finance_info',
               name: 'info',
               component: Info,
+            },
+            {
+              path: '/exchange',
+              name: 'exchange',
+              component: Exchange
             }
           ]
         },

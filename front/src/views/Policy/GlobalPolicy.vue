@@ -1,7 +1,8 @@
 <template>
   <div class="main">
     <h1>해외 정책</h1>
-
+    <span @click="showExchange = true" class="info-text">환율이 궁금하다면?</span>
+    <Exchange v-if="showExchange" @close="showExchange = false" />
     <div class="card-container">
       <RouterLink :to="{name:'policy_detail', params:{'policy_keyword': policy.plcyKywdNm, 'policy_id': policy.id}}" class="policy-card" v-for="policy in policyStore.policies" :key="policy.plcyNo">
         <h3>{{ policy.plcyNm }}</h3>
@@ -13,11 +14,13 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import { usePolicyStore } from '@/stores/policy'
 
 const policyStore = usePolicyStore()
+import Exchange from './Finance/Exchange.vue'
 
+const showExchange = ref(false)
 onMounted(() => {
   policyStore.getPolicies('global')
 })
@@ -61,5 +64,19 @@ onMounted(() => {
   font-size: 0.95rem;
   color: #555;
   margin-bottom: 0.5em;
+}
+
+.info-text {
+  text-align: right;
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  text-decoration: none;
+}
+
+.info-text:hover {
+  color: #555;
 }
 </style>
