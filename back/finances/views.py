@@ -9,6 +9,9 @@ from .models import DepositProduct, DepositOption, SavingProduct, SavingOption, 
 from .serializers import DepositProductWithOptionsSerializer, SavingProductWithOptionsSerializer, ExchangeSerializer
 
 # Create your views here.
+import certifi
+print(certifi.where())
+
 
 FINANCE_API_KEY = settings.FINANCE_API_KEY
 EXCHANGE_API_KEY = settings.EXCHANGE_API_KEY
@@ -119,10 +122,10 @@ def save_exchange_data(request):
         'data': 'AP01',
     }
     # mac용
-    # response = requests.get(EXCHANGE_URL, params=params, verify=False)
+    response = requests.get(EXCHANGE_URL, params=params, verify=False)
     
     # window용
-    response = requests.get(EXCHANGE_URL, params=params, verify=certifi.where())
+    # response = requests.get(EXCHANGE_URL, params=params, verify=certifi.where())
 
 
     data = response.json()
