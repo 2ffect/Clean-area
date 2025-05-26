@@ -34,13 +34,14 @@
             </div>
             <div v-else>
               <p class="login-text">로그인 하시고 맞춤 정책정보 확인해보세요.</p>
-              <RouterLink :to="{ name: 'login' }" class="login-button-wrapper">
-                <button class="login-button">로그인</button>
-              </RouterLink>
-              <div class="login-links">
+              <div class="login-actions">
+                <RouterLink :to="{ name: 'login' }" class="login-button-wrapper">
+                  <button class="login-button">로그인</button>
+                </RouterLink>
                 <RouterLink :to="{ name: 'signup' }" class="signup-link">회원가입</RouterLink>
               </div>
             </div>
+
           </div>
         </div>
         <div class="policy-box box">
@@ -328,6 +329,13 @@ button:hover {
   font-size: 1.8rem;
   text-align: center;
   margin-bottom: 6px;
+}
+.login-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px; /* 로그인 버튼과 회원가입 링크 간격 */
+  margin-top: 10px;
 }
 
 @keyframes fadeIn {

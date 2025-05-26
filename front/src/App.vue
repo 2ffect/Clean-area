@@ -15,7 +15,8 @@
           <button @click.prevent="logout">로그아웃</button>
         </template>
         <template v-else>
-          <RouterLink class="nav-item" :to="{ name: 'signup' }">회원가입</RouterLink>
+          <RouterLink :to="{ name: 'signup' }">
+            <button>회원가입</button></RouterLink>
           <RouterLink :to="{ name: 'login' }">
             <button>로그인</button>
           </RouterLink>
@@ -50,6 +51,12 @@ const goToCommunity = () => {
 </script>
 
 <style scoped>
+a,
+a:visited,
+a:active,
+a:focus {
+  text-decoration: none; /* 모든 링크 기본 밑줄 제거 */
+}
 .navbar {
   display: flex;
   justify-content: space-between;
