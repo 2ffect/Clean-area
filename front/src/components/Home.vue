@@ -154,14 +154,14 @@ button:hover {
   padding: 32px;
   background-color: #ffffff;
   font-family: 'Pretendard', sans-serif;
-  overflow: hidden;
+  /* overflow: hidden; */
   box-sizing: border-box;
 }
 
 .content-wrapper {
   display: flex;
   gap: 24px;
-  height: 800px;
+  height: 100%;
 }
 
 .chat-area {
@@ -171,6 +171,7 @@ button:hover {
   padding: 24px;
   display: flex;
   flex-direction: column;
+  height: 100%;
 }
 
 .chatbot-content {
@@ -284,7 +285,7 @@ button:hover {
   font-weight: 500;
   color: #111;
   white-space: nowrap;
-  overflow: hidden;
+  /* overflow: hidden; */
   text-overflow: ellipsis;
 }
 
