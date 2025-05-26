@@ -162,14 +162,17 @@ onMounted(() => {
   padding: 32px;
   background-color: #f9f9f9;
   font-family: 'Pretendard', sans-serif;
-  overflow: hidden;
+  /* overflow: hidden; */
   box-sizing: border-box;
 }
 
 .content-wrapper {
   display: flex;
   gap: 24px;
-  height: 800px;
+  /* height: 800px; */
+  min-height: 600px;  /* 필요 시 고정 최소 높이 */
+  max-height: 90vh;   /* ✅ Viewport 기준 제한 */
+  height: 100%;
 }
 
 /* 좌측: 챗봇 */
@@ -198,7 +201,10 @@ onMounted(() => {
   border-radius: 12px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   padding: 10px;
-  overflow-y: auto;
+
+  overflow-y: auto;     /* ✅ 스크롤 발생 */
+  max-height: 100%;     /* ✅ 부모 기준으로만 늘어남 */
+  min-height: 0;        /* ✅ flexbox overflow 해결 */
   display: flex;
   flex-direction: column;
 }
