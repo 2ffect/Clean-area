@@ -12,13 +12,23 @@
         <div class="chatbot-content">
           <div class="chatbot-chatbox">
             <Chatbot />
+
+            <!-- 로그인 안 한 경우 -->
             <div v-if="!accountStore.isLogin" class="chatbot-overlay">
               <p class="overlay-text">로그인을 하고 챗봇을 이용해보세요!</p>
+            </div>
+
+            <!-- 로그인했지만 프로필 정보 없는 경우 -->
+            <div v-else-if="isMissingProfile" class="chatbot-overlay">
+              <p class="overlay-text">
+                <RouterLink :to="{ name: 'chatbot_profile' }">
+                  <button class="login-button"> 개인정보 입력하고 챗봇 이용하러 가기 🔒 </button>
+                </RouterLink>
+              </p>
             </div>
           </div>
         </div>
       </div>
-
       <!-- 우측: 로그인 박스 및 기타 메뉴 -->
       <div class="right-area">
         <div class="login-box box">
@@ -71,11 +81,15 @@
 </template>
 
 <script setup>
-import { watch } from 'vue'
-import { RouterLink, useRoute, useRouter } from 'vue-router'
+import { ref, watch, onMounted , watchEffect } from 'vue'
+import { RouterLink } from 'vue-router'
 import { useAccountStore } from '@/stores/accounts.js'
+import { useChatbotStore } from '@/stores/chatbot.js'
 import Chatbot from '@/views/Chatbot/Chatbot.vue'
+
 const accountStore = useAccountStore()
+const chatbotStore = useChatbotStore()
+const isMissingProfile = ref(false)    
 
 watch(
   () => accountStore.mustLoginRedirect,
@@ -87,16 +101,16 @@ watch(
   },
   { immediate: true }
 )
-const route = useRoute()
-const router = useRouter()
 
-const logout = function() {
-  accountStore.logOut()
-}
+watchEffect(async () => {
+  if (accountStore.isLogin) {
+    const valid = await chatbotStore.checkProfileInfo()
+    isMissingProfile.value = !valid
+  } else {
+    isMissingProfile.value = false
+  }
+})
 
-const userinfo = function() {
-  accountStore.getUserInfo()
-}
 </script>
 
 <style scoped>

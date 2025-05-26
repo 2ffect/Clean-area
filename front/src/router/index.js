@@ -25,6 +25,7 @@ import Info from '@/views/Policy/Finance/Info.vue'
 import FinanceMain from '@/views/Policy/Finance/FinanceMain.vue'
 import Chatbot from '@/views/Chatbot/Chatbot.vue'
 import PolicyDetail from '@/views/Policy/PolicyDetail.vue'
+import ProfileForm from '@/views/Chatbot/ProfileForm.vue'
 import Exchange from '@/views/Policy/Finance/Exchange.vue'
 
 
@@ -165,9 +166,14 @@ const router = createRouter({
       ]
     },
     {
-      path : '/chatbot',
-      name : 'chatbot',
+      path: '/chatbot',
+      name: 'chatbot',
       component: Chatbot
+    },
+    {
+      path: '/chatbot/profile',
+      name: 'chatbot_profile',
+      component: ProfileForm
     }
   ],
   
