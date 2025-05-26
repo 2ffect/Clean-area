@@ -8,7 +8,7 @@ class ArticleSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Article
-        fields = ('user', 'title', 'created_at', 'nickname',)
+        fields = ('id', 'user', 'title', 'created_at', 'nickname',)
 
 # 게시글 작성 시리얼라이즈
 class ArticleCreateSerializer(serializers.ModelSerializer):

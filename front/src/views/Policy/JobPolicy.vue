@@ -2,7 +2,7 @@
   <div class="main">
     <h1>취업 정책</h1>
     <div class="card-container">
-      <RouterLink :to="{name:'job_policy_detail', params:{'policy_id': policy.id}}" class="policy-card" v-for="policy in policyStore.policies" :key="policy.plcyNo">
+      <RouterLink :to="{name:'policy_detail', params:{'policy_keyword': policy.plcyKywdNm, 'policy_id': policy.id}}" class="policy-card" v-for="policy in policyStore.policies" :key="policy.plcyNo">
         <h3>{{ policy.plcyNm }}</h3>
         <p>{{ policy.plcyExplnCn }}</p>
         <p><strong>신청 기간:</strong> {{ policy.aplyYmD }}</p>
