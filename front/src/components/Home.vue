@@ -56,7 +56,7 @@
           <ul class="preview-list">
             <li v-for="policy in policyStore.policies.filter(p => p.plcyKywdNm === '금리혜택').slice(0, 5)" :key="policy.plcyNo" class="preview-item">
               <RouterLink :to="{ name: 'policy_detail', params: { policy_keyword: policy.plcyKywdNm, policy_id: policy.plcyNo } }" class="policy-link">
-                <span class="policy-label">[청년우대금융]</span>
+                <span class="policy-label">[청년우대금융] </span>
                 <span class="policy-title">{{ policy.plcyNm }}</span>
               </RouterLink>
             </li>
@@ -72,7 +72,7 @@
           <ul class="preview-list">
             <li v-for="article in communityStore.articles.slice(0, 5)" :key="article.id" class="preview-item">
               <RouterLink :to="{ name: 'article_detail', params: { article_id: article.id } }" class="policy-link">
-                <span class="policy-label">[{{ article.nickname }}]</span>
+                <span class="policy-label">[{{ article.nickname }}] </span>
                 <span class="policy-title">{{ article.title }}</span>
               </RouterLink>
             </li>

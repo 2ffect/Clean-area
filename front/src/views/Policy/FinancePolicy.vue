@@ -1,26 +1,31 @@
 <template>
-  <div class="main">
-    <h1>우대 금융</h1>
+  <div class="main-container">
+    <h2 class="highlight">우대 금융 정책</h2>
+    <p class="subtitle">청년을 위한 금융 지원 정책을 확인해보세요.</p>
 
     <RouterLink :to="{ name: 'deposit' }" class="info-text">
-      다른 금융 상품이 궁금하다면 ?
+      다른 금융 상품이 궁금하다면?
     </RouterLink>
 
     <div class="card-container">
-      <RouterLink 
-        :to="{name:'policy_detail', 
-        params:{'policy_keyword': policy.plcyKywdNm, 
-        'policy_id': policy.id}}" class="policy-card" 
-        v-for="policy in policyStore.policies" 
-        :key="policy.plcyNo" :policy="policy"
+      <RouterLink
+        v-for="policy in policyStore.policies"
+        :key="policy.plcyNo"
+        :to="{
+          name: 'policy_detail',
+          params: {
+            policy_keyword: policy.plcyKywdNm,
+            policy_id: policy.id
+          }
+        }"
+        class="policy-card"
       >
-          <h3>{{ policy.plcyNm }}</h3>
-          <p>{{ policy.plcyExplnCn }}</p>
-          <p><strong>신청 기간:</strong> {{ policy.aplyYmD }}</p>
+        <h3 class="policy-title">{{ policy.plcyNm }}</h3>
+        <p class="policy-desc">{{ policy.plcyExplnCn }}</p>
+        <p class="policy-date"><strong>신청 기간:</strong> {{ policy.aplyYmD }}</p>
       </RouterLink>
     </div>
   </div>
-
 </template>
 
 <script setup>
@@ -36,56 +41,89 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.main {
+.main-container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 26px;
+  font-family: 'Pretendard', sans-serif;
+}
+
+.highlight {
+  font-size: 1.7rem;
+  color: #0064ff;
+  margin-bottom: 6px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+  /* 기존: text-align: center; → 삭제 */
+  text-align: left;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 16px;
+  /* 기존: text-align: center; → 삭제 */
+  text-align: left;
+}
+
+.info-text {
+  display: inline-block;
+  font-size: 0.9rem;
+  color: #e4ab10;
+  margin-bottom: 16px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  text-align: left;
+}
+
+
+.info-text:hover {
+  color: #333;
 }
 
 .card-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;
-  padding: 20px 0;
 }
 
 .policy-card {
-  text-decoration: none; 
-  color: inherit;         
-  background-color: #edf5fa;
+  background-color: #f9fbff;
   border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  padding: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  padding: 20px;
   transition: transform 0.2s ease;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .policy-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
 }
 
-.policy-card h3 {
-  margin-top: 0;
-  font-size: 1.2rem;
+.policy-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
   color: #333;
 }
 
-.policy-card p {
+/* ✅ 2줄 이상 말줄임 처리 */
+.policy-desc {
   font-size: 0.95rem;
   color: #555;
-  margin-bottom: 0.5em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* 두 줄 */
+  -webkit-box-orient: vertical;
+  line-height: 1.4;
 }
 
-.info-text {
-  text-align: right;
+.policy-date {
   font-size: 0.85rem;
-  color: #888;
-  margin-bottom: 0.5rem;
-  cursor: pointer;
-  transition: color 0.3s ease;
-  text-decoration: none;
-}
-
-.info-text:hover {
-  color: #555;
+  color: #666;
 }
 </style>

@@ -15,7 +15,7 @@ import PassWord from '@/views/UserPage/PassWord.vue'
 import ArticleDetail from '@/views/Community/ArticleDetail.vue'
 import ArticleCreate from '@/views/Community/ArticleCreate.vue'
 import ArticleUpdate from '@/views/Community/ArticleUpdate.vue'
-import PolicyMain from '@/views/Policy/PolicyMain.vue'
+// import PolicyMain from '@/views/Policy/PolicyMain.vue'
 import FinancePolicy from '@/views/Policy/FinancePolicy.vue'
 import JobPolicy from '@/views/Policy/JobPolicy.vue'
 import GlobalPolicy from '@/views/Policy/GlobalPolicy.vue'
@@ -52,11 +52,11 @@ const router = createRouter({
       name: 'policy',
       component: Policy,
       children: [
-        {
-          path: '',
-          name: 'policy_main',
-          component: PolicyMain
-        },
+        // {
+        //   path: '',
+        //   name: 'policy_main',
+        //   component: PolicyMain
+        // },
         {
           path: '/finance_policy',
           name: 'finance_policy',

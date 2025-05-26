@@ -114,66 +114,86 @@ onMounted(async () => {
 
 <style scoped>
 .content {
-  max-width: 900px;
+  max-width: 960px;
   margin: 2rem auto;
-  font-family: 'Noto Sans KR', sans-serif;
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+  padding: 0 16px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: #0064ff;
+  margin-bottom: 16px;
+  text-align: left;
 }
 
 .control-bar {
   display: flex;
   justify-content: flex-start;
-  align-items: center;
   margin-bottom: 1rem;
 }
 
 select {
-  padding: 0.5rem;
-  font-size: 1rem;
+  padding: 10px 14px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-family: inherit;
 }
 
 .info-text {
   text-align: right;
   font-size: 0.85rem;
-  color: #888;
-  margin-bottom: 0.5rem;
+  color: #666;
+  margin-bottom: 4px;
 }
 
 .product-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 1rem;
+  margin-top: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .product-table th,
 .product-table td {
-  border: 1px solid #ccc;
-  padding: 12px;
+  border: 1px solid #e0e0e0;
+  padding: 12px 10px;
   text-align: center;
+  font-size: 0.95rem;
 }
 
 .product-table th {
-  background-color: #f5f5f5;
+  background-color: #f0f4ff;
+  color: #333;
+  font-weight: 600;
+}
+
+.product-table tr:hover {
+  background-color: #fafcff;
 }
 
 .highlight {
-  background-color: #fdd;
+  background-color: #e0f0ff;
   font-weight: bold;
+  /* color: #ff3300; */
+  color: #ff0000;
 }
 
 .loading {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 3rem;
+  padding: 3rem 1rem;
+  font-size: 1.1rem;
   color: #333;
-  font-size: 1.2rem;
 }
 
-/* 회전 스피너 */
 .spinner {
   border: 6px solid #f3f3f3;
-  border-top: 6px solid #007bff;
+  border-top: 6px solid #0064ff;
   border-radius: 50%;
   width: 40px;
   height: 40px;
@@ -186,3 +206,4 @@ select {
   100% { transform: rotate(360deg); }
 }
 </style>
+

@@ -93,7 +93,7 @@ h1 {
 .community-header h1 {
   flex: 1;
   text-align: center;
-  font-size: 26px;
+  font-size: 1.8rem;
   font-weight: bold;
   color: #333;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
@@ -135,7 +135,6 @@ h1 {
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   transition: background-color 0.2s ease;
-  
 }
 
 .write-button:hover {

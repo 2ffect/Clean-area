@@ -1,22 +1,33 @@
 <template>
-  <div class="main">
-    <h1>청년센터찾기</h1>
+  <div class="main-container">
+    <h2 class="highlight">청년센터 찾기</h2>
+    <p class="subtitle">청년센터의 위치를 검색해보세요.</p>
 
     <form class="search-form" @submit.prevent="searchCenter">
       <input type="text" v-model="keyword" placeholder="검색어를 입력하세요" />
       <button type="submit">검색</button>
     </form>
 
-    <div class="map-box" id="map"></div>
+    <div class="map-section">
+      <!-- 검색 결과 -->
+      <div class="search-results box">
+        <h3 class="box-title">📍 검색 결과</h3>
+        <ul>
+          <li
+            v-for="(place, index) in searchResults"
+            :key="index"
+            @click="focusPlace(index)"
+          >
+            <strong>{{ place.place_name }}</strong>
+            <br />
+            {{ place.address_name }}
+            <span v-if="place.distance"> ({{ (place.distance / 1000).toFixed(2) }} km)</span>
+          </li>
+        </ul>
+      </div>
 
-    <div class="results">
-      <h2>검색 결과</h2>
-      <ul>
-        <li v-for="(place, index) in searchResults" :key="index" @click="focusPlace(index)">
-          {{ place.place_name }} - {{ place.address_name }}
-          <span v-if="place.distance"> ({{ (place.distance / 1000).toFixed(2) }} km)</span>
-        </li>
-      </ul>
+      <!-- 지도 -->
+      <div class="map-box" id="map"></div>
     </div>
   </div>
 </template>
@@ -32,7 +43,7 @@ let map = null
 let ps = null
 let markers = []
 let infowindow = null
-const maxDistance = 5000 // 5km
+const maxDistance = 5000
 
 const locationStore = useLocationStore()
 
@@ -67,7 +78,7 @@ const searchCenter = () => {
   ps.keywordSearch(keyword.value, (data, status) => {
     if (status === window.kakao.maps.services.Status.OK) {
       const bounds = new window.kakao.maps.LatLngBounds()
-      const enrichedData = data.map((place, index) => {
+      const enrichedData = data.map((place) => {
         const lat = parseFloat(place.y)
         const lng = parseFloat(place.x)
         const distance = getDistance(locationStore.latitude, locationStore.longitude, lat, lng)
@@ -76,16 +87,15 @@ const searchCenter = () => {
 
       enrichedData.sort((a, b) => a.distance - b.distance)
 
-      enrichedData.forEach((place, index) => {
+      enrichedData.forEach((place) => {
         const marker = new window.kakao.maps.Marker({
           position: new window.kakao.maps.LatLng(place.lat, place.lng),
         })
-        const dist = place.distance
         const markerObj = { place, marker }
         markers.push(markerObj)
         searchResults.value.push(place)
 
-        if (dist <= maxDistance) {
+        if (place.distance <= maxDistance) {
           marker.setMap(map)
           bounds.extend(marker.getPosition())
           marker.addListener('click', () => showInfo(place, marker))
@@ -151,15 +161,24 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.main {
+.main-container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 32px;
+  font-family: 'Pretendard', sans-serif;
 }
 
-h1 {
+.highlight {
+  color: #0064ff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
   font-size: 1.8rem;
-  margin-bottom: 16px;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+  margin: 12px 0 20px;
   text-align: center;
 }
 
@@ -167,60 +186,71 @@ h1 {
   display: flex;
   justify-content: center;
   gap: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 }
 
 .search-form input {
   flex: 1;
   padding: 10px;
   font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
 }
 
 .search-form button {
-  padding: 10px 20px;
-  background-color: #3478f6;
+  all: unset;
+  background-color: #0064ff;
   color: white;
-  border: none;
-  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
   cursor: pointer;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .search-form button:hover {
-  background-color: #245ec9;
+  background-color: #0053d6;
 }
 
-.map-box {
-  width: 100%;
-  height: 400px;
-  border: 1px solid #ddd;
-  margin-bottom: 16px;
+.map-section {
+  display: flex;
+  gap: 24px;
 }
 
-.results {
+.search-results {
+  flex: 1.2;
+  max-height: 600px;
+  overflow-y: auto;
+  border-radius: 12px;
   background-color: #f9f9f9;
-  padding: 12px;
-  border-radius: 6px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
 }
 
-.results h2 {
-  margin-bottom: 10px;
-  font-size: 1.2rem;
-}
-
-.results ul {
+.search-results ul {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.results li {
+.search-results li {
   padding: 10px;
   border-bottom: 1px solid #eee;
   cursor: pointer;
+  font-size: 14px;
 }
 
-.results li:hover {
+.search-results li:hover {
   background-color: #e6f2ff;
+}
+
+.map-box {
+  flex: 2;
+  height: 600px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
 }
 </style>
