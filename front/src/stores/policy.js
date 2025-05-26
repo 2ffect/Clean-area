@@ -11,6 +11,8 @@ export const usePolicyStore = defineStore('policy', () => {
   const policy = ref([])
   const token = computed(()=> accountStore.token)
   console.log(token.value)
+  const isPolicyScrapped = ref(false)
+
   const POLICY_API_URL = 'http://127.0.0.1:8000/policy'
   const getAllPolicies = function(){
     axios({
@@ -49,9 +51,58 @@ export const usePolicyStore = defineStore('policy', () => {
     .catch( err=> console.log(err.data))
   }
 
+  const scrapPolicy = function(policy_id){
+    axios({
+      method: 'post',
+      url: `${POLICY_API_URL}/policy_detail/${policy_id}/scrap/`,
+      headers: {
+          Authorization: `Token ${token.value}`
+        }
+    })
+    .then(res => {
+      console.log(res)
+      console.log('스크랩 성공')
+      isPolicyScrapped.value = true
+
+    })
+    .catch(err => console.log(err.data))
+  }
+
+  const unscrapPolicy = function(policy_id){
+    axios({
+      method: 'delete',
+      url: `${POLICY_API_URL}/policy_detail/${policy_id}/scrap/`,
+      headers: {
+          Authorization: `Token ${token.value}`
+        }
+    })
+    .then(res => {
+      console.log(res)
+      console.log('스크랩 취소')
+      isPolicyScrapped.value = false
+    })
+    .catch(err => console.log(err))
+  }
+
+  // scrap 여부 확인
+  const checkIfScrapped = async (policy_id) => {
+    try {
+      const res = await axios.get(`${POLICY_API_URL}/policy_detail/${policy_id}/is_scrapped/`, {
+        headers: {
+          Authorization: `Token ${token.value}`
+        }
+      })
+      isPolicyScrapped.value = res.data.isPolicyScrapped
+    } catch (err) {
+      console.error('스크랩 여부 확인 실패', err)
+      isPolicyScrapped.value = false
+    }
+  }
+
   return { 
-    policies, policy,
+    policies, policy, isPolicyScrapped,
     getAllPolicies,
     getPolicies, getPolicy,
+    scrapPolicy, unscrapPolicy, checkIfScrapped,
   }
 }, { persist: true })

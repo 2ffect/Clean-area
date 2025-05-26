@@ -7,7 +7,7 @@
     </RouterLink>
 
     <div class="card-container">
-      <RouterLink :to="{name:'finance_policy_detail', params:{'policy_id': policy.id}}" class="policy-card" v-for="policy in policyStore.policies" :key="policy.plcyNo" :policy="policy">
+      <RouterLink :to="{name:'policy_detail', params:{'policy_keyword': policy.plcyKywdNm, 'policy_id': policy.id}}" class="policy-card" v-for="policy in policyStore.policies" :key="policy.plcyNo" :policy="policy">
           <h3>{{ policy.plcyNm }}</h3>
           <p>{{ policy.plcyExplnCn }}</p>
           <p><strong>신청 기간:</strong> {{ policy.aplyYmD }}</p>

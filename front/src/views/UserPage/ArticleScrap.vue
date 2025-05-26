@@ -1,20 +1,23 @@
 <template>
   <div class="container">
     <h1>게시글 스크랩 뷰</h1>
-    <div
-      class="card"
+    <RouterLink
       v-for="(article, index) in articles"
-      :key="index"
+      :key="article.id"
+      :to="{ name: 'article_detail', params: { article_id: article.id } }"
+      class="card"
     >
       <h2 class="title">제목 : {{ article.title }}</h2>
       <p class="date">작성일 : {{ formatDate(article.created_at) }}</p>
-    </div>
+    </RouterLink>
   </div>
 </template>
+
 
 <script setup>
 import { computed, onMounted } from 'vue'
 import { useAccountStore } from '@/stores/accounts'
+import { RouterLink } from 'vue-router'
 
 const accountStore = useAccountStore()
 const articles = computed(() => accountStore.scrappedArticle)
@@ -41,6 +44,9 @@ onMounted(()=>{
 }
 
 .card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
   border: 1px solid #ddd;
   border-radius: 8px;
   padding: 16px;
@@ -49,6 +55,7 @@ onMounted(()=>{
   box-shadow: 0 2px 4px rgba(0,0,0,0.05);
   transition: transform 0.2s ease;
 }
+
 
 .card:hover {
   transform: translateY(-2px);

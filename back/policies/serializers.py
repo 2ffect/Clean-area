@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Policy
+from .models import Policy, PolicyScrap
 
 
 class PolicySerializer(serializers.ModelSerializer):
@@ -11,3 +11,9 @@ class PolicySerializer(serializers.ModelSerializer):
     class Meta:
         model = Policy
         fields = '__all__'
+
+class PolicyScrapSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PolicyScrap
+        fields = ('id', 'user', 'policy')
+        read_only_fields = ('user',)

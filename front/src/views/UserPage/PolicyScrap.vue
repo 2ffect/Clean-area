@@ -2,12 +2,12 @@
   <div class="main">
     <h1>정책 스크랩 뷰</h1>
     <div class="card-container">
-      <div class="policy-card" v-for="(policy,index) in policies" :key="index" :policy="policy">
+      <RouterLink :to="{name:'policy_detail', params:{'policy_keyword': policy.plcyKywdNm, 'policy_id': policy.id}}"  class="policy-card" v-for="(policy,index) in policies" :key="index" :policy="policy">
         <p>{{ policy.plcyNm }}</p>
         <p>{{ policy.plcyExplnCn }}</p>
         <p>{{ policy.aplyYmD }}</p>
         
-      </div>
+      </RouterLink>
 
     </div>
     
@@ -40,6 +40,8 @@ onMounted(()=>{
 }
 
 .policy-card {
+  text-decoration: none; 
+  color: inherit;    
   background-color: #edf5fa;
   border-radius: 12px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);

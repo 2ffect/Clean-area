@@ -9,9 +9,30 @@
     <p><strong>재직여부:</strong> {{ policyStore.policy.jobCd }}</p>
     <p><strong>지원기간:</strong> {{ policyStore.policy.aplyYmD }}</p>
   </div>
+  <div v-if="accountStore.isLogin" class="button-group">
+  <button 
+    class="scrap-button"
+    v-if="policyStore.isPolicyScrapped" 
+    @click.prevent="onUnscrapPolicy">
+    스크랩 취소
+  </button>
+  <button 
+    class="scrap-button"
+    v-else 
+    @click.prevent="onScrapPolicy"
+  >
+    스크랩하기
+  </button>
+</div>
 
   <div class="back-button">
-    <RouterLink :to="{ name: 'job_policy' }">
+    <RouterLink v-if ="route.params.policy_keyword == '금리혜택'" :to="{ name: 'finance_policy'}">
+      <button>목록으로 돌아가기</button>
+    </RouterLink>
+    <RouterLink v-else-if="route.params.policy_keyword == '장기미취업청년'" :to="{ name: 'job_policy'}">
+      <button>목록으로 돌아가기</button>
+    </RouterLink>
+    <RouterLink v-else :to="{ name: 'global_policy'}">
       <button>목록으로 돌아가기</button>
     </RouterLink>
   </div>
@@ -22,12 +43,22 @@
   import { onMounted } from 'vue'
   import { useRoute } from 'vue-router'
   import { usePolicyStore } from '@/stores/policy'
+  import { useAccountStore } from '@/stores/accounts'
   const route = useRoute()
   const policyStore = usePolicyStore()
+  const accountStore = useAccountStore()
   // route.params.policy_id랑 일치하는 정책정보 가져와서 출력
-  
+
+  const onUnscrapPolicy = function(){
+    policyStore.unscrapPolicy(route.params.policy_id)
+  }
+
+  const onScrapPolicy = function(){
+    policyStore.scrapPolicy(route.params.policy_id)
+  }
   onMounted(()=>{
     policyStore.getPolicy(route.params.policy_id)
+    policyStore.checkIfScrapped(route.params.policy_id)
   })
 </script>
 
@@ -74,4 +105,26 @@
 .back-button button:hover {
   background-color: #3a85b3;
 }
+.button-group {
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.scrap-button {
+  padding: 10px 20px;
+  background-color: #4f9fd3;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.scrap-button:hover {
+  background-color: #3a85b3;
+}
+
 </style>

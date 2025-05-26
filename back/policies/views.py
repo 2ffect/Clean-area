@@ -6,8 +6,9 @@ from rest_framework.response import Response
 import json
 import requests
 from rest_framework import status
-from .models import SchoolCode, JobCode, MaritalStatusCode, Policy, Region
-from .serializers import PolicySerializer
+from rest_framework.permissions import IsAuthenticated
+from .models import SchoolCode, JobCode, MaritalStatusCode, Policy, Region, PolicyScrap
+from .serializers import PolicySerializer, PolicyScrapSerializer
 # Create your views here.
 SCHOOL_CD_MAP = {
     "0049001": "고졸 미만",
@@ -96,51 +97,6 @@ def fetch_all_keywords():
 def get_or_create_code(model, code, name):
     return model.objects.get_or_create(code=code, defaults={"name": name})[0]
 
-# # 키워드 세개에 대해서 한번에 정책 DB에 저장
-# @api_view(['POST'])
-# def save_policies(request):
-#     policies = fetch_all_keywords()
-
-#     if not policies:
-#         return JsonResponse({'error': '정책 API 응답 실패'}, status=500)
-
-#     for p in policies:
-#         school_code = p.get('schoolCd')
-#         job_code = p.get('jobCd')
-#         mrg_code = p.get('mrgSttsCd')
-
-#         school_obj = get_or_create_code(SchoolCode, school_code, SCHOOL_CD_MAP.get(school_code, '기타'))
-#         job_obj = get_or_create_code(JobCode, job_code, JOB_CD_MAP.get(job_code, '기타'))
-#         mrg_obj = get_or_create_code(MaritalStatusCode, mrg_code, MRG_STTS_CD_MAP.get(mrg_code, '제한없음'))
-
-#         # 중복 저장 방지 (plcyNo 기준)
-#         policy, created = Policy.objects.get_or_create(
-#             plcyNo=p.get('plcyNo'),
-#             defaults={
-#                 'plcyNm': p.get('plcyNm'),
-#                 'plcyKywdNm': p.get('plcyKywdNm', ''),
-#                 'plcyExplnCn': p.get('plcyExplnCn', ''),
-#                 'plcySprtCn': p.get('plcySprtCn', ''),
-#                 'aplyYmD': p.get('aplyYmd', ''),
-#                 'schoolCd': school_obj,
-#                 'jobCd': job_obj,
-#                 'mrgSttsCd': mrg_obj,
-#             }
-#         )
-
-#         if created:
-#             zip_codes = p.get('zipCd', '')
-#             seen_regions = set()
-#             for code in zip_codes.split(','):
-#                 prefix = code.strip()[:2]
-#                 region_name = REGION_MAP.get(prefix)
-#                 if region_name and region_name not in seen_regions:
-#                     region_obj, _ = Region.objects.get_or_create(name=region_name)
-#                     policy.regions.add(region_obj)
-#                     seen_regions.add(region_name)
-
-#     return JsonResponse({'message': '정책 저장 완료'}, status=201)
-
 
 # 키워드 별로 필터링해서 조회
 @api_view(['GET'])
@@ -150,9 +106,32 @@ def filter_policies(request, keyword):
     serializer = PolicySerializer(filtered, many=True)
     return Response(serializer.data)
 
-# 단일 정책 조회
+# 단일 정책 조회 -> get 요청은 비로그인 사용자도 가능하게 하려고 분리
 @api_view(['GET'])
-def policy_detail(request, policy_id):
+def policy_detail(request,policy_id):
     policy = Policy.objects.get(id=policy_id)
     serializer = PolicySerializer(policy)
     return Response(serializer.data, status=status.HTTP_200_OK)
+    
+
+# 단일 정책 스크랩, 스크랩취소
+@api_view(['POST', 'DELETE'])
+@permission_classes([IsAuthenticated])
+def scrap_policy(request, policy_id):
+    if request.method == 'POST':
+        serializer = PolicyScrapSerializer(data={'policy': policy_id})
+        if serializer.is_valid():
+            serializer.save(user=request.user)
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+    
+    elif request.method == 'DELETE':
+        policy = PolicyScrap.objects.filter(user=request.user, policy=policy_id)
+        policy.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+# isScrapped 확인
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def is_policy_scrapped(request, policy_id):
+    exists = PolicyScrap.objects.filter(user=request.user, policy_id=policy_id).exists()
+    return Response({'is_scrapped': exists}, status=status.HTTP_200_OK)

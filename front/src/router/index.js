@@ -23,11 +23,8 @@ import Deposit from '@/views/Policy/Finance/Deposit.vue'
 import Saving from '@/views/Policy/Finance/Saving.vue'
 import Info from '@/views/Policy/Finance/Info.vue'
 import FinanceMain from '@/views/Policy/Finance/FinanceMain.vue'
-import PolicyDetail from '@/views/Policy/Detail/FinancePolicyDetail.vue'
-import FinancePolicyDetail from '@/views/Policy/Detail/FinancePolicyDetail.vue'
-import GlobalPolicyDetail from '@/views/Policy/Detail/GlobalPolicyDetail.vue'
-import JobPolicyDetail from '@/views/Policy/Detail/JobPolicyDetail.vue'
 import Chatbot from '@/views/Chatbot/Chatbot.vue'
+import PolicyDetail from '@/views/Policy/PolicyDetail.vue'
 import ProfileForm from '@/views/Chatbot/ProfileForm.vue'
 
 
@@ -98,20 +95,11 @@ const router = createRouter({
         },
       ]
     },
+    // detail 경로 하나로 합치기
     {
-      path: '/policy_detail/:policy_id',
-      name: 'finance_policy_detail',
-      component: FinancePolicyDetail
-    },
-    {
-      path: '/policy_detail/:policy_id',
-      name: 'global_policy_detail',
-      component: GlobalPolicyDetail
-    },
-    {
-      path: '/policy_detail/:policy_id',
-      name: 'job_policy_detail',
-      component: JobPolicyDetail
+      path: '/policy_detail/:policy_keyword/:policy_id',
+      name: 'policy_detail',
+      component: PolicyDetail
     },
     {
       path: '/map',
