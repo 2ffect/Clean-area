@@ -14,8 +14,8 @@ Vue 3와 Django를 기반으로 제작되었으며, 실제 외부 API와 챗봇 
 3. [디자인 목업 및 데이터 베이스 모델링(ERD)](#디자인-목업-및-데이터-베이스-모델링erd)
 4. [정책 추천 알고리즘에 대한 기술적 설명](#정책-추천-알고리즘에-대한-기술적-설명)
 5. [서비스 대표 기능들에 대한 설명](#서비스-대표-기능들에-대한-설명)
-6. 
-7. 
+6. [생성형 AI를 활용한 부분](#생성형-ai를-활용한-부분)
+7. [기타(느낀 점, 후기 등)](#기타느낀점-후기-등)
 
 <br>
 
@@ -81,6 +81,7 @@ source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py fetch_policies # policy data crawling + normalization
+python manage.py loaddata accounts.json articles.json comments.json # 필요시 더미데이터 삽입
 python manage.py runserver
 ```
 <!-- no toc -->
@@ -201,102 +202,155 @@ project/
   - is_recommend: true로 판단하고, 실제 추천 정책이 존재하면 추천 정책명 리스트와 GPT 보조 설명을 함께 반환합니다.
   - is_recommend: false로 판단한다면 일반 대화 응답으로 반환합니다.
 
+
 ## 서비스 대표 기능들에 대한 설명
 
-### 1. 메인페이지
 
-  - 비로그인 상태
-    <img src="./readme_img/mainpage/unloginmain_widechatbot.png" alt="unlogin" style="vertical-align: middle;" />
+### 1. 메인 페이지
+<details>
+<summary>메인페이지 화면 보기</summary>
 
-  - 로그인 상태
-    <img src="./readme_img/mainpage/login_mainpage.png" alt="login_mainpage" style="vertical-align: middle;" />
 
-### 2. 회원가입/로그인
+- **비로그인 사용자**
+  - 챗봇 안내 및 간편한 서비스 소개 제공  
+  - 인증된 사용자에게만 챗봇의 정책 추천 기능을 제공하고자 로그인 완료 여부에 따라 다른 챗봇 화면을 제공하였습니다.
+    ![비로그인 메인](./readme_img/mainpage/unloginmain_widechatbot.png)
 
-  - 회원가입
-    <img src="./readme_img/authpage/signup_wo_navbar.png" alt="signupw/onavbar" style="vertical-align: middle;" />
+- **로그인 사용자**
+  - 챗봇 기능과 사용자 맞춤 서비스 활성화  
+    ![로그인 메인](./readme_img/mainpage/login_mainpage.png)
 
-  - 로그인
-    <img src="./readme_img/authpage/login.png" alt="signup" style="vertical-align: middle;" />
+- **챗봇**
+  - 사용자 신상 정보 및 정책 DB 기반 추천
+  - 사용자에 적합한 정책을 추천하고자 사용자의 신상정보를 입력받아 DB에 저장하였습니다. 해당 선택지를 기반으로 추천 서비스를 제공하였습니다.
+    ![챗봇 신상정보](./readme_img/mainpage/chatbot_startpage.png)
+    ![챗봇 메인](./readme_img/mainpage/mainpage_chatbot.png)
+</details>
+---
+
+### 2. 회원가입 및 로그인
+<details>
+<summary>회원가입 및 로그인 화면 보기</summary>
+
+- **회원가입 화면**  
+  - dj-rest-auth에서 제공하는 기본 로그인의 경우, username을 사용하지만, 
+  username에 실명을 사용하고자 중복을 허용하고, 이메일을 활용하여 로그인 할 수 있도록 User 모델을 수정하였습니다.
+  - 이메일 형식(@)을 만족하는가, 비밀번호의 경우 최소 8자 이상을 만족하는가, 전화번호가 11자리를 넘기지 않는가 등 유효성 검사를 진행하였습니다.
+  ![회원가입](./readme_img/authpage/signup_wo_navbar.png)
+
+- **로그인 화면**  
+  ![로그인](./readme_img/authpage/login.png)
+</details>
+---
 
 ### 3. 마이페이지
+<details>
+<summary>마이페이지 화면 보기</summary>
 
-  - 회원정보수정
-    <img src="./readme_img/mypage/mypage_updateuserinfo.png" alt="updateuserinfo" style="vertical-align: middle;" />
+- **회원정보 수정**  
+  - disabled를 사용하여 이메일, 이름, 생년월일, 성별을 제외한 닉네임, 전화번호에 대한 수정만 가능하도록 하였습니다.
+  ![회원정보 수정](./readme_img/mypage/mypage_updateuserinfo.png)
 
-  - 비밀번호 수정
-    <img src="./readme_img/mypage/password_update.png" alt="pwupdate" style="vertical-align: middle;" />
+- **비밀번호 변경**  
+  ![비밀번호 변경](./readme_img/mypage/password_update.png)
 
-  - 스크랩 한 정책
-    <img src="./readme_img/mypage/mypage_scrappedpolicy.png" alt="scrappedpolicy" style="vertical-align: middle;" />
+- ManyToMany 필드 관계를 통해 사용자가 스크랩한 정책/게시글을 마이페이지에서 확인하고, 스크랩한 정책/게시글 클릭 시 해당 정책 디테일로 이동가능하도록 하였습니다.
+- **스크랩한 정책 확인**  
+  ![스크랩 정책](./readme_img/mypage/mypage_scrappedpolicy.png)
 
-  - 스크랩 한 게시글
-    <img src="./readme_img/mypage/mypage_scrappedarticle.png" alt="scrappedarticle" style="vertical-align: middle;" />
+- **스크랩한 게시글 확인**  
+  ![스크랩 게시글](./readme_img/mypage/mypage_scrappedarticle.png)
+</details>
+---
 
-### 4. 청년정책
+### 4. 청년 정책 및 금융 정보
+<details>
+<summary>청년 정책 및 금융 정보 화면 보기</summary>
 
-- 우대 금융 정책
-    <img src="./readme_img/policy/policymain.png" alt="plcymain" style="vertical-align: middle;" />
+- 외부 API 요청을 통해 청년 대상 다양한 정책들에 대한 데이터를 수집하였습니다. 시행 정책명, 정책 번호, 대상(학력, 재직, 결혼 여부), 신청 기간, 상세내용을 제공합니다.
 
-  - 금융 정보
-    - 실시간 정보 요청에 따른 로딩 시간 소요
-    - 스피너 추가로 유저 경험 보완
-    <img src="./readme_img/policy/deposit_loading.png" alt="depositloading" style="vertical-align: middle;" />
+- **우대 금융 정책 메인**  
+  ![정책 메인](./readme_img/policy/policymain.png)
 
-  - 예/적금 정보
+- **예/적금 정보**
+  - 실시간 정보를 제공합니다. 
+  요청과 응답에 걸리는 시간에 대해 사용자 경험을 개선하고자 스피너를 제공하였습니다.  
+    ![로딩 화면](./readme_img/policy/deposit_loading.png)
 
-    - 예금
-      <img src="./readme_img/policy/depositlist.png" alt="depolistlist" style="vertical-align: middle;" />    
+  - 예금 리스트 및 상세 페이지  
+    - 필터링을 통해 각 은행 별 상세 정보를 제공합니다.
+    ![예금 리스트](./readme_img/policy/depositlist.png)  
+    ![예금 상세](./readme_img/policy/deposit_detail.png)
 
-      <img src="./readme_img/policy/deposit_detail.png" alt="depositdetail" style="vertical-align: middle;" />
+  - 적금 상세 페이지  
+    - 예금 상품과 마찬가지로 각 은행에 대한 필터링 기능을 제공하며, 정액정립식, 자유적립식의 카테고리 별로 정보를 구분하여 확인할 수 있습니다.
+    ![적금 상세1](./readme_img/policy/saving_detail.png)  
+    ![적금 상세2](./readme_img/policy/saving_detail2.png)
 
-    - 적금
-        <img src="./readme_img/policy/saving_detail.png" alt="savingdetail1" style="vertical-align: middle;" />    
+- **관심 종목 검색 (유튜브 연동)**  
+  - 관심 종목 검색 시, 관련 유튜브 영상 목록을 제공하였습니다. 각 목록 클릭 시, 해당 영상 url로 이동가능하도록 설정하였습니다.
+  ![관심 종목 검색](./readme_img/policy/stockinfo.png)
 
-        <img src="./readme_img/policy/saving_detail2.png" alt="savingdetail2" style="vertical-align: middle;" />
+- **청년 취업 정책**  
+  ![취업 정책](./readme_img/policy/jobpolicymain.png)
 
-  - 관심 종목 검색
-    - 카드 클릭 시 원본 영상 링크로 연결
-    <img src="./readme_img/policy/stockinfo.png" alt="stockinfo" style="vertical-align: middle;" />
+- **청년 해외 정책**  
+  ![해외 정책](./readme_img/policy/globalpolicymain.png)
 
-- 청년 취업 정책
-  <img src="./readme_img/policy/jobpolicymain.png" alt="jobplcymain" style="vertical-align: middle;" />
-
-- 청년 해외 정책
-  <img src="./readme_img/policy/globalpolicymain.png" alt="globalplcymain" style="vertical-align: middle;" />
-
-  - 환율 계산기
-    <img src="./readme_img/policy/exchangecalculator.png" alt="exchange" style="vertical-align: middle;" />
-  
-    <img src="./readme_img/policy/exchangecal_detail1.png" alt="exchangecal1" style="vertical-align: middle;" />
-  
-    <img src="./readme_img/policy/exchangecal_detail2.png" alt="exchangecal2" style="vertical-align: middle;" />
+- **환율 계산기**  
+  - 기준 환율, 송금 받을 때, 송금 보낼 때의 옵션 별 환율 계산 기능을 제공합니다.
+  ![환율 계산기](./readme_img/policy/exchangecalculator.png)  
+  ![환율 결과1](./readme_img/policy/exchangecal_detail1.png)  
+  ![환율 결과2](./readme_img/policy/exchangecal_detail2.png)
+</details>
+---
 
 ### 5. 청년 센터 검색
+<details>
+<summary>청년 센터 검색 화면 보기</summary>
 
-  - 현재 위치정보 기반 가까운 거리순으로 출력
-  <img src="./readme_img/centersearch/centersearch_main.png" alt="centersearch" style="vertical-align: middle;" />   
+- 현 위치 정보를 제공받아, 현 위치로부터 가까운 청년센터 부터 정렬하여 위치정보를 제공합니다.
+  ![센터 검색](./readme_img/centersearch/centersearch_main.png)  
+  ![센터 예시](./readme_img/centersearch/centersearch_example2.png)
+</details>
+---
 
-  <img src="./readme_img/centersearch/centersearch_example2.png" alt="center2" style="vertical-align: middle;" />
+### 6. 커뮤니티 기능
+<details>
+<summary>커뮤니티 화면 보기</summary>
 
-### 6. 커뮤니티
+- 커뮤니티 게시글의 C,R,U,D, 댓글의 C,D 를 구현하였습니다.
+  요청 사용자 정보를 확인하여 직접 작성한 게시글의 경우 수정, 삭제 버튼을 제공하고,
+  스크랩 유무 여부를 확인하여 스크랩 버튼을 각각 다르게 출력하였습니다.
+- **커뮤니티 메인**  
+  ![커뮤니티 메인](./readme_img/article/communitymain.png)
 
-  - 메인 페이지
-    <img src="./readme_img/article/communitymain.png" alt="communitymain" style="vertical-align: middle;" /> 
+- **게시글 작성**  
+  ![게시글 작성](./readme_img/article/create_article.png)
 
-  - 게시글 작성
-    <img src="./readme_img/article/create_article.png" alt="createarticle" style="vertical-align: middle;" /> 
+- **게시글 수정/삭제**  
+  ![게시글 관리](./readme_img/article/my_article_update_delete.png)  
+  ![게시글 수정](./readme_img/article/article_update.png)
 
-  - 게시글 수정/삭제
-    <img src="./readme_img/article/my_article_update_delete.png" alt="centersearch" style="vertical-align: middle;" /> 
+- **댓글 작성**  
+  ![댓글 작성](./readme_img/article/article_comment.png)
 
-  - 게시글 수정
-    <img src="./readme_img/article/article_update.png" alt="updatearticle" style="vertical-align: middle;" /> 
+- **스크랩 기능**
+  - 게시글 스크랩  
+    ![스크랩 게시글 상세](./readme_img/mypage/scrapped_article_detail.png)
+  - 정책 스크랩  
+    ![스크랩 정책 상세](./readme_img/mypage/scrapped_policy_detail.png)
+</details>
 
-  - 댓글 작성
-    <img src="./readme_img/article/article_comment.png" alt="articlecomment" style="vertical-align: middle;" /> 
 
-  - 스크랩
-    <img src="./readme_img/mypage/scrapped_article_detail.png" alt="scrappedarticle" style="vertical-align: middle;" /> 
-  
-    <img src="./readme_img/mypage/scrapped_policy_detail.png" alt="scrappedpolicy" style="vertical-align: middle;" /> 
+## 생성형 AI를 활용한 부분
+1. 챗봇 - 정책 추천 알고리즘
+  - openAI API 프롬프트 엔지니어링을 GPT는 사용자 프로필 정보와 입력 문장을 바탕으로, 정책 추천 요청인지 일반 대화인지를 판단하고, 정책 추천이 필요한 경우에는 추천 설명 문구를 생성해줍니다.
+  모든 응답은 { "is_recommend": true/false, "text": "..." } 형태의 일관된 JSON 포맷으로 반환되어 프론트엔드 또는 후속 처리 로직과의 정확한 인터페이스를 보장합니다.
+2. 더미데이터 생성
+  - 개발 및 테스트 편의를 위해 사용자, 게시글, 댓글 등의 더미 데이터를 생성형 AI(GPT)를 활용해 자동 생성하였습니다.
+  현실적인 문장 구성과 다양한 패턴의 콘텐츠를 빠르게 확보함으로써,
+  UI/UX 테스트 및 기능 검증 과정에서 더 높은 몰입도와 신뢰성을 확보할 수 있었습니다.
+
+
+## 기타(느낀점, 후기 등)
