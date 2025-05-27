@@ -159,7 +159,8 @@ def chatbot(request):
 
     # GPT 응답 요청
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
+        # model="gpt-4o-mini",
+        model="gpt-3.5-turbo",
         messages=[{"role": "system", "content": profile_prompt}] + filtered_messages
     )
 
