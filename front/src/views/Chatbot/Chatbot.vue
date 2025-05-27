@@ -122,7 +122,7 @@ watch(messages, async () => {
 .chatbot-container {
   display: flex;
   flex-direction: column;
-  /* height: 750px; */
+  height: 750px;
   max-height: 750px; /* 부모 크기 안에서 제한되게 함 */
   background: #fff;
   border-radius: 12px;
