@@ -119,8 +119,8 @@ def get_search_date():
 def save_exchange_data(request):
     params = {
         'authkey': EXCHANGE_API_KEY,
-        'searchdate': get_search_date(),
-        # 'searchdate': '20250526',
+        # 'searchdate': get_search_date(),
+        'searchdate': '20250526',
         'data': 'AP01',
     }
     # 전
