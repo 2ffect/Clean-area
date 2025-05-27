@@ -15,6 +15,28 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+import os
+import environ
+import certifi
+
+# 환경변수를 불러올 수 있는 상태 설정
+env = environ.Env(DEBUG=(bool, True))
+
+# 환경변수를 읽어올 파일 설정
+environ.Env.read_env(
+    env_file=os.path.join(BASE_DIR, '.env')
+)
+
+# 환경변수 읽어오기
+FINANCE_API_KEY = env('FINANCE_API_KEY')
+EXCHANGE_API_KEY = env('EXCHANGE_API_KEY')
+POLICY_API_KEY = env('POLICY_API_KEY')
+YOUTUBE_API_KEY = env('YOUTUBE_API_KEY')
+CHATBOT_API_KEY = env('CHATBOT_API_KEY')
+
+# EXCHANGE_CERT_PATH = os.path.join(BASE_DIR, 'certs', 'full_chain.pem')
+# EXCHANGE_CERT_PATH = certifi.where()
+EXCHANGE_CERT_PATH = True
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
@@ -35,6 +57,8 @@ INSTALLED_APPS = [
     'policies',
     'articles',
     'finances',
+    'chatbot',
+    'drf_yasg',
     'rest_framework',
     'rest_framework.authtoken',
     'dj_rest_auth',

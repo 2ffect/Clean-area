@@ -9,27 +9,27 @@ from .models import (
 
 @admin.register(DepositProduct)
 class DepositProductAdmin(admin.ModelAdmin):
-    list_display = ('fin_prdt_nm', 'fin_prdt_cd', 'fin_co_nm', 'kor_co_nm')
-    search_fields = ('fin_prdt_nm', 'fin_co_nm', 'kor_co_nm')
+    list_display = ('fin_prdt_nm', 'fin_prdt_cd', 'fin_co_no', 'kor_co_nm')
+    search_fields = ('fin_prdt_nm', 'fin_co_no', 'kor_co_nm')
 
 
 @admin.register(DepositOption)
 class DepositOptionAdmin(admin.ModelAdmin):
-    list_display = ('deposit_product', 'fin_co_nm', 'save_trm', 'intr_rate2')
-    search_fields = ('fin_co_nm', 'deposit_product__fin_prdt_nm')
+    list_display = ('deposit_product', 'fin_co_no', 'save_trm', 'intr_rate2')
+    search_fields = ('fin_co_no', 'deposit_product__fin_prdt_nm')
     list_filter = ('save_trm',)
 
 
 @admin.register(SavingProduct)
 class SavingProductAdmin(admin.ModelAdmin):
-    list_display = ('fin_prdt_nm', 'fin_prdt_cd', 'fin_co_nm', 'kor_co_nm')
-    search_fields = ('fin_prdt_nm', 'fin_co_nm', 'kor_co_nm')
+    list_display = ('fin_prdt_nm', 'fin_prdt_cd', 'fin_co_no', 'kor_co_nm')
+    search_fields = ('fin_prdt_nm', 'fin_co_no', 'kor_co_nm')
 
 
 @admin.register(SavingOption)
 class SavingOptionAdmin(admin.ModelAdmin):
-    list_display = ('saving_product', 'fin_co_nm', 'rsrv_type_nm', 'save_trm', 'intr_rate2')
-    search_fields = ('fin_co_nm', 'saving_product__fin_prdt_nm', 'rsrv_type_nm')
+    list_display = ('saving_product', 'fin_co_no', 'rsrv_type_nm', 'save_trm', 'intr_rate2')
+    search_fields = ('fin_co_no', 'saving_product__fin_prdt_nm', 'rsrv_type_nm')
     list_filter = ('save_trm', 'rsrv_type')
 
 
