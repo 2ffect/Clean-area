@@ -305,7 +305,7 @@ project/
 <details>
 <summary>청년 센터 검색 화면 보기</summary>
 
-- 현 위치 정보를 제공받아, 현 위치로부터 가까운 청년센터 부터 정렬하여 위치정보를 제공합니다.
+- 현 위치 정보를 제공받아, 현 위치로부터 가까운 거리 순으로 정렬하여 위치정보를 제공합니다.
   ![센터 검색](./readme_img/centersearch/centersearch_main.png)  
   ![센터 예시](./readme_img/centersearch/centersearch_example2.png)
 </details>
