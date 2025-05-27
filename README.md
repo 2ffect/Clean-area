@@ -202,3 +202,101 @@ project/
   - is_recommend: false로 판단한다면 일반 대화 응답으로 반환합니다.
 
 ## 서비스 대표 기능들에 대한 설명
+
+### 1. 메인페이지
+
+  - 비로그인 상태
+    <img src="./readme_img/mainpage/unloginmain_widechatbot.png" alt="unlogin" style="vertical-align: middle;" />
+
+  - 로그인 상태
+    <img src="./readme_img/mainpage/login_mainpage.png" alt="login_mainpage" style="vertical-align: middle;" />
+
+### 2. 회원가입/로그인
+
+  - 회원가입
+    <img src="./readme_img/authpage/signup_wo_navbar.png" alt="signupw/onavbar" style="vertical-align: middle;" />
+
+  - 로그인
+    <img src="./readme_img/authpage/login.png" alt="signup" style="vertical-align: middle;" />
+
+### 3. 마이페이지
+
+  - 회원정보수정
+    <img src="./readme_img/mypage/mypage_updateuserinfo.png" alt="updateuserinfo" style="vertical-align: middle;" />
+
+  - 비밀번호 수정
+    <img src="./readme_img/mypage/password_update.png" alt="pwupdate" style="vertical-align: middle;" />
+
+  - 스크랩 한 정책
+    <img src="./readme_img/mypage/mypage_scrappedpolicy.png" alt="scrappedpolicy" style="vertical-align: middle;" />
+
+  - 스크랩 한 게시글
+    <img src="./readme_img/mypage/mypage_scrappedarticle.png" alt="scrappedarticle" style="vertical-align: middle;" />
+
+### 4. 청년정책
+
+- 우대 금융 정책
+    <img src="./readme_img/policy/policymain.png" alt="plcymain" style="vertical-align: middle;" />
+
+  - 금융 정보
+    - 실시간 정보 요청에 따른 로딩 시간 소요
+    - 스피너 추가로 유저 경험 보완
+    <img src="./readme_img/policy/deposit_loading.png" alt="depositloading" style="vertical-align: middle;" />
+
+  - 예/적금 정보
+
+    - 예금
+      <img src="./readme_img/policy/depositlist.png" alt="depolistlist" style="vertical-align: middle;" />    
+
+      <img src="./readme_img/policy/deposit_detail.png" alt="depositdetail" style="vertical-align: middle;" />
+
+    - 적금
+        <img src="./readme_img/policy/saving_detail.png" alt="savingdetail1" style="vertical-align: middle;" />    
+
+        <img src="./readme_img/policy/saving_detail2.png" alt="savingdetail2" style="vertical-align: middle;" />
+
+  - 관심 종목 검색
+    - 카드 클릭 시 원본 영상 링크로 연결
+    <img src="./readme_img/policy/stockinfo.png" alt="stockinfo" style="vertical-align: middle;" />
+
+- 청년 취업 정책
+  <img src="./readme_img/policy/jobpolicymain.png" alt="jobplcymain" style="vertical-align: middle;" />
+
+- 청년 해외 정책
+  <img src="./readme_img/policy/globalpolicymain.png" alt="globalplcymain" style="vertical-align: middle;" />
+
+  - 환율 계산기
+    <img src="./readme_img/policy/exchangecalculator.png" alt="exchange" style="vertical-align: middle;" />
+  
+    <img src="./readme_img/policy/exchangecal_detail1.png" alt="exchangecal1" style="vertical-align: middle;" />
+  
+    <img src="./readme_img/policy/exchangecal_detail2.png" alt="exchangecal2" style="vertical-align: middle;" />
+
+### 5. 청년 센터 검색
+
+  - 현재 위치정보 기반 가까운 거리순으로 출력
+  <img src="./readme_img/centersearch/centersearch_main.png" alt="centersearch" style="vertical-align: middle;" />   
+
+  <img src="./readme_img/centersearch/centersearch_example2.png" alt="center2" style="vertical-align: middle;" />
+
+### 6. 커뮤니티
+
+  - 메인 페이지
+    <img src="./readme_img/article/communitymain.png" alt="communitymain" style="vertical-align: middle;" /> 
+
+  - 게시글 작성
+    <img src="./readme_img/article/create_article.png" alt="createarticle" style="vertical-align: middle;" /> 
+
+  - 게시글 수정/삭제
+    <img src="./readme_img/article/my_article_update_delete.png" alt="centersearch" style="vertical-align: middle;" /> 
+
+  - 게시글 수정
+    <img src="./readme_img/article/article_update.png" alt="updatearticle" style="vertical-align: middle;" /> 
+
+  - 댓글 작성
+    <img src="./readme_img/article/article_comment.png" alt="articlecomment" style="vertical-align: middle;" /> 
+
+  - 스크랩
+    <img src="./readme_img/mypage/scrapped_article_detail.png" alt="scrappedarticle" style="vertical-align: middle;" /> 
+  
+    <img src="./readme_img/mypage/scrapped_policy_detail.png" alt="scrappedpolicy" style="vertical-align: middle;" /> 
