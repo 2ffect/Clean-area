@@ -33,44 +33,56 @@ const route = useRoute()
 .link-container {
   display: flex;
   justify-content: center;
-  gap: 24px;
-  margin-top: 40px;
+  gap: 16px;
+  margin-top: 32px;
+  margin-bottom: 24px;
+  font-family: 'Pretendard', sans-serif;
 }
 
 .link-button {
-  background-color: #e0e0e0;
+  padding: 12px 20px;
+  background-color: #f1f3f5;
+  border-radius: 10px;
   color: #333;
-  padding: 12px 24px;
-  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
   text-decoration: none;
-  font-size: 18px;
-  font-weight: bold;
-  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: all 0.25s ease;
 }
 
 .link-button:hover {
-  background-color: #d0d0d0;
+  background-color: #e3e8ee;
+  color: #0064ff;
 }
 
 .link-button.active {
   background-color: #0064ff;
-  color: white;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 100, 255, 0.3);
 }
 
 .content {
-  max-width: 800px;
+  max-width: 960px;
   margin: 2rem auto;
+  font-family: 'Pretendard', sans-serif;
 }
 
 select {
   margin: 1rem 0;
   padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
 }
 
 .product-box {
   margin-bottom: 1.5rem;
   padding: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background-color: #f9f9f9;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
 }
 </style>
+

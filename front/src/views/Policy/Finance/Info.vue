@@ -68,32 +68,55 @@ const openYoutube = (video) => {
 
 <style scoped>
 .content {
-  max-width: 900px;
+  max-width: 960px;
   margin: 2rem auto;
-  font-family: 'Noto Sans KR', sans-serif;
+  padding: 0 16px;
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: #0064ff;
+  margin-bottom: 20px;
 }
 
 /* 검색창 */
 .search-form {
   display: flex;
-  gap: 10px;
-  margin-bottom: 1rem;
+  gap: 12px;
+  margin-bottom: 1.2rem;
 }
 
 input {
-  padding: 8px;
   flex-grow: 1;
+  padding: 10px 14px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-family: inherit;
 }
 
 button {
-  padding: 8px 12px;
+  background-color: #0064ff;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #0053d6;
 }
 
 .info-text {
   text-align: right;
   font-size: 0.85rem;
-  color: #888;
-  margin-bottom: 0.5rem;
+  color: #666;
+  margin-bottom: 0.75rem;
 }
 
 /* 카드 컨테이너 */
@@ -108,9 +131,10 @@ button {
 .card {
   flex: 1 1 calc(33.33% - 20px);
   max-width: calc(33.33% - 20px);
-  background: #e2e2e2;
+  background-color: #f9fbff;
   padding: 16px;
   border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -130,6 +154,7 @@ button {
   border-radius: 12px;
   object-fit: cover;
   margin-bottom: 10px;
+  border: 1px solid #eee;
 }
 
 .card_name {

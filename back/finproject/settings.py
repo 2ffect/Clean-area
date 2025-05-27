@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     'articles',
     'finances',
     'chatbot',
+    'drf_yasg',
     'rest_framework',
     'rest_framework.authtoken',
     'dj_rest_auth',

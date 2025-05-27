@@ -1,93 +1,208 @@
-# finalproject
 
+<!-- no toc -->
+# <img src="./readme_img/favicon.png" alt="logo" width="100" style="vertical-align: middle;" /> <span style="font-size: 2.5rem; vertical-align: middle;">청정구역</span>
 
+청년을 위한 정책, 금융 정보, 커뮤니티 서비스를 통합한 웹 플랫폼입니다.  
+Vue 3와 Django를 기반으로 제작되었으며, 실제 외부 API와 챗봇 기능을 통합하여 실질적인 금융/정책 정보를 제공합니다.
 
-## Getting started
+---
+<!-- no toc -->
+### 목차
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+1. [팀원 정보 및 업무 분담 내역](#팀원-정보-및-업무-분담-내역)
+2. [프로젝트 기술 정보](#프로젝트-기술-정보)
+3. [디자인 목업 및 데이터 베이스 모델링(ERD)](#디자인-목업-및-데이터-베이스-모델링erd)
+4. [정책 추천 알고리즘에 대한 기술적 설명](#정책-추천-알고리즘에-대한-기술적-설명)
+5. [서비스 대표 기능들에 대한 설명](#서비스-대표-기능들에-대한-설명)
+6. 
+7. 
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+<br>
 
-## Add your files
+## 팀원 정보 및 업무 분담 내역
+- 프로젝트 기간 : 2025/5/22 ~ 2025/5/27 (약 6일)
+- 
+|이름|역할 및 구현 기능|
+|---|---|
+|오승연 (팀장) |FullStack -  |
+|김재희 (팀원) |Fullstack -  |
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+<br>
 
+## 프로젝트 기술 정보
+<!-- no toc -->
+### 💻 Frontend
+- JavaScript                    - Language
+- Vue 3
+- Vue Router                    - 페이지 라우팅
+- Pinia                         - 상태관리
+- Pinia Plugin Persisted State  - 로컬스토리지 상태 유지
+- Axios                         - 비동기 HTTP 통신
+- Vite                          - 고속 빌드/개발 서버
+- Vite Plugin Vue / Devtools
+<!-- no toc -->
+### 🖥 Backend
+- Python                        - Language
+- Django 4.2
+- Django REST Framework         - API 구축
+- Django 기본 인증                -  TokenAuthentication 기반 커스텀
+- drf-yasg                      - Swagger 기반 API 문서 자동화
+- django-cors-headers           - CORS 정책 설정
+- django-environ                - `.env` 기반 환경설정 관리
+<!-- no toc -->
+### 🧪 기타
+- requests / PyYAML
+
+<!-- no toc -->
+### 🌐 사용된 외부 API
+
+| API 이름                | 설명                                 | 환경변수 키           |
+|-------------------------|--------------------------------------|------------------------|
+| 금융감독원 예금/적금 API | 금융 상품(정기예금, 적금 등) 정보 제공 | `FINANCE_API_KEY`      |
+| 한국수출입은행 환율 API  | 실시간 환율 정보 조회                 | `EXCHANGE_API_KEY`     |
+| 청년정책 API             | 청년 대상 정책 정보 검색              | `POLICY_API_KEY`       |
+| YouTube 검색 API        | 영상 콘텐츠 검색 및 출력              | `YOUTUBE_API_KEY`      |
+| OpenAI GPT API          | 챗봇 응답 생성                        | `CHATBOT_API_KEY`      |
+<!-- no toc -->
+### ⚙️ 로컬 실행 방법
+<!-- no toc -->
+#### 🔹 Frontend (Vue 3)
+```bash
+cd front
+npm install
+npm run dev
 ```
-cd existing_repo
-git remote add origin https://lab.ssafy.com/eff2ct/finalproject.git
-git branch -M master
-git push -uf origin master
+<!-- no toc -->
+#### 🔹 Backend (Django)
+```bash
+cd back
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py fetch_policies # policy data crawling + normalization
+python manage.py runserver
 ```
+<!-- no toc -->
+### 📁 프로젝트 구조
+<details>
+<summary>프로젝트 구조 트리</summary>
 
-## Integrate with your tools
+<pre>
+project/
+├── back/                       # Django Backend
+│   ├── accounts/               # 회원가입 및 사용자 인증 처리
+│   ├── articles/               # 커뮤니티 데이터 처리
+│   ├── chatbot/                # 챗봇 대화 및 추천 시스템
+│   ├── finances/               # 금융 상품 데이터 처리
+│   ├── policies/               # 정책 데이터 처리
+│   ├── finproject/             # 프로젝트 루트
+│   ├── settings.py             # 기타 설정 파일
+│   └── manage.py
+│
+├── front/                      # Vue 3 Frontend
+│   ├── public/                 # 정적 자산
+│   ├── src/
+│   │   ├── components/         # UI 컴포넌트
+│   │   ├── router/             # Vue Router 설정
+│   │   ├── stores/             # Pinia 상태 관리 모듈
+│   │   ├── views/
+│   │   │   ├── Chatbot/        # 챗봇 UI 및 프로필
+│   │   │   ├── Community/      # 게시글 생성/조회/수정/상세 페이지
+│   │   │   ├── Policy/         # 정책 관련 페이지 및 하위 금융 상품
+│   │   │   │   ├── Finance/    # 예금, 적금, 환율 등 금융 정보
+│   │   │   └── UserPage/       # 로그인, 회원가입, 마이페이지 관련
+│   │   ├── App.vue             # 루트 컴포넌트
+│   │   └── main.js
+│
+├── .env.example                # 환경 변수 예시 파일
+└── README.md                   # 프로젝트 설명 문서
+</pre>
 
-- [ ] [Set up project integrations](https://lab.ssafy.com/eff2ct/finalproject/-/settings/integrations)
+</details>
+<br>
 
-## Collaborate with your team
+## 디자인 목업 및 데이터 베이스 모델링(ERD)
+<!-- no toc -->
+### 🎨 디자인 목업
+<img src="./readme_img/figma.png" alt="figma" style="vertical-align: middle;" />
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+<!-- no toc -->
+### 📊 ERD
+[**ERD dbdiagram.io Link**](https://dbdiagram.io/d/청정구역-ERD-683480c96980ade2eb720192)
+<img src="./readme_img/erd.png" alt="figma" style="vertical-align: middle;" />
 
-## Test and Deploy
+<!-- no toc -->
+### API 명세서
 
-Use the built-in continuous integration in GitLab.
+<details>
+<summary>accounts 명세서</summary>
+<img src="./readme_img/accounts_api.png" alt="figma" style="vertical-align: middle;" />
+</details>
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+<br>
 
-***
+<details>
+<summary>chatbot 명세서</summary>
+<img src="./readme_img/chatbot_api.png" alt="figma" style="vertical-align: middle;" />
+</details>
 
-# Editing this README
+<br>
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+<details>
+<summary>community 명세서</summary>
+<img src="./readme_img/community_api.png" alt="figma" style="vertical-align: middle;" />
+</details>
 
-## Suggestions for a good README
+<br>
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+<details>
+<summary>finances 명세서</summary>
+<img src="./readme_img/finances_api.png" alt="figma" style="vertical-align: middle;" />
+</details>
 
-## Name
-Choose a self-explaining name for your project.
+<br>
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+<details>
+<summary>policy 명세서</summary>
+<img src="./readme_img/policy_api.png" alt="figma" style="vertical-align: middle;" />
+</details>
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## 정책 추천 알고리즘에 대한 기술적 설명
+사용자 신상정보 기반 정책 필터링(DB 쿼리)과 GPT의 자연어 분기(정책 추천 vs 일반 대화)를 결합합니다.
+정책 추천의 정밀도는 DB의 코드값 매칭(AND/OR 조합)과 금리혜택 우선 순위, 그리고 GPT의 대화 의도 분류에 의해 결정됩니다.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+1. 사용자 프로필 정보 확인 및 검증
+  - 로그인한 사용자의 신상정보(나이, 지역, 학력, 취업상태, 결혼상태)를 가져옵니다.
+  - 프로필이 없거나 필수 정보가 모두 입력되지 않은 경우, 정책 추천을 진행하지 않고 정보 입력을 유도합니다.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+2. 정책 추천을 위한 조건 필터링
+  - 정책 추천은 다음과 같은 OR/AND 조건으로 필터링됩니다.
+    - 사용자의 학력 코드 또는 '전체 학력'(SCHOOL_ANY)
+    - 사용자의 직업 코드 또는 '전체 직업'(JOB_ANY)
+    - 사용자의 결혼상태 코드 또는 '전체 결혼상태'(MARRIAGE_ANY)
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+    - 사용자의 지역 코드(정확히 일치) ??? 여기 로직 손봐야게따..!!!!!!!!
+      - region policy M:N 테이블에 있으면 포함시캬~~
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+    - 이 조건을 Q 객체로 조합하여, 사용자에게 적용 가능한 정책만 필터링합니다.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+3. 금리혜택 정책 우선 추천
+  - 정책 중 plcyKywdNm(정책 키워드명)에 "금리혜택"이 포함된 정책을 우선적으로 추천합니다.
+  - 금리혜택 정책이 없으면, 기타 정책을 추천 대상으로 합니다.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+4. 추천 정책 후보 선정 
+  - 필터링한 정책 중, 금리혜택 정책 2개를 우선 추천합니다.
+  - 부족할 경우 기타 정책에서 최대 2개까지 보충합니다.
+  - 정책명만 리스트로 추출하여 응답에 포함시킵니다.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+5. 시스템 프롬프트 및 GPT 분기
+  - 시스템 프롬프트에 사용자 프로필과 정책 추천 가능 여부를 요약해서 사용자의 입력 메시지와 함께 GPT에게 전달합니다.
+  - 추천이 필요한 상황인지(예: "내게 맞는 정책 알려줘") 판단하도록 합니다.
+  - GPT의 응답은 반드시 { "is_recommend": true/false, "text": "..." }의 JSON 형식이 되도록 강제합니다.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+6. 최종 응답 분기 및 반환
+  - is_recommend: true로 판단하고, 실제 추천 정책이 존재하면 추천 정책명 리스트와 GPT 보조 설명을 함께 반환합니다.
+  - is_recommend: false로 판단한다면 일반 대화 응답으로 반환합니다.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## 서비스 대표 기능들에 대한 설명

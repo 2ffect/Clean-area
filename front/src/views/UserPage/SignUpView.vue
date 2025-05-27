@@ -1,36 +1,38 @@
 <template>
-  <div class="main"> 
-    <h2>회원가입</h2>
-    <div class="signup-container">
-      <h3>회원정보입력</h3>
-      <p></p>
+  <div class="main-container">
+    <h2 class="highlight">회원가입</h2>
+    <div class="form-box">
       <form @submit.prevent="signup">
-        <label for="email">이메일 : </label>
+        <label for="email">이메일</label>
         <input type="email" id="email" placeholder="이메일" v-model="email" />
-        <br>
-        <label for="username">이름 : </label>
-        <input type="text" id="username" placeholder="이름" v-model="username">
-        <br>
-        <label for="nickname">닉네임 : </label>
-        <input type="text" id="nickname" placeholder="닉네임" v-model="nickname">
-        <br>
-        <label for="password1">비밀번호 : </label>
-        <input type="password" id="password1" placeholder="비밀번호" v-model="password1">
-        <br>
-        <label for="password2">비밀번호 확인 : </label>
-        <input type="password" id="password2" placeholder="비밀번호 확인"  v-model="password2">
-        <br>
-        <label for="phonenum">전화번호 : </label>
-        <input type="text" placeholder="전화번호" v-model="phonenum"/>
-        <br>
-        <label for="birthdate"></label>
+        
+        <label for="username">이름</label>
+        <input type="text" id="username" placeholder="이름" v-model="username" />
+
+        <label for="nickname">닉네임</label>
+        <input type="text" id="nickname" placeholder="닉네임" v-model="nickname" />
+
+        <label for="password1">비밀번호</label>
+        <input type="password" id="password1" placeholder="8자 이상 입력" v-model="password1" />
+
+        <label for="password2">비밀번호 확인</label>
+        <input type="password" id="password2" placeholder="비밀번호 확인" v-model="password2" />
+
+        <label for="phonenum">전화번호</label>
+        <input type="text" id="phonenum" placeholder="숫자만 입력" v-model="phonenum" />
+
+        <label for="birthdate">생년월일</label>
         <input type="date" id="birthdate" v-model="birthdate" />
-        <br>
+
+        <label>성별</label>
         <select v-model="gender">
           <option disabled value="">성별 선택</option>
           <option value="M">남자</option>
           <option value="F">여자</option>
         </select>
+
+        <p v-if="errorMsg" class="error-text">{{ errorMsg }}</p>
+
         <button type="submit">회원가입</button>
       </form>
     </div>
@@ -38,63 +40,126 @@
 </template>
 
 <script setup>
-  import { ref } from 'vue'
-  import { useAccountStore } from '@/stores/accounts.js'
-  const email = ref(null)
-  const username = ref(null)
-  const nickname = ref(null)
-  const password1 = ref(null)
-  const password2 = ref(null)
-  const phonenum = ref(null)
-  const birthdate = ref(null)
-  const gender = ref(null)
-  const store = useAccountStore()
+import { ref } from 'vue'
+import { useAccountStore } from '@/stores/accounts.js'
 
-  const signup = function () {
-    const userInfo = {
-      email : email.value,
-      username : username.value,
-      nickname : nickname.value,
-      password1 : password1.value,
-      password2 : password2.value,
-      phonenum : phonenum.value,
-      birthdate : birthdate.value,
-      gender : gender.value,
-    }
-    store.createUser(userInfo)
+const email = ref('')
+const username = ref('')
+const nickname = ref('')
+const password1 = ref('')
+const password2 = ref('')
+const phonenum = ref('')
+const birthdate = ref('')
+const gender = ref('')
+const errorMsg = ref('')
+
+const store = useAccountStore()
+
+const signup = () => {
+  errorMsg.value = ''
+
+  // 기본 유효성 검사
+  if (!email.value || !username.value || !nickname.value || !password1.value || !password2.value || !phonenum.value || !birthdate.value || !gender.value) {
+    errorMsg.value = '모든 항목을 입력해주세요.'
+    return
   }
 
+  if (password1.value.length < 8) {
+    errorMsg.value = '비밀번호는 최소 8자 이상이어야 합니다.'
+    return
+  }
+
+  if (password1.value !== password2.value) {
+    errorMsg.value = '비밀번호가 일치하지 않습니다.'
+    return
+  }
+
+  if (!/^\d{10,11}$/.test(phonenum.value)) {
+    errorMsg.value = '전화번호는 숫자만 입력하며 10~11자리여야 합니다.'
+    return
+  }
+
+  const userInfo = {
+    email: email.value,
+    username: username.value,
+    nickname: nickname.value,
+    password1: password1.value,
+    password2: password2.value,
+    phonenum: phonenum.value,
+    birthdate: birthdate.value,
+    gender: gender.value,
+  }
+
+  store.createUser(userInfo)
+}
 </script>
 
 <style scoped>
-.main {
-  max-width: 1280px;
-  margin: 0 auto;
+.main-container {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 16px;
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
 }
 
-.signup-container {
-  max-width: 400px;
-  margin: 40px auto;
-  padding: 20px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  background: #f9f9f9;
+.highlight {
+  font-size: 1.8rem;
+  color: #0064ff;
+  margin-bottom: 20px;
+  text-align: center;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.05);
 }
-input, select {
+
+.form-box {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+input,
+select {
   width: 100%;
-  margin: 8px 0;
   padding: 10px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
   box-sizing: border-box;
 }
+
 button {
   width: 100%;
-  padding: 10px;
-  margin-top: 12px;
-  background-color: dodgerblue;
+  margin-top: 20px;
+  padding: 12px;
+  background-color: #0064ff;
   color: white;
-  border: none;
-  border-radius: 4px;
   font-weight: bold;
+  font-size: 15px;
+  border: none;
+  border-radius: 8px;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #0053d6;
+}
+
+.error-text {
+  color: #e74c3c;
+  font-size: 13px;
+  margin-top: 10px;
 }
 </style>

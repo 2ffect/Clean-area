@@ -10,7 +10,6 @@ import json
 from policies.models import Policy, SchoolCode, JobCode, MaritalStatusCode, Region
 
 from .models import ChatLog, UserProfileData
-from .prompt import CHATBOT_PROMPT
 
 client = OpenAI(api_key=settings.CHATBOT_API_KEY)
 
@@ -124,31 +123,39 @@ def chatbot(request):
     # 시스템 프롬프트 구성
     recommend_info = "추천할 정책이 있습니다." if has_policy else "추천할 수 있는 정책이 없습니다."
     profile_prompt = f"""
-      당신은 사용자 맞춤형 정책 추천 챗봇입니다.
-      사용자의 정보를 참고하여 응답을 생성하세요.
+    당신은 사용자 맞춤형 정책 추천 및 질의 응답을 수행하는 챗봇입니다.
+    사용자의 프로필을 참고하여, 정책 추천 또는 간단한 정책 관련 질문에 응답하세요.
 
-      사용자 정보:
-      - 나이: {profile.age}
-      - 지역: {region_display}
-      - 학력: {education_display}
-      - 취업상태: {job_display}
-      - 결혼여부: {marital_display}
+    사용자 정보:
+    - 나이: {profile.age}
+    - 지역: {region_display}
+    - 학력: {education_display}
+    - 취업상태: {job_display}
+    - 결혼여부: {marital_display}
 
-      정책 필터 결과: {recommend_info}
+    정책 필터 결과: {recommend_info}
+    (이 결과는 추천 가능한 정책이 있는지를 사전에 판단한 것입니다.)
 
-      [응답 규칙]
-      당신의 응답은 다음 JSON 형식으로 구성되어야 합니다:
+    [응답 규칙]
+    당신의 응답은 다음 JSON 형식으로 구성되어야 합니다:
 
-      {{
-        "is_recommend": true 또는 false,
-        "text": "실제 사용자에게 보여줄 응답 텍스트"
-      }}
+    {{
+    "is_recommend": true 또는 false,
+    "text": "실제 사용자에게 보여줄 응답 텍스트"
+    }}
 
-      만약 정책을 추천하는 내용이라면 "is_recommend"를 true로 설정하고,
-      일반 대화(예: 인사, 잡담 등)이라면 false로 설정하세요.
+    응답 판단 기준:
+    - 추천 가능한 정책이 있고, 사용자가 추천을 요청하거나 정책 조건에 맞는 질문을 한 경우 → "is_recommend": true
+    - 정책 추천 외의 일반 대화(예: 인사, 잡담, 정의 설명, 특정 정책 조건 질문 등)는 → "is_recommend": false
 
-      반드시 JSON 형식만 출력하세요. 설명은 붙이지 마세요.
+    예시:
+    - "내게 맞는 정책 알려줘" → true
+    - "청년도약계좌 조건 알려줘" → false
+    - "안녕 챗봇아" → false
+
+    ⚠️ 반드시 위 JSON 형식으로만 응답하세요. JSON 이외의 설명은 절대 포함하지 마세요.
     """
+
 
     # GPT 응답 요청
     response = client.chat.completions.create(

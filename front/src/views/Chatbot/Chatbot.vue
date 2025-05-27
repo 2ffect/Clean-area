@@ -122,11 +122,13 @@ watch(messages, async () => {
 .chatbot-container {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  /* height: 750px; */
+  max-height: 750px; /* 부모 크기 안에서 제한되게 함 */
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   padding: 0;
+  overflow: hidden; /* 자식이 넘치지 않게 */
 }
 
 .messages {
@@ -139,6 +141,7 @@ watch(messages, async () => {
   flex-direction: column;
   gap: 10px;
   padding: 16px;
+  max-height: 100%; /* 내부에서만 스크롤 발생 */
 }
 
 .message {
@@ -163,6 +166,7 @@ watch(messages, async () => {
 }
 
 .input-area {
+  flex-shrink: 0;
   display: flex;
   gap: 8px;
   padding: 12px 16px 16px 16px;
