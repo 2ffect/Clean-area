@@ -166,6 +166,7 @@ button:hover {
   background-color: #0053d6;
 }
 
+/* 이하 기존 스타일 유지 */
 .main-container {
   max-width: 1280px;
   margin: 0 auto;
@@ -246,34 +247,6 @@ button:hover {
   display: flex;
   flex-direction: column;
   gap: 18px;
-}
-
-.login-box {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-.login-profile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-}
-
-.login-button-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 12px;
-}
-
-.login-links {
-  display: flex;
-  align-items: center;
-  gap: 12px;
 }
 
 .box {
