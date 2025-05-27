@@ -35,7 +35,8 @@ YOUTUBE_API_KEY = env('YOUTUBE_API_KEY')
 CHATBOT_API_KEY = env('CHATBOT_API_KEY')
 
 # EXCHANGE_CERT_PATH = os.path.join(BASE_DIR, 'certs', 'full_chain.pem')
-EXCHANGE_CERT_PATH = certifi.where()
+# EXCHANGE_CERT_PATH = certifi.where()
+EXCHANGE_CERT_PATH = True
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/

@@ -1,6 +1,6 @@
 <template>
   <div class="profile-form">
-    <h2>신상정보 입력</h2>
+    <h2>추가정보 입력</h2>
     <form @submit.prevent="submitProfile">
       <label>
         나이:

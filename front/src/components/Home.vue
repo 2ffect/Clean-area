@@ -13,7 +13,7 @@
             <div v-else-if="isMissingProfile" class="chatbot-overlay">
               <p class="overlay-text">
                 <RouterLink :to="{ name: 'chatbot_profile' }">
-                  <button class="login-button">개인정보 입력하고 챗봇 이용하러 가기 🔒</button>
+                  <button class="login-button">추가정보 입력하고 챗봇 이용하러 가기 🔒</button>
                 </RouterLink>
               </p>
             </div>
