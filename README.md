@@ -226,7 +226,6 @@ project/
     ![챗봇 신상정보](./readme_img/mainpage/chatbot_startpage.png)
     ![챗봇 메인](./readme_img/mainpage/mainpage_chatbot.png)
 </details>
----
 
 ### 2. 회원가입 및 로그인
 <details>
@@ -241,7 +240,6 @@ project/
 - **로그인 화면**  
   ![로그인](./readme_img/authpage/login.png)
 </details>
----
 
 ### 3. 마이페이지
 <details>
@@ -261,7 +259,6 @@ project/
 - **스크랩한 게시글 확인**  
   ![스크랩 게시글](./readme_img/mypage/mypage_scrappedarticle.png)
 </details>
----
 
 ### 4. 청년 정책 및 금융 정보
 <details>
@@ -303,7 +300,6 @@ project/
   ![환율 결과1](./readme_img/policy/exchangecal_detail1.png)  
   ![환율 결과2](./readme_img/policy/exchangecal_detail2.png)
 </details>
----
 
 ### 5. 청년 센터 검색
 <details>
@@ -313,7 +309,7 @@ project/
   ![센터 검색](./readme_img/centersearch/centersearch_main.png)  
   ![센터 예시](./readme_img/centersearch/centersearch_example2.png)
 </details>
----
+
 
 ### 6. 커뮤니티 기능
 <details>
@@ -322,6 +318,7 @@ project/
 - 커뮤니티 게시글의 C,R,U,D, 댓글의 C,D 를 구현하였습니다.
   요청 사용자 정보를 확인하여 직접 작성한 게시글의 경우 수정, 삭제 버튼을 제공하고,
   스크랩 유무 여부를 확인하여 스크랩 버튼을 각각 다르게 출력하였습니다.
+- 인증된 사용자에게만 제공되는 기능으로, 비로그인 시 해당 경로로 접속하지 못하도록 차단하였습니다.
 - **커뮤니티 메인**  
   ![커뮤니티 메인](./readme_img/article/communitymain.png)
 
@@ -344,11 +341,11 @@ project/
 
 
 ## 생성형 AI를 활용한 부분
-1. 챗봇 - 정책 추천 알고리즘
-  - openAI API 프롬프트 엔지니어링을 GPT는 사용자 프로필 정보와 입력 문장을 바탕으로, 정책 추천 요청인지 일반 대화인지를 판단하고, 정책 추천이 필요한 경우에는 추천 설명 문구를 생성해줍니다.
+1. **챗봇 - 정책 추천 알고리즘**
+    - openAI API 프롬프트 엔지니어링을 GPT는 사용자 프로필 정보와 입력 문장을 바탕으로, 정책 추천 요청인지 일반 대화인지를 판단하고, 정책 추천이 필요한 경우에는 추천 설명 문구를 생성해줍니다.
   모든 응답은 { "is_recommend": true/false, "text": "..." } 형태의 일관된 JSON 포맷으로 반환되어 프론트엔드 또는 후속 처리 로직과의 정확한 인터페이스를 보장합니다.
-2. 더미데이터 생성
-  - 개발 및 테스트 편의를 위해 사용자, 게시글, 댓글 등의 더미 데이터를 생성형 AI(GPT)를 활용해 자동 생성하였습니다.
+2. **더미데이터 생성**
+    - 개발 및 테스트 편의를 위해 사용자, 게시글, 댓글 등의 더미 데이터를 생성형 AI(GPT)를 활용해 자동 생성하였습니다.
   현실적인 문장 구성과 다양한 패턴의 콘텐츠를 빠르게 확보함으로써,
   UI/UX 테스트 및 기능 검증 과정에서 더 높은 몰입도와 신뢰성을 확보할 수 있었습니다.
 
