@@ -17,44 +17,45 @@ export const useAccountStore = defineStore('account', () => {
   })
   const router = useRouter()
 
-  // ✅ 로그인 필요 alert 상태 설정
+  // 로그인 필요 alert 상태 설정
   const setMustLoginRedirect = (value) => {
     mustLoginRedirect.value = value
   }
 
-  const createUser = function (payload) {
-    axios ({
-      method : 'post',
-      url : `${ACCOUNT_API_URL}/signup/`,
-      data : payload
-    })
-      .then (res => {
-        console.log(res.data)
-        console.log('가입 완료')
-        router.push({name:'home'})
+  const createUser = async function (payload) {
+    try {
+      const res = await axios({
+        method: 'post',
+        url: `${ACCOUNT_API_URL}/signup/`,
+        data: payload
       })
-      .catch(err => console.log(err))
+      console.log(res.data)
+      console.log('가입 완료')
+      router.push({ name: 'home' })
+    } catch (err) {
+      // 콘솔에 찍고 반드시 throw로 에러를 상위로 전달
+      console.log(err)
+      throw err
+    }
   }
 
-  const logIn = function (payload) {
-    axios ({
-      method : 'post',
-      url : `${ACCOUNT_API_URL}/login/`,
-      data : {
-        ...payload
-        // username : username,
-        // password : password,
-      }
-    })
-      .then (res => {
-        console.log('로그인 성공')
-        // console.log(res)
-        token.value = res.data.key
-        getUserInfo()
-        router.push({name:'home'})
+  const logIn = async function (payload) {
+    try {
+      const res = await axios({
+        method: 'post',
+        url: `${ACCOUNT_API_URL}/login/`,
+        data: { ...payload }
       })
-      .catch(err => console.log(err.data))
+      token.value = res.data.key
+      getUserInfo()
+      router.push({ name: 'home' })
+    } catch (err) {
+      // 콘솔에 찍고 에러를 throw해서 상위에서 catch 가능하게!
+      console.log(err)
+      throw err
+    }
   }
+
 
   const logOut = function () {
     axios({

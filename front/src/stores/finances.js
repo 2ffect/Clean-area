@@ -51,7 +51,7 @@ export function fetchSavingProducts(bank = '') {
 }
 
 export const useExchangeStore = defineStore('exchange',()=>{
-  const exchange = ref([])
+  const exchange = ref('')
   const saveExchangeRate = function(){
     axios({
       method: 'get',

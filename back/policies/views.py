@@ -109,6 +109,7 @@ def filter_policies(request, keyword):
 # 단일 정책 조회 -> get 요청은 비로그인 사용자도 가능하게 하려고 분리
 @api_view(['GET'])
 def policy_detail(request,policy_id):
+    # policy = Policy.objects.get(plcyNo=policy_id)
     policy = Policy.objects.get(id=policy_id)
     serializer = PolicySerializer(policy)
     return Response(serializer.data, status=status.HTTP_200_OK)
@@ -135,3 +136,4 @@ def scrap_policy(request, policy_id):
 def is_policy_scrapped(request, policy_id):
     exists = PolicyScrap.objects.filter(user=request.user, policy_id=policy_id).exists()
     return Response({'is_scrapped': exists}, status=status.HTTP_200_OK)
+

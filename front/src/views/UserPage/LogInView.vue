@@ -36,11 +36,11 @@ const password = ref('')
 const errorMessage = ref('')
 const store = useAccountStore()
 
-const onLogIn = () => {
-  errorMessage.value = ''
-
+const onLogIn = async () => {
   if (!email.value || !password.value) {
-    errorMessage.value = '이메일과 비밀번호를 모두 입력해주세요.'
+    alert('이메일과 비밀번호를 모두 입력해주세요.')
+    email.value = ''
+    password.value = ''
     return
   }
 
@@ -49,8 +49,28 @@ const onLogIn = () => {
     password: password.value,
   }
 
-  store.logIn(userInfo)
+  try {
+    await store.logIn(userInfo)
+  } catch (err) {
+    if (err.response && err.response.data) {
+      const data = err.response.data
+      if (data.email && data.email[0].includes('존재하지 않는 이메일')) {
+        alert('존재하지 않는 이메일 입니다.')
+      } else if (data.non_field_errors && data.non_field_errors[0].includes('이메일 또는 비밀번호가 올바르지 않습니다.')) {
+        alert('이메일/비밀번호를 확인해주세요.')
+      } else {
+        alert('로그인 중 오류가 발생했습니다.')
+      }
+    } else {
+      alert('로그인 중 오류가 발생했습니다.')
+    }
+    // 입력창 비우기
+    email.value = ''
+    password.value = ''
+  }
 }
+
+
 </script>
 
 <style scoped>

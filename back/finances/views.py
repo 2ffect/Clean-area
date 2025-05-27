@@ -8,6 +8,7 @@ import requests, pytz, certifi
 from .models import DepositProduct, DepositOption, SavingProduct, SavingOption, Exchange
 from .serializers import DepositProductWithOptionsSerializer, SavingProductWithOptionsSerializer, ExchangeSerializer
 
+from django.conf import settings
 # Create your views here.
 import certifi
 print(certifi.where())
@@ -119,13 +120,17 @@ def save_exchange_data(request):
     params = {
         'authkey': EXCHANGE_API_KEY,
         'searchdate': get_search_date(),
+        # 'searchdate': '20250526',
         'data': 'AP01',
     }
-    # mac용
-    response = requests.get(EXCHANGE_URL, params=params, verify=False)
+    # 전
+    # 개발 환경에서 테스트를 위해 SSL 인증 해제하여 테스트 
+    # response = requests.get(EXCHANGE_URL, params=params, verify=False)
     
-    # window용
-    # response = requests.get(EXCHANGE_URL, params=params, verify=certifi.where())
+    # 후
+    # full_chain.pem 생성 후 이식 
+
+    response = requests.get(EXCHANGE_URL, params=params, verify=settings.EXCHANGE_CERT_PATH)
 
 
     data = response.json()

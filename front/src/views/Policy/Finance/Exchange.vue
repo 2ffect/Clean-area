@@ -9,9 +9,12 @@
         <input type="number" id="amount" v-model.number="krwAmount" placeholder="ex. 10000" />
 
         <label for="currency">통화 선택:</label>
-        <select v-model="selectedCurrency">
-          <option disabled :value="null">통화를 선택하세요</option>
-          <option v-for="ex in exchangeStore.exchange" :key="ex.id" :value="ex">
+        <select
+          :value="selectedCurrencyId"
+          @change="onCurrencyChange($event)"
+        >
+          <option disabled value="">통화를 선택하세요</option>
+          <option v-for="ex in exchangeList" :key="ex.id" :value="ex.id">
             {{ ex.cur_nm }} {{ ex.cur_unit }}
           </option>
         </select>
@@ -33,7 +36,7 @@
 </template>
 
 <script setup>
-import { ref, watchEffect, onMounted, computed } from 'vue'
+import { ref, watch, watchEffect, onMounted, computed } from 'vue'
 import { useExchangeStore } from '@/stores/finances'
 
 const exchangeStore = useExchangeStore()
@@ -42,10 +45,33 @@ const selectedCurrency = ref(null)
 const rateType = ref('deal_bas_r')
 const convertedAmount = ref(0)
 
-onMounted(() => {
-  exchangeStore.saveExchangeRate()
-  exchangeStore.getExchange()
+const selectedCurrencyId = ref('')
+
+const exchangeList = computed(() => exchangeStore.exchange)
+
+function onCurrencyChange(event) {
+  selectedCurrencyId.value = event.target.value
+  selectedCurrency.value = exchangeList.value.find(ex => ex.id == selectedCurrencyId.value) || null
+}
+
+
+// exchangeStore.exchange가 바뀔 때마다 드롭다운 갱신
+watch(
+  () => exchangeStore.exchange,
+  (newVal) => {
+    // 선택된 id가 사라졌다면 선택 해제
+    if (!newVal.find(ex => ex.id == selectedCurrencyId.value)) {
+      selectedCurrencyId.value = ''
+      selectedCurrency.value = null
+    }
+  }
+)
+
+onMounted(async () => {
+  await exchangeStore.saveExchangeRate()
+  await exchangeStore.getExchange()
 })
+
 
 defineEmits(['close'])
 
@@ -57,12 +83,12 @@ const rateTypeLabel = computed(() => {
   }
 })
 
+
 watchEffect(() => {
   if (!selectedCurrency.value || !krwAmount.value) {
     convertedAmount.value = 0
     return
   }
-
   const rawRate = selectedCurrency.value[rateType.value]
   if (!rawRate) {
     convertedAmount.value = 0

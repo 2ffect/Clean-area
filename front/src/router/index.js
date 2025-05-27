@@ -182,12 +182,17 @@ const router = createRouter({
 // 비로그인 상태로 커뮤니티 접근 시 홈으로 돌려보내기
 router.beforeEach((to, from, next) => {
   const store = useAccountStore()
+  // 커뮤니티 메인 접근 차단
   if (to.name === 'community' && !store.isLogin) {
     store.setMustLoginRedirect(true)
-    return next({ name: 'home' })
+    return next({ name: 'login' })
+  }
+  // 게시글 상세(예: article_detail) 접근 차단
+  if (to.name === 'article_detail' && !store.isLogin) {
+    store.setMustLoginRedirect(true)
+    return next({ name: 'login' })
   }
   next()
 })
-
 
 export default router

@@ -55,25 +55,22 @@ const errorMsg = ref('')
 
 const store = useAccountStore()
 
-const signup = () => {
+const signup = async () => {
   errorMsg.value = ''
 
-  // 기본 유효성 검사
+  // 프론트 유효성 검사
   if (!email.value || !username.value || !nickname.value || !password1.value || !password2.value || !phonenum.value || !birthdate.value || !gender.value) {
     errorMsg.value = '모든 항목을 입력해주세요.'
     return
   }
-
   if (password1.value.length < 8) {
     errorMsg.value = '비밀번호는 최소 8자 이상이어야 합니다.'
     return
   }
-
   if (password1.value !== password2.value) {
     errorMsg.value = '비밀번호가 일치하지 않습니다.'
     return
   }
-
   if (!/^\d{10,11}$/.test(phonenum.value)) {
     errorMsg.value = '전화번호는 숫자만 입력하며 10~11자리여야 합니다.'
     return
@@ -90,7 +87,31 @@ const signup = () => {
     gender: gender.value,
   }
 
-  store.createUser(userInfo)
+  try {
+    await store.createUser(userInfo)
+  } catch (err) {
+    // 서버 응답 에러 처리
+    if (err.response && err.response.data) {
+      const data = err.response.data
+      if (data.email) {
+        errorMsg.value = data.email[0]   // "이미 사용 중인 이메일입니다."
+      } else if (data.username) {
+        errorMsg.value = data.username[0] // "이미 사용 중인 이름입니다."
+      } else if (data.nickname) {
+        errorMsg.value = data.nickname[0]
+      } else if (data.phonenum) {
+        errorMsg.value = data.phonenum[0]
+      } else if (data.password1) {
+        errorMsg.value = data.password1[0]
+      } else if (data.non_field_errors) {
+        errorMsg.value = data.non_field_errors[0]
+      } else {
+        errorMsg.value = '회원가입 중 오류가 발생했습니다.'
+      }
+    } else {
+      errorMsg.value = '서버와의 통신에 실패했습니다.'
+    }
+  }
 }
 </script>
 
